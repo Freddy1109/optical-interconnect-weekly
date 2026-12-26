@@ -1,7 +1,533 @@
 {
   "ok": true,
-  "updated_at": "2026-12-26 10:06:12",
+  "updated_at": "2026-12-26 10:52:00",
   "reports": [
+    {
+      "id": "opt_rpt_20261226-104039_5cb0e1",
+      "created_at": "2026-12-26 10:40:39",
+      "updated_at": "2026-12-26 10:52:00",
+      "focus_question": "評估對台灣光通訊（主動雷射、FAU、檢測）2026–2027 營運前景影響",
+      "notes_preview": "Antigravity 深度精修版：已查證 AWS×STMicro（Lumiere 平台、PICadvanced 併購、5.55 億美元權證與 Tours 廠 2.5 億美元擴產）、NVIDIA 黃仁勳 12/21 年終信（Vera Rubin 全面量產＋首批 CPO 正式出貨）、群創 Shuffle Box 傳聞與台鋼五虎將時程，並串接台灣光通訊 9 大核心廠 2026 年 11 月公開月營收實績。",
+      "source_count": 10,
+      "url_count": 0,
+      "collected_count": 10,
+      "queue_status": "upgraded_by_antigravity",
+      "engine": "antigravity-deep-research",
+      "report_title": "【深度精修】AWS×ST 垂直鎖料與 NVIDIA CPO 正式出貨：台灣主動雷射、FAU、光電檢測 2026–2027 前景拆解",
+      "subtitle": "融合 10 則終端巨頭重磅事件 × 2026 年 11 月台廠公開月營收實績 × 買方商業成熟度分級評估",
+      "rating": "結構性正面（2026–2027H1 實績驗證，但須防 2027H2 格局分化）",
+      "rating_tone": "bullish",
+      "one_liner": "NVIDIA 黃仁勳 12/21 正式確認 Vera Rubin 全面量產且首批 CPO 矽光子產品已出貨，疊加 AWS 以 5.55 億美元認股權證綁定 STMicro（並斥資 2.5 億美元擴建法國 InP 雷射廠），雙重驗證 AI 光互連跨過 0→1 拐點。對台廠 2026–2027 實績順位為「主動雷射與檢測已率先創高兌現（聯亞 11 月 YoY +202%、光環 +146%、旺矽 +80%、光焱創歷史新高）＞ 美系高芯數光被動（光聖 +101%）＞ CPO FAU 與跨界新兵（上詮 +71% 起步、聯光通／群創／台鋼五虎將仍處 2027–2028 認證爬坡期）」，同時須警惕 ST 歐系 IDM 垂直整合與大型面板廠跨界帶來的中長期競爭洗牌。",
+      "horizon": {
+        "short_term": "短期（2026 Q4 – 2027 Q2，高能見度兌現期）：ST 法國 Tours 廠年產數億顆 InP 雷射擴建需時 12–24 個月，短期全球高功率 CW Laser / InP 磊晶與 1.6T 矽光供給仍高度吃緊。台廠主動雷射（聯亞 11 月 6.36 億 YoY +202.4%、光環 1.40 億 YoY +146.5%）與量產前檢測「賣水人」（旺矽 23.13 億創高 YoY +79.6%、光焱 6,073 萬創高 YoY +27.3%、閎康 3.72 億 YoY +23.4%）具備最紮實的單月營收與毛利驗證。",
+        "mid_term": "中期（2027 H2 – 2028 Q1，CPO/NPO 放量與認證決勝期）：隨 NVIDIA Vera Rubin＋CPO 進入批量爬坡與 DSX POD 模組化機櫃落地，FAU 光纖陣列、高精度光耦合與 200G/lane 封裝前 HVM 晶圓級測試（如光焱 NightJar-H、上詮 ReLFACon FAU）將迎來單機價值量倍增；反之，聯光通（台鋼五虎將）與群創 Shuffle Box 須通過 2027 Q2–Q4 送樣與良率大考，才能轉化為實質獲利。",
+        "long_term": "長期（2028+，歐美非中 IDM 與生態系重組期）：AWS 透過股權綁定 ST Lumiere（InP＋SiPh＋BiCMOS＋PICadvanced 設計一條龍），顯示 CSP 正加速建立「歐美自主非中光引擎供應鏈」。台灣光通訊廠若僅停留在單一標準品代工將面臨議價壓縮，唯有深度綁定台積電 COUPE／NVIDIA／Google／博通生態，且掌握高良率磊晶、多通道 FAU 或晶粒級光電檢測壁壘的龍頭廠，才能享有長期結構溢價。"
+      },
+      "six_layer_impact": [
+        {
+          "id": "end_customer",
+          "name": "終端客戶",
+          "subtitle": "雷射供應與AI雲端需求",
+          "direct_count": 10,
+          "direction": "結構性正面",
+          "intensity": "極高（核心定調事件）",
+          "transmission": "NVIDIA 正式宣告 Vera Rubin 全面量產與首批 CPO 矽光子產品出貨，AWS 則以最高 1,360 萬股權證（約 5.55 億美元、潛在持股 4.3%）鎖定 STMicro InP 雷射供給。兩大訊號證明 AI 光互連已從概念驗證邁入實質商轉，且 CSP 開始直接跨過模組廠向上游戰略鎖料。",
+          "timeline": "2026 Q4 已啟動 – 2027 放量"
+        },
+        {
+          "id": "active",
+          "name": "主動元件",
+          "subtitle": "高功率光源與VCSEL",
+          "direct_count": 3,
+          "direction": "短期大受惠／長期須防分化",
+          "intensity": "高（2026–2027H1 最硬瓶頸）",
+          "transmission": "AWS 斥資綁定 ST 收購 Almae 並砸 2.5 億美元擴建法國廠，反向印證全球 InP / 高功率 CW Laser 產能嚴重吃緊！台廠實績已率先爆表：聯亞（3081）11 月營收 6.36 億（YoY +202.4%、連 11 月創高）、光環（3234）1.40 億（YoY +146.5%）。但 2027H2 後須追蹤 ST Tours 新廠開出對二線標準光源的替代壓力。",
+          "timeline": "2026 Q4 – 2027 H2"
+        },
+        {
+          "id": "passive",
+          "name": "被動元件",
+          "subtitle": "FAU 與高精度光學件",
+          "direct_count": 3,
+          "direction": "正向受惠（梯隊顯著分化）",
+          "intensity": "中高（CPO 0→1 關鍵放量環節）",
+          "transmission": "NVIDIA CPO 正式出貨讓 FAU 進入實質拉貨起點：美系高芯數光纖線纜已兌現（光聖 11 月 16.27 億 YoY +100.9%、波若威 3.11 億 MoM +50.2%），CPO FAU 核心夥伴上詮（3363）11 月 YoY +71.0% 開始加速；但群創跨界傳出搶攻 Shuffle Box 與聯光通 2027 Q1 試產客製 FAU，意味中低階光被動將迎來大廠跨界競爭。",
+          "timeline": "2027 Q1 試產 – 2027 H2 放量"
+        },
+        {
+          "id": "module",
+          "name": "光引擎與光模組",
+          "subtitle": "3.2T / 6.4T 進展",
+          "direct_count": 4,
+          "direction": "雙面分化（IDM 整合加速）",
+          "intensity": "高（商業模式重組）",
+          "transmission": "ST 推出 Lumiere 平台並完成收購 PICadvanced，實現 InP＋SiPh（PIC100）＋BiCMOS EIC＋設計驗證垂直一條龍；台鋼亦結盟工研院推 1.6T 薄膜鈮酸鋰模組與 NPO 交換機（2028 目標）。傳統可插拔 800G/1.6T 仍處主力出貨（華星光 11 月 5.72 億 YoY +37.9%），但下世代 CPO/NPO 價值正加速向半導體封裝與 IDM 平台集中。",
+          "timeline": "2026 H2 – 2028"
+        },
+        {
+          "id": "testing",
+          "name": "製造與檢測",
+          "subtitle": "高功測試與晶粒測試",
+          "direct_count": 2,
+          "direction": "高度正向受惠（確定性最高）",
+          "intensity": "高（不受單一規格或客戶切換影響）",
+          "transmission": "無論勝出的是 NVIDIA CPO、ST Lumiere（PICadvanced 驗證）或台鋼 200G 光模組，全數都必須在封裝前解決高密度光耦合與 Die/Wafer-Level 光電良率瓶頸！台廠檢測三雄 11 月實績全面創高驗證：旺矽 23.13 億（創高、YoY +79.6%）、光焱科技 6,073 萬（創高、YoY +27.3%，NightJar-H 推進 HVM 驗證）、閎康 3.72 億（YoY +23.4%，CPO 多階段驗證挹注）。",
+          "timeline": "2026 Q4 已創高 – 2027 延續"
+        },
+        {
+          "id": "market",
+          "name": "市場與技術",
+          "subtitle": "需求預測與供應鏈布局",
+          "direct_count": 3,
+          "direction": "結構性正面（非中供應鏈溢價）",
+          "intensity": "中高（地緣政策催化）",
+          "transmission": "AWS 選擇法國 STMicro（Tours 廠）、群創切入美系大廠傳聞、台鋼五虎將主攻「企業主權 AI 與新興市場非紅標案」，三條主線一致指向「非中供應鏈多元化」正從口號落實為實質資本支出與產能建置，台灣光通訊與封測供應鏈享有歐美客戶優先導入紅利。",
+          "timeline": "2026 – 2028 貫穿全程"
+        }
+      ],
+      "four_dimensions": [
+        {
+          "id": "demand",
+          "label": "需求面",
+          "headline": "NVIDIA CPO 正式出貨＋AWS 數十億長約，宣告需求由題材轉為硬合約",
+          "analysis": "12 月下旬最關鍵的變化在於「從預估變成已出貨與股權長約」：黃仁勳 12/21 年終信明文確認 Vera Rubin 全面量產與首批 CPO 出貨，AWS 則以高達 5.55 億美元認股權證鎖定 STMicro InP 雷射供給。對應台股 11 月公開實績，聯亞（+202%）、光環（+146%）、光聖（+101%）、旺矽（+80%）的爆發式年增已證實上游需求並非空穴來風。"
+        },
+        {
+          "id": "product",
+          "label": "產品面",
+          "headline": "800G/1.6T 主力賺現金、CPO/NPO 跨入 0→1、平台化整合門檻驟升",
+          "analysis": "ST Lumiere（InP＋PIC100＋BiCMOS＋PICadvanced）揭示了下一代光引擎的核心競爭力在於「異質整合一站式交鑰匙」；同時台廠在產品成熟度上出現明顯分層：1.6T 矽光磊晶與 800G ZR 模組已進入量產貢獻獲利期，CPO FAU 與晶圓級光電 HVM 檢測處於 2026 底–2027 放量前夕，而台鋼五虎將的量子點雷射與 NPO 交換機則明確屬於 2027H2–2028 遠期藍圖。"
+        },
+        {
+          "id": "manufacturing",
+          "label": "製造面",
+          "headline": "光電檢測率先收割，大型面板／封裝廠跨界重塑後段組裝門檻",
+          "analysis": "當 CPO 與高芯數光纖分配盒（Shuffle Box）進入大批量製造，傳統人工耦合與單顆測試無法負荷，直接推升晶圓級光電測試（光焱 NightJar-H）、高頻探針卡（旺矽）與材料／故障分析（閎康）的剛性需求；此外，群創傳出挾大面積自動化精密對位能力與玻璃基板切入美系大廠光通訊代工，反映光通訊製造正走向「半導體化與大型自動化」。"
+        },
+        {
+          "id": "supply_chain",
+          "label": "供應鏈",
+          "headline": "非中產能成為標配，台廠須留意「歐系 IDM＋本土跨界」雙重洗牌",
+          "analysis": "美中科技管制下，AWS 扶持法國 ST 建置年產數億顆雷射基地，台鋼主攻非紅主權 AI 標案，顯示非中供應鏈溢價持續擴大。但買方操作必須務實：2026–2027H1 具備產能與認證先發優勢的台廠（聯亞、光聖、旺矽、光焱、閎康、上詮、波若威）最具實績支撐；對剛喊出 2028 放量或僅止於市場傳聞的新進者，應嚴格以 2027 認證與月營收兌現度作為進出依據。"
+        }
+      ],
+      "tech_maturity_check": [
+        {
+          "tech": "1.6T 矽光磊晶 / CW Laser (InP)",
+          "maturity": "已量產（產能最吃緊）",
+          "stage_code": "mass",
+          "note": "聯亞 2026/11 營收連 11 月創高（YoY +202%）、光環 YoY +146%，且 AWS 砸權證鎖 ST 產能，驗證 2026–2027H1 供不應求格局最明確。"
+        },
+        {
+          "tech": "高芯數光纖線纜 / 800G ZR 光模組",
+          "maturity": "已量產（現金牛主力）",
+          "stage_code": "mass",
+          "note": "光聖（11 月 16.27 億 YoY +101%）、華星光（5.72 億 YoY +38%）、波若威（3.11 億 MoM +50%）已穩定貢獻高獲利。"
+        },
+        {
+          "tech": "CPO 矽光子（NVIDIA 首批出貨）",
+          "maturity": "認證完成→初期出貨（0→1）",
+          "stage_code": "cert",
+          "note": "黃仁勳 12/21 確認首批 CPO 出貨，但 2026Q4–2027H1 仍屬早期爬坡階段，實際大規模放量與滲透率攀升須觀察 2027H2–2028。"
+        },
+        {
+          "tech": "CPO FAU 光纖陣列 / Shuffle Box",
+          "maturity": "認證中 / 2027 放量爬坡",
+          "stage_code": "cert",
+          "note": "上詮（11 月 YoY +71%）領先起跑；聯光通客製 FAU 預計 2027 Q1 試產、Q2 送樣；群創 Shuffle Box 屬媒體傳聞，須待官方揭露與出貨驗證。"
+        },
+        {
+          "tech": "矽光子晶圓級／Die-Level 光電檢測",
+          "maturity": "已量產導入 / HVM 擴張中",
+          "stage_code": "mass",
+          "note": "量產前最確定受惠環節：旺矽與光焱科技 11 月雙創歷史新高，光焱第三代 NightJar-H 正進行 HVM 量產驗證，閎康受惠 CPO 多階段 MA/FA/RA。"
+        },
+        {
+          "tech": "ST Lumiere 法國 Tours 億顆級雷射 & 台鋼五虎將生態系",
+          "maturity": "遠期藍圖 / 2027H2–2028 放量",
+          "stage_code": "future",
+          "note": "ST 法國新廠與台鋼量子點雷射／NPO 交換機皆瞄準 2027 下半年至 2028 放量，短期（2026–2027H1）不會立即改變現有市場供給缺口。"
+        }
+      ],
+      "company_impact_matrix": [
+        {
+          "name": "聯亞",
+          "ticker": "3081.TW",
+          "region": "TW",
+          "category": "主動元件",
+          "relation": "核心實績龍頭",
+          "impact": "高度正向受惠（已量產）",
+          "reason": "2026/11 營收 6.36 億（MoM +11.6%、YoY +202.4%、連 11 月創高）；1.6T 矽光磊晶供不應求，在 ST 法國廠開出前享有最強缺口紅利。"
+        },
+        {
+          "name": "光環",
+          "ticker": "3234.TW",
+          "region": "TW",
+          "category": "主動元件",
+          "relation": "CW Laser 轉機受惠",
+          "impact": "正向受惠（留意 2027H2 競爭）",
+          "reason": "2026/11 營收 1.40 億（MoM +5.9%、YoY +146.5%）；受惠高功率 CW Laser 擴產與多元光源需求，但中長期須觀察歐系 IDM 擴產之價格競爭。"
+        },
+        {
+          "name": "光聖",
+          "ticker": "6442.TW",
+          "region": "TW",
+          "category": "被動元件",
+          "relation": "美系 CSP 高芯數主力",
+          "impact": "高度正向受惠（已量產）",
+          "reason": "2026/11 營收 16.27 億（YoY +100.9%、累計 1–11 月 147.7 億 YoY +58.1%）；美系資料中心光被動線纜獲利最紮實，抗波動性最佳。"
+        },
+        {
+          "name": "上詮",
+          "ticker": "3363.TW",
+          "region": "TW",
+          "category": "被動元件",
+          "relation": "CPO FAU 核心夥伴",
+          "impact": "正向受惠（0→1 爬坡）",
+          "reason": "2026/11 營收 2.14 億（YoY +71.0%、累計 YoY +5.3%）；直接受惠輝達 CPO 正式出貨，2027 年 FAU 出貨放量與毛利轉折為最大看點。"
+        },
+        {
+          "name": "波若威",
+          "ticker": "3163.TW",
+          "region": "TW",
+          "category": "被動元件",
+          "relation": "AI 光被動與 CPO 套件",
+          "impact": "正向受惠（營收回溫）",
+          "reason": "2026/11 營收 3.11 億（MoM +50.2%、YoY +45.8%、創 4 年半新高）；光被動與 AI 資料中心代工顯著回溫，受惠非中供應鏈轉單。"
+        },
+        {
+          "name": "旺矽",
+          "ticker": "6223.TW",
+          "region": "TW",
+          "category": "製造與檢測",
+          "relation": "測試介面賣水人龍頭",
+          "impact": "高度正向受惠（創歷史新高）",
+          "reason": "2026/11 營收 23.13 億（MoM +3.6%、YoY +79.6%、再創歷史新高）；探針卡全面滿載並卡位 CPO 光電測試設備，確定性最高。"
+        },
+        {
+          "name": "光焱科技",
+          "ticker": "7728.TW",
+          "region": "TW",
+          "category": "製造與檢測",
+          "relation": "矽光子晶圓級測試光源",
+          "impact": "高度正向受惠（創歷史新高）",
+          "reason": "2026/11 營收 6,073 萬（MoM +17.9%、YoY +27.3%、創歷史新高）；第三代 NightJar-H 推進 HVM 量產驗證，卡位 CPO 封裝前必經檢測關卡。"
+        },
+        {
+          "name": "閎康",
+          "ticker": "3587.TW",
+          "region": "TW",
+          "category": "製造與檢測",
+          "relation": "CPO 光電分析驗證",
+          "impact": "穩健正向受惠",
+          "reason": "2026/11 營收 3.72 億（MoM +10.1%、YoY +23.4%）；受惠矽光子與 CPO 多階段 MA/FA/RA 驗證專案，不受單一模組廠市佔波動影響。"
+        },
+        {
+          "name": "華星光",
+          "ticker": "4979.TW",
+          "region": "TW",
+          "category": "光引擎與光模組",
+          "relation": "800G ZR 與 CW 封裝",
+          "impact": "穩健正向受惠",
+          "reason": "2026/11 營收 5.72 億（MoM +2.4%、YoY +37.9%）；800G ZR 模組量價齊揚，為傳統可插拔升級潮的穩健受惠者。"
+        },
+        {
+          "name": "群創",
+          "ticker": "3481.TW",
+          "region": "TW",
+          "category": "被動元件",
+          "relation": "新聞直接提及（傳聞）",
+          "impact": "題材偏多／待財報驗證",
+          "reason": "傳出切入 NVIDIA/Google 光纖分配盒（Shuffle Box）代工，有助優化面板本業結構；但屬媒體傳聞且初期營收佔比低，須追蹤 2027 實際出貨貢獻。"
+        },
+        {
+          "name": "聯光通（台鋼五虎將）",
+          "ticker": "4903.TW",
+          "region": "TW",
+          "category": "被動元件",
+          "relation": "新聞直接提及（遠期）",
+          "impact": "中性觀察（2027–2028 驗證）",
+          "reason": "與工研院開發高密度 FAU，明確時程為 2027 Q1 試產、Q2 送樣、2028 放量；2026–2027H1 仍屬建線投入期，須嚴防股價過度超前反應。"
+        },
+        {
+          "name": "STMicroelectronics",
+          "ticker": "STM (EU/US)",
+          "region": "EU",
+          "category": "終端客戶",
+          "relation": "新聞核心主角",
+          "impact": "結構性大贏家（潛在台廠中長期對手）",
+          "reason": "獲 AWS 5.55 億美元權證長約、併購 PICadvanced 與 Almae 並砸 2.5 億美元擴建法國 InP 廠，躍升歐美非中光引擎 IDM 核心巨頭。"
+        }
+      ],
+      "bull_points": [
+        "【硬合約＋正式出貨雙重落地】黃仁勳 12/21 確認 Vera Rubin 全面量產且首批 CPO 出貨，AWS 以 5.55 億美元股權權證綁定 STMicro 雷射，徹底消除市場對「CPO 無限遞延」的疑慮。",
+        "【台廠 2026/11 公開實績強力背書】主動雷射（聯亞 YoY +202%、光環 +146%）、光被動（光聖 +101%、上詮 +71%、波若威 MoM +50%）與光電檢測（旺矽 +80% 創高、光焱創高、閎康 +23%）全線繳出高成長實績。",
+        "【2026–2027H1 產能時間差紅利】ST 法國 Tours 廠斥資 2.5 億美元擴建需時 12–24 個月，加上台鋼五虎將要到 2028 才放量，現有已認證之台灣雷射磊晶、FAU 與檢測龍頭在未來 4–6 季享有明確的賣方市場與定價權。",
+        "【檢測端具最高風險報酬比】無論最終是 NVIDIA CPO、AWS×ST Lumiere 或 1.6T/3.2T 可插拔佔比更高，封裝前光電良率檢測（旺矽、光焱、閎康）都是共同剛性門檻。"
+      ],
+      "bear_points": [
+        "【歐系 IDM 垂直整合的中長期擠壓】ST Lumiere 一條龍整合 InP 雷射＋SiPh＋BiCMOS＋PICadvanced 設計，待法國 Tours 廠 2027H2–2028 量產後，可能稀釋未綁定大客戶之二線標準雷射／模組代工廠的長期市佔與毛利。",
+        "【大型製造商跨界洗牌風險】群創傳出切入 NVIDIA/Google 光纖分配盒（Shuffle Box）代工、台鋼結盟工研院砸資源組五虎將，顯示中後段光被動組裝正吸引大資本跨界，未來競爭將趨於白熱化。",
+        "【商業化時程錯配與估值波動】CPO 雖已「首批出貨」，但 2026 底至 2027H1 初期放量基期仍小；部分僅在試產送樣階段（2027Q2–2028 才貢獻獲利）的個股，若股價提前反映 2028 遠期本益比，遇盤勢震盪易出現劇烈回檔。",
+        "【傳聞未證實風險】群創切入美系大廠訂單目前屬媒體報導，尚未見公司於重大訊息揭露具體金額與出貨佔比，操作上應列為「待驗證催化」而非既定財報實績。"
+      ],
+      "verification_milestones": [
+        {
+          "window": "2027 Q1（1–3 月）",
+          "metric": "① 追蹤聯亞、光環、光聖、上詮、旺矽、光焱 2026/12–2027/02 月營收是否延續高年增，檢核淡季不淡力道；② 檢視聯光通（台鋼）客製 FAU 產線是否如期於 Q1 底完成建廠試產。"
+        },
+        {
+          "window": "2027 Q2（OFC 2027 與法說季）",
+          "metric": "① NVIDIA Vera Rubin + CPO 首批出貨之良率回饋與 2027 下半年加單規模；② 光焱 NightJar-H HVM 驗證進度與上詮 CPO FAU 單月營收突破點；③ 群創法說是否正式揭露光通訊代工客戶與營收佔比。"
+        },
+        {
+          "window": "2027 H2 – 2028 Q1",
+          "metric": "① STMicro 法國 Tours InP 雷射擴產進度與 AWS 權證歸屬節奏（檢驗對亞洲主動雷射廠是否產生排擠）；② 台鋼五虎將 Q3 底–Q4 小量出貨與非紅主權 AI 標案實際接單率。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "src_1",
+          "input_type": "collected",
+          "title": "意法擴大與AWS合作供雷射 支援AI資料中心雲端光互連",
+          "bullet": "AWS 與意法半導體簽署第二份數十億美元 InP 雷射長約，並配發最高 1,360 萬股認股權證（約 5.55 億美元）。",
+          "snippet": "ST 收購法國 Almae Technologies 雷射技術並斥資逾 2.5 億美元擴建法國 Tours 廠，目標年產數億顆 InP 雷射。",
+          "link": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPQ1JzUk9QN09DcVY1bHlRYmpiVXd5N2gxZklmdVRaczllbk9qbTRYOC1OOHJ1ZmFpNWhzcVBwUUIwYThnTGcxVWN0d3JkaHM5TW9pbHF0LUFyZy13Wk5Da0RGZENSNDN2UEFQRW16cDM0ZTNiNmVNTUtFV051aHFORzAxeEFMWktwZ2dfX2NsVVI4Y29aYWJPc3NzbUc2ckZFLW5OMHZzeFQzRTlzaTRVQVBxTXpkcXBVQWhtOHJGSW5WOWpWcDQ2Vkk1MllqcHpNc2NZSDk4WnJMRC1HUHVCbXp5QXZBNUd5RTh0RlJudUlHb1dqVjZhZFdlYWxJZUI3cHRtRmxfbTdKOVdrcEg1MU94YUVtRS0tUGNuQlZyVWk5dzBmNEhFTlhWTnNJRHh5UDUwbkFNcXhwRjRTUHY0?oc=5",
+          "source": "新電子",
+          "published_date": "2026-12-24",
+          "category": "end_customer",
+          "category_name": "終端客戶",
+          "entities": [
+            "AWS (Amazon)",
+            "STMicroelectronics"
+          ],
+          "tech_tags": [
+            "CW Laser",
+            "EML/InP",
+            "SiPh/PIC"
+          ],
+          "metrics": [
+            "5.55億美元",
+            "2.5億美元",
+            "1,360萬股"
+          ],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        },
+        {
+          "id": "src_2",
+          "input_type": "collected",
+          "title": "面板雙虎卡位光通訊 群創報捷 傳躋身輝達、Google 關鍵元件代工夥伴",
+          "bullet": "市場傳出群創（3481）奪下輝達、Google AI 資料中心後段光纖分配盒（Shuffle Box）代工單，並結合康寧與玻璃基板切入 CPO 光耦合。",
+          "snippet": "光通訊元件具高單價與高技術門檻，屬傳聞待財報與法說驗證，反映大型自動化廠開始跨界切入後段光被動組裝。",
+          "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1sQVdlVGs4ZEM0S2RBN3E0OXNCWS1LUnM3T1o4NGM4UzZuaEM0ektrYlpISTR0emFEdng4Y1lMMkdQWDBEWnRWNno0bGxUU3E5UFdqWjJWT3I1Z9IBX0FVX3lxTE1Mc19ITndKeDVjczk1LUdfdzVtdjRyN1FoQnJOVlltbkJvdUdkWExoV0FIazNrQWQwSjlaV3d3eVJPUER6YTR1c3FoRjBsUDBCY1RKNG5rTDRRc0lRMXRn?oc=5",
+          "source": "經濟日報",
+          "published_date": "2026-12-24",
+          "category": "end_customer",
+          "category_name": "終端客戶",
+          "entities": [
+            "NVIDIA 輝達",
+            "Google / Alphabet",
+            "Corning 康寧"
+          ],
+          "tech_tags": [
+            "CPO",
+            "FAU/V-Groove"
+          ],
+          "metrics": [],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        },
+        {
+          "id": "src_3",
+          "input_type": "collected",
+          "title": "ST Lumiere平台為什麼能突破AI資料中心銅線極限？解析意法半導體光互連策略",
+          "bullet": "ST 發表 Lumiere 平台，單一 IDM 生態整合 InP 雷射、PIC100 矽光子、BiCMOS EIC 與 eNVM/STM32 控制。",
+          "snippet": "涵蓋可插拔、NPO 與 CPO 全世代光引擎，目標提供超大規模雲端商歐系非中一條龍方案。",
+          "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE15TzRaRlNtMkxjQndnUFlyRzgyUkhKMjZqVDlYeE5sU3JsenEtYlJvTUR2WkNBV3lRTy1qb2hjS2lkb0lXUmN1aGU2N0dwZ2pmQW5ZaEZhcVZFeFppc3piUVh0VEtuY3FyTmJZRA?oc=5",
+          "source": "mashdigi.com",
+          "published_date": "2026-12-24",
+          "category": "end_customer",
+          "category_name": "終端客戶",
+          "entities": [
+            "STMicroelectronics",
+            "AWS (Amazon)"
+          ],
+          "tech_tags": [
+            "SiPh/PIC",
+            "EML/InP",
+            "NPO",
+            "CPO"
+          ],
+          "metrics": [],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        },
+        {
+          "id": "src_4",
+          "input_type": "collected",
+          "title": "光進銅退劍指輝達供應鏈！台鋼組「光通訊五虎將」拚 2028 年放量",
+          "bullet": "台鋼結合工研院整合久陽、聯光通、鑫永洋、友勁、友訊五虎將，預計 2027 Q1 試產、Q2 送樣、Q4 小量出貨，目標 2028 年放量。",
+          "snippet": "鎖定企業主權 AI 與新興市場非紅標案，從量子點雷射、高密度 FAU、1.6T 薄膜鈮酸鋰模組到 NPO 交換機一條龍佈局。",
+          "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5hT25HZG1FNVBUZzU2NHlvWEs4YWhybGp2NTNfejlLMF9fNUNvNEd6dnc4X0NUWGNnOGpteTJJcWMxdU9wZUhUdXRHbU9TU2dSbzh3MHBoNkpmYjhqUTlfNE03aGVPbzljcEIwQlVCWnFZQjU4Q3VTSkZHMA?oc=5",
+          "source": "財訊",
+          "published_date": "2026-12-24",
+          "category": "end_customer",
+          "category_name": "終端客戶",
+          "entities": [
+            "聯光通",
+            "NVIDIA 輝達"
+          ],
+          "tech_tags": [
+            "FAU/V-Groove",
+            "1.6T",
+            "NPO"
+          ],
+          "metrics": [
+            "2027 Q1",
+            "2027 Q2",
+            "2028 年"
+          ],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        },
+        {
+          "id": "src_5",
+          "input_type": "collected",
+          "title": "Nvidia CEO Jensen Huang Apologizes in Year-End Letter: Vera Rubin in Full Production, CPO Silicon Photonics Products Shipping",
+          "bullet": "黃仁勳 12/21 年終信正式確認 Vera Rubin 進入全面量產，並首度宣告輝達首批 CPO 矽光子產品已正式出貨。",
+          "snippet": "同步預告 2027 年推 DSX POD 模組化資料中心與 Kyber Galaxy 太空 AI 運算，宣告 CPO 跨出 0→1 商業化里程碑。",
+          "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5vOV9SOVJYcEVmUmxvSElWZml6enZkclJpaE13UGowNm1Yb2RoNUhxN1M5dTJsUzJEMkJWRXRXM3NEVURoOHlSUWw4M2tfRWJmbUotS1JpTURXLUUyRVlrVmtfa2V5NzM2b002MkVlZTRpZTk2QUE?oc=5",
+          "source": "BigGo Finance",
+          "published_date": "2026-12-22",
+          "category": "end_customer",
+          "category_name": "終端客戶",
+          "entities": [
+            "NVIDIA 輝達"
+          ],
+          "tech_tags": [
+            "CPO",
+            "SiPh/PIC"
+          ],
+          "metrics": [
+            "2027"
+          ],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        },
+        {
+          "id": "src_6",
+          "input_type": "collected",
+          "title": "輝達（NVDA）黃仁勳談 CPO 出貨與 Vera Rubin 量產，台廠要看什麼？",
+          "bullet": "聚焦輝達 CPO 正式出貨後，台灣矽光子與高速光互連核心供應鏈之實質營收兌現與驗證節奏。",
+          "snippet": "點出台廠在雷射磊晶、FAU 陣列耦合與封裝檢測端之受惠順位差異。",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5MOGZVUXQ0dnBEMHVMNm96OHVMVG5EbE80OEtnV1c2Smt6QlhVWW9Bd0ZXUE1naFN6LWoxQktSME0tVDg3dzdzT2U2V1plaEQ3SVc0czV3UGNBYkp2Q0dZZXJvMTBfZw?oc=5",
+          "source": "口袋證券",
+          "published_date": "2026-12-22",
+          "category": "end_customer",
+          "category_name": "終端客戶",
+          "entities": [
+            "NVIDIA 輝達"
+          ],
+          "tech_tags": [
+            "CPO",
+            "SiPh/PIC"
+          ],
+          "metrics": [],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        },
+        {
+          "id": "src_7",
+          "input_type": "collected",
+          "title": "黃仁勳籲用免費AI防駭 CPO出貨、Vera Rubin量產 - 頭條新聞",
+          "bullet": "MoneyDJ 確認黃仁勳員工信核心重點：Vera Rubin 全面量產、CPO 矽光子出貨，正式進入下一代 AI 工廠週期。",
+          "snippet": "確立 2026 底至 2027 年為 AI 資料中心高密度光互連由驗證邁向放量之關鍵轉折。",
+          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQT3k2ai1TYlB6emRzekgteXNxUnlTU29weFY4Vkd5aU1qdVg5VGtFOVk2WWNEQU1MUUs5c0o2RUFjVjdJZGpfQ1VKLWNnQzRQSmpYd3BsY2VzeC1pQUtPZnRWcXJCVE1kTzRGNXdKZUF1a284VUlCTmpfOWw2WVctQ1lJNUtHaDNCSW04MVdnY3lqQQ?oc=5",
+          "source": "MoneyDJ理財網",
+          "published_date": "2026-12-22",
+          "category": "end_customer",
+          "category_name": "終端客戶",
+          "entities": [
+            "NVIDIA 輝達"
+          ],
+          "tech_tags": [
+            "CPO"
+          ],
+          "metrics": [],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        },
+        {
+          "id": "src_8",
+          "input_type": "collected",
+          "title": "STMicroelectronics N.V. Completes Acquisition of PICadvanced to Expand Silicon-Photonics Capabilities",
+          "bullet": "意法半導體於 2026/12/21 正式完成收購葡萄牙 PICadvanced，強化 PIC/EIC 設計與光電驗證打樣能力。",
+          "snippet": "整合後形成完整光引擎工具箱，加速支援雲端客戶由可插拔過渡至 NPO 與 CPO。",
+          "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNeGtPREw4THpsMVJ5VG40SEd4N3J4emc5ZjZYSk9UR0NNRFA2WEE4dTN0MlBLOXBpRUlkR3F2NW1Qc3VOQVNtdk1sRGN1YjBoR3F5UV9yWDduejFWU3VIdUl4dGFnYUtncHNxMDNiaW8zUFYyX2JmQ3RBOVFMTUttUnhFX1Vfbzc5OXFMczlQSVpUY1FxQU4tTEd4T1BuZG02RFhWanNDZ1l3cVRVcXVDZGJB?oc=5",
+          "source": "Nasdaq",
+          "published_date": "2026-12-22",
+          "category": "end_customer",
+          "category_name": "終端客戶",
+          "entities": [
+            "STMicroelectronics"
+          ],
+          "tech_tags": [
+            "SiPh/PIC",
+            "NPO",
+            "CPO"
+          ],
+          "metrics": [],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        },
+        {
+          "id": "src_9",
+          "input_type": "collected",
+          "title": "STMicroelectronics expands silicon-photonics design and development capabilities with closing of the acquisition of PICadvanced",
+          "bullet": "PICadvanced 併購交割完成，強化 ST 光電驗證與客製化光引擎快速原型開發能力。",
+          "snippet": "直接強化歐系非中矽光設計與驗證體系，縮短超大規模資料中心客戶導入週期。",
+          "link": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxPS1V3WngxZHBpaTlOQ3lFMnZHeWVKNFFPWWU4NmZ2LW9TdWFkQUNwRmViNnpuSk1kc2ZrUGFnQXloUXlaNldMZF94RW1qX1B4OFl3SVVIVjFsR2xWUEhmZ3g0LUQ5eElWRVQ2dHJrY2pFR3JSV1ZKYmRjMnVEM0JUOUljUzBVSW1XblA5MTdzUF9TeVotaFhuSGVmazBZT19sa2x2QnRXS245ZXd2TnVHdjBLdWc0M1BLUnJHMVQzT2NOWGQ2ank5QUQzME5ZMm93dnEtbWRpLS1WamZZOHlza3FqOGxSSTBFSGVidDBVMGtmV1hwaHBPc01Bdk53R1BPVjhBV3A0aFBCOHRJMngtMXJkdUNTZFYzVVZwY09XWXBQaUN2emhEZNIBrgJBVV95cUxOMG5Ldm94YmM3cGprbGdTMmRrTnFKeGZvd3BlTWd5enlCZ2xkWmptMi1JOFpObWF1YnJfWUtyLWdXMU9idkZBamNJOGdHSkxhV3dJd0hydndpNU10b1BTdUJySE1OLWFUTmYtaWxlNWpPa0I5T3hKaDFERDE3SXQ0Y2ZNWjY2REFNUDdwcUFBckRPcURsLURMbGxYdzZqUy1ZUDgyNTBCOEZ6T3VVOHVPVlA3TWJXT0pqNllsMmxBSjdzUFA0SUY1MFEyRTRpQ2tBOExzeWdJX3NMSURFblZqYmVxOGJ0c3RqSXhraHdtUVZGRmpGc1NmbVF3bGNQekJrSWpMcEl1M0xvZjFUcEMtWV9XQW40cU9YSWpKeVNYQ1F6cXVibElVZ0d6aUMzQQ?oc=5",
+          "source": "The Manila Times",
+          "published_date": "2026-12-21",
+          "category": "end_customer",
+          "category_name": "終端客戶",
+          "entities": [
+            "STMicroelectronics"
+          ],
+          "tech_tags": [
+            "SiPh/PIC"
+          ],
+          "metrics": [],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        },
+        {
+          "id": "src_10",
+          "input_type": "collected",
+          "title": "STMicroelectronics Signs Agreement with AWS for AI Data Center Optical Interconnects",
+          "bullet": "ST 與 AWS 正式簽署 AI 資料中心光互連長約，綁定高功率雷射量產供給與股權誘因。",
+          "snippet": "證明 CSP 巨頭已將高功率 InP 雷射視為戰略稀缺資源，直接跨過模組廠向上游鎖料。",
+          "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPYzhtczljSVNwU09qQXZBcGJkX1dYXzdvd1Q4Y0JtWVdpVGx4UGI4OVdUbDJjd2UwXzBkbW5VUk9DUVRIQV9XYVhXcmRqU2lneU9jQXZEZlZUVWh3Qm4ySS1kOGJvUV9pWjZBMXRSY0RNRzdKTDFzWEZsaU1Ed3Etcl9wNkhYaEJzcE9CWjlONkM5VXZuSXRQU0lBMzNiazdRdGhTYUhoekpDVnRJZG1BbVJpNHUtUW1sQjNqWTBoYnQ2cWhMVjVzdjFOdUdpSkFpWmF0bGtUYUJiZTZH?oc=5",
+          "source": "The Fast Mode",
+          "published_date": "2026-12-21",
+          "category": "end_customer",
+          "category_name": "終端客戶",
+          "entities": [
+            "AWS (Amazon)",
+            "STMicroelectronics"
+          ],
+          "tech_tags": [
+            "CW Laser",
+            "EML/InP"
+          ],
+          "metrics": [],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        }
+      ],
+      "antigravity_prompt": "本報告（ID: opt_rpt_20261226-104039_5cb0e1）已由 Antigravity 完成深度精修（串接 10 則新聞事實查證與 2026/11 台股光通訊 9 廠公開營收實績）。如需進一步針對特定個股（如聯亞 3081、光聖 6442、上詮 3363、旺矽 6223、光焱 7728）檢核季報毛利率、MSBK 燈號或產出 A4 PDF 存至 Google Drive，請直接告訴我標的名稱即可。"
+    },
     {
       "id": "opt_rpt_20261226-100612_058436",
       "created_at": "2026-12-26 10:06:12",

@@ -574,6 +574,7 @@ function renderShelf() {
         <div class="sum-top">
           <span class="sum-rating ${toneClass}">${esc(r.rating || '中性觀察')}</span>
           <div style="display:flex;align-items:center;gap:6px">
+            ${r.engine === 'antigravity-deep-research' ? `<span class="sum-new-tag" style="background:#1c5db8">✨ 深度精修</span>` : ''}
             ${isNew ? `<span class="sum-new-tag">✨ NEW</span>` : ''}
             <span class="sum-meta">${esc((r.created_at || '').slice(0, 16))}</span>
           </div>
@@ -639,7 +640,7 @@ function openReport(rid) {
           <span class="rating-badge ${toneClass}">產業前景評級：${esc(r.rating || '中性觀察')}</span>
           <span class="meta-chip">📅 ${esc(r.created_at || '')}</span>
           <span class="meta-chip">📰 共分析 ${r.source_count || 0} 則素材（連結 ${r.url_count || 0} / 蒐集新聞 ${r.collected_count || 0}）</span>
-          <span class="meta-chip">⚙️ ${r.engine === 'gemini-2.0-flash' ? 'Gemini AI 深度引擎' : '光通訊供應鏈結構引擎'}</span>
+          <span class="meta-chip">⚙️ ${r.engine === 'antigravity-deep-research' ? '✨ Antigravity 深度精修版（含公開實績）' : (r.engine === 'gemini-2.0-flash' ? 'Gemini AI 深度引擎' : '光通訊供應鏈結構引擎')}</span>
         </div>
       </div>
 

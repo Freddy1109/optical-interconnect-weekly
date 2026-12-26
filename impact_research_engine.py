@@ -756,13 +756,42 @@ def generate_impact_research_report(payload: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def list_research_reports() -> Dict[str, Any]:
-    reports_store = load_store("research_reports.json", REDIS_KEY_REPORTS, default={"reports": []})
+    """合併本機（Antigravity 精修發布）與雲端 Redis（手機即時產出）報告，同 ID 取 updated_at 較新者，並尊重刪除清單"""
+    from cloud_store import load_cloud_json, load_local_json
+
+    local_store = load_local_json("research_reports.json", default={}) or {}
+    cloud_store = load_cloud_json(REDIS_KEY_REPORTS) or {}
+    deleted_ids = set(
+        (cloud_store.get("deleted_ids") or []) + (local_store.get("deleted_ids") or [])
+    )
+
+    by_id: Dict[str, Dict[str, Any]] = {}
+    for src in (local_store.get("reports") or [], cloud_store.get("reports") or []):
+        for r in src:
+            if not isinstance(r, dict) or not r.get("id"):
+                continue
+            rid = r["id"]
+            if rid in deleted_ids:
+                continue
+            prev = by_id.get(rid)
+            if not prev or str(r.get("updated_at") or r.get("created_at") or "") >= str(prev.get("updated_at") or prev.get("created_at") or ""):
+                by_id[rid] = r
+
+    merged = sorted(
+        by_id.values(),
+        key=lambda x: str(x.get("updated_at") or x.get("created_at") or ""),
+        reverse=True,
+    )[:50]
     queue_store = load_store("research_queue.json", REDIS_KEY_QUEUE, default={"requests": []})
+    latest_ts = max(
+        str(local_store.get("updated_at") or ""),
+        str(cloud_store.get("updated_at") or ""),
+    ) or now_str()
     return {
         "ok": True,
-        "updated_at": reports_store.get("updated_at") or now_str(),
+        "updated_at": latest_ts,
         "has_gemini_key": bool((os.environ.get("GEMINI_API_KEY") or "").strip()),
-        "reports": reports_store.get("reports") or [],
+        "reports": merged,
         "queue": queue_store.get("requests") or [],
     }
 
@@ -774,6 +803,11 @@ def delete_research_report(report_id: str) -> Dict[str, Any]:
     reports_store = load_store("research_reports.json", REDIS_KEY_REPORTS, default={"reports": []})
     before = list(reports_store.get("reports") or [])
     after = [r for r in before if isinstance(r, dict) and r.get("id") != rid]
+    deleted_ids = list(dict.fromkeys(list(reports_store.get("deleted_ids") or []) + [rid]))[:200]
     updated = now_str()
-    save_store("research_reports.json", REDIS_KEY_REPORTS, {"ok": True, "updated_at": updated, "reports": after})
+    save_store(
+        "research_reports.json",
+        REDIS_KEY_REPORTS,
+        {"ok": True, "updated_at": updated, "reports": after, "deleted_ids": deleted_ids},
+    )
     return {"ok": True, "deleted": len(before) - len(after), "remaining": len(after)}
