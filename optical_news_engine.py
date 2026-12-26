@@ -281,26 +281,28 @@ def _gemini_polish_bullets(items: List[Dict[str, Any]]) -> None:
         "請只輸出純 JSON 物件 {\"<id>\": \"精煉繁中摘要\", ...}，不要加 markdown 標記。\n"
         f"新聞清單：{json.dumps(prompt_rows, ensure_ascii=False)}"
     )
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={urllib.parse.quote(api_key)}"
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
     }).encode("utf-8")
-    try:
-        req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=18, context=SSL_CTX) as resp:
-            res = json.loads(resp.read().decode("utf-8"))
-        text = res["candidates"][0]["content"]["parts"][0]["text"]
-        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
-        mapping = json.loads(text)
-        if isinstance(mapping, dict):
-            by_id = {it["id"]: it for it in candidates}
-            for k, v in mapping.items():
-                if k in by_id and isinstance(v, str) and len(v.strip()) >= 8:
-                    by_id[k]["bullet"] = v.strip()
-                    by_id[k]["ai_polished"] = True
-    except Exception:
-        pass
+    for model_name in ("gemini-2.5-flash", "gemini-2.0-flash"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
+        try:
+            req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=18, context=SSL_CTX) as resp:
+                res = json.loads(resp.read().decode("utf-8"))
+            text = res["candidates"][0]["content"]["parts"][0]["text"]
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+            mapping = json.loads(text)
+            if isinstance(mapping, dict):
+                by_id = {it["id"]: it for it in candidates}
+                for k, v in mapping.items():
+                    if k in by_id and isinstance(v, str) and len(v.strip()) >= 8:
+                        by_id[k]["bullet"] = v.strip()
+                        by_id[k]["ai_polished"] = True
+                return
+        except Exception:
+            continue
 
 
 def infer_schedule_slot(trigger: str = "manual") -> str:

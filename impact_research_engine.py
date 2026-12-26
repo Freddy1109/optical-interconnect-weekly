@@ -513,16 +513,63 @@ def _build_rule_based_report(
     }
 
 
+def _extract_json_object(text: str) -> Optional[Dict[str, Any]]:
+    """從 Gemini 含聯網搜尋的回應中穩健萃取最外層 JSON 物件"""
+    if not text:
+        return None
+    cleaned = text.strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    try:
+        obj = json.loads(cleaned)
+        if isinstance(obj, dict):
+            return obj
+    except Exception:
+        pass
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end > start:
+        try:
+            obj = json.loads(cleaned[start : end + 1])
+            if isinstance(obj, dict):
+                return obj
+        except Exception:
+            pass
+    return None
+
+
+def _extract_grounding_refs(res: Dict[str, Any]) -> List[Dict[str, str]]:
+    refs: List[Dict[str, str]] = []
+    seen = set()
+    try:
+        gm = (res.get("candidates") or [{}])[0].get("groundingMetadata") or {}
+        for ch in gm.get("groundingChunks") or []:
+            web = ch.get("web") or {}
+            uri = str(web.get("uri") or "").strip()
+            title = str(web.get("title") or "").strip()
+            if uri and uri not in seen:
+                seen.add(uri)
+                refs.append({"title": title or uri[:60], "uri": uri})
+    except Exception:
+        pass
+    return refs[:12]
+
+
 def _gemini_generate_report(
     sources: List[Dict[str, Any]],
     focus_question: str,
     user_notes: str,
 ) -> Optional[Dict[str, Any]]:
-    """若設有 GEMINI_API_KEY，呼叫 Gemini 生成最高深度之結構化光通訊前景影響研究報告"""
+    """
+    若設有 GEMINI_API_KEY，優先呼叫 Gemini + Google Search Grounding（即時聯網查證模式），
+    自動檢索新聞完整細節與台灣光通訊代表廠最新公開月營收實績，直接在手機網頁產出 Antigravity 等級深度研究報告！
+    若聯網模式受限則自動降級為純 JSON 深度合成模式。
+    """
     api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if not api_key:
         return None
 
+    today_str = now_taipei().strftime("%Y-%m-%d")
     compact_sources = [
         {
             "title": s.get("title", ""),
@@ -538,75 +585,103 @@ def _gemini_generate_report(
         for s in sources
     ]
 
-    prompt = f"""你是頂級半導體與光通訊產業研究總監（具備買方 Buy-Side 思維，嚴謹區分已量產實績 vs 認證中 vs 遠期藍圖）。
-請根據以下使用者指定的新聞素材與問題，撰寫一份繁體中文《光通訊產業前景影響性研究報告》。
+    prompt = f"""你是頂級半導體與光通訊產業研究總監（具備嚴格買方 Buy-Side 思維，嚴謹區分「已量產實績」vs「認證中」vs「遠期藍圖」vs「未驗證傳聞」）。
+今天日期是 {today_str}（台北時間）。
 
-【使用者研究問題／焦點】：{focus_question or '全面評估這批新聞對光通訊產業短中長期前景、技術路線與各環節供應鏈之影響'}
+【你的核心任務】
+1. 若可使用 Google Search 工具，請務必主動上網查證以下輸入新聞背後的具體數據（訂單金額、資本支出、量產時程、技術平台細節、併購金額），並查詢直接相關之台灣光通訊代表廠商（如主動雷射：聯亞 3081、光環 3234、全新 2455、華星光 4979；被動 FAU：光聖 6442、上詮 3363、波若威 3163、聯光通 4903；製造與檢測：旺矽 6223、光焱科技 7728、閎康 3587、穎崴 6515；以及新聞點名之跨界廠如群創 3481 等）最新一期公開月營收與 YoY/MoM 實績，將真實查證到的數據融入報告中！
+2. 嚴禁捏造未查證之財務數字或公司訂單；若新聞本身屬媒體傳聞（未經公司重訊證實），必須明確標註「市場傳聞／待財報驗證」。
+3. 報告必須使用繁體中文（台灣專業財經與半導體術語），觀點犀利具體，指出短期缺口紅利與中長期競爭風險（例如歐美 IDM 垂直整合或大型製造商跨界洗牌）。
+
+【使用者研究問題／焦點】：{focus_question or '全面評估這批新聞對光通訊產業短中長期前景、技術路線與各環節供應鏈（含台灣主動雷射、FAU 被動、光電檢測）之影響'}
 【使用者補充筆記】：{user_notes or '無'}
 【輸入新聞素材（共 {len(compact_sources)} 則）】：
 {json.dumps(compact_sources, ensure_ascii=False)}
 
-請嚴格輸出純 JSON（不得包含 markdown 圍欄），結構如下：
+請只輸出單一純 JSON 物件（不要在 JSON 前後加說明文字），格式必須嚴格符合：
 {{
-  "report_title": "精準有力的報告主標（20-35字）",
-  "subtitle": "一句話副標",
-  "rating": "結構性正面 | 偏多催化 | 中性分歧 | 短期承壓 | 結構性利空（擇一或微調）",
+  "report_title": "【AI聯網精修】精準有力的報告主標（22-42字）",
+  "subtitle": "一句話副標（點出新聞事件 × 公開實績 × 買方商業成熟度拆解）",
+  "rating": "結構性正面 | 偏多催化 | 中性分歧 | 短期承壓 | 結構性利空（可附簡短括號條件）",
   "rating_tone": "bullish | positive | neutral | cautious | bearish",
-  "one_liner": "60-110字核心定調結論，必須直接引用素材中的具體事件或數據",
+  "one_liner": "100-180字核心定調結論，必須直接引用查證到的具體事件金額、量產時程與關鍵台廠營收實績順位",
   "horizon": {{
-    "short_term": "短期（3-6個月）影響評估（60-100字）",
-    "mid_term": "中期（6-18個月）影響評估（60-100字）",
-    "long_term": "長期（18個月以上）影響評估（60-100字）"
+    "short_term": "短期（3–6 個月）深度評估（90-150字，具體列出哪些環節已兌現營收）",
+    "mid_term": "中期（6–18 個月）深度評估（90-150字，拆解 CPO/NPO/FAU/HVM 測試放量節點）",
+    "long_term": "長期（18 個月以上）深度評估（90-150字，剖析非中供應鏈、IDM 整合與競爭格局重塑）"
   }},
   "six_layer_impact": [
     {{
-      "id": "end_customer | active | passive | module | testing | market（必須剛好六筆，依序對應終端客戶、主動元件、被動元件、光引擎與光模組、製造與檢測、市場與技術）",
-      "name": "類別名",
-      "subtitle": "副標",
+      "id": "end_customer",
+      "name": "終端客戶",
+      "subtitle": "雷射供應與AI雲端需求",
       "direct_count": 整數,
-      "direction": "正向受惠 | 正向連動 | 雙面分化 | 中性觀察 | 承壓風險",
-      "intensity": "高 | 中高 | 中 | 低",
-      "transmission": "具體傳導機制與前景影響（50-100字）",
-      "timeline": "預計發酵時間窗"
-    }}
+      "direction": "結構性正面 | 正向受惠 | 雙面分化 | 中性觀察 | 承壓風險",
+      "intensity": "極高 | 高 | 中高 | 中 | 低",
+      "transmission": "具體傳導機制、引用數據與前景影響（70-130字）",
+      "timeline": "關鍵發酵時間窗"
+    }},
+    {{ "id": "active", "name": "主動元件", "subtitle": "高功率光源與VCSEL", "direct_count": 0, "direction": "...", "intensity": "...", "transmission": "...", "timeline": "..." }},
+    {{ "id": "passive", "name": "被動元件", "subtitle": "FAU 與高精度光學件", "direct_count": 0, "direction": "...", "intensity": "...", "transmission": "...", "timeline": "..." }},
+    {{ "id": "module", "name": "光引擎與光模組", "subtitle": "3.2T / 6.4T 進展", "direct_count": 0, "direction": "...", "intensity": "...", "transmission": "...", "timeline": "..." }},
+    {{ "id": "testing", "name": "製造與檢測", "subtitle": "高功測試與晶粒測試", "direct_count": 0, "direction": "...", "intensity": "...", "transmission": "...", "timeline": "..." }},
+    {{ "id": "market", "name": "市場與技術", "subtitle": "需求預測與供應鏈布局", "direct_count": 0, "direction": "...", "intensity": "...", "transmission": "...", "timeline": "..." }}
   ],
   "four_dimensions": [
-    {{"id": "demand", "label": "需求面", "headline": "10-16字副標", "analysis": "60-110字分析"}},
-    {{"id": "product", "label": "產品面", "headline": "10-16字副標", "analysis": "60-110字分析"}},
-    {{"id": "manufacturing", "label": "製造面", "headline": "10-16字副標", "analysis": "60-110字分析"}},
-    {{"id": "supply_chain", "label": "供應鏈", "headline": "10-16字副標", "analysis": "60-110字分析"}}
+    {{"id": "demand", "label": "需求面", "headline": "12-22字犀利副標", "analysis": "85-140字深度分析"}},
+    {{"id": "product", "label": "產品面", "headline": "12-22字犀利副標", "analysis": "85-140字深度分析"}},
+    {{"id": "manufacturing", "label": "製造面", "headline": "12-22字犀利副標", "analysis": "85-140字深度分析"}},
+    {{"id": "supply_chain", "label": "供應鏈", "headline": "12-22字犀利副標", "analysis": "85-140字深度分析"}}
   ],
   "tech_maturity_check": [
-    {{"tech": "技術規格名", "maturity": "已量產 | 認證中 | 遠期藍圖（附簡短說明）", "stage_code": "mass | cert | future", "note": "商業化瓶頸與時間點評估"}}
+    {{"tech": "技術規格或產品線", "maturity": "已量產 | 認證中 | 遠期藍圖（附簡短狀態）", "stage_code": "mass | cert | future", "note": "商業化瓶頸、良率門檻與時間點查證"}}
   ],
   "company_impact_matrix": [
-    {{"name": "廠商名稱", "ticker": "股票代號或市場", "region": "TW | US | CN | JP | EU", "category": "六大類別之一", "relation": "新聞直接提及 | 供應鏈連動", "impact": "正向受惠 | 雙向觀察 | 承壓風險", "reason": "具體影響機制（25-55字）"}}
+    {{"name": "廠商名稱", "ticker": "股票代號（如 3081.TW / STM / NVDA）", "region": "TW | US | CN | JP | EU", "category": "六大類別之一", "relation": "新聞直接提及 | 核心實績龍頭 | 供應鏈連動", "impact": "高度正向受惠 | 正向受惠 | 題材偏多／待驗證 | 雙向觀察 | 承壓風險", "reason": "具體影響理由，優先帶入查證到的最新月營收 YoY/MoM 或擴產時程（40-85字）"}}
   ],
-  "bull_points": ["支持多方前景論點1", "論點2", "論點3"],
-  "bear_points": ["反方風險與限制1", "風險2", "風險3"],
+  "bull_points": ["【標題】具體正方論點1（附數據或事實）", "【標題】正方論點2", "【標題】正方論點3", "【標題】正方論點4"],
+  "bear_points": ["【標題】具體反方風險與限制1", "【標題】反方風險2", "【標題】反方風險3", "【標題】反方風險4"],
   "verification_milestones": [
-    {{"window": "時間窗", "metric": "具體可驗證之關鍵指標"}}
+    {{"window": "未來 1 季時間窗", "metric": "具體可追蹤之月營收、法說口徑或產線認證指標"}},
+    {{"window": "中期 2–3 季時間窗", "metric": "具體驗證指標"}},
+    {{"window": "中長期時間窗", "metric": "具體驗證指標"}}
   ]
 }}
-嚴禁捏造素材未提及之精確財務數字；若推測區間須明確標示為產業推估。"""
+company_impact_matrix 請提供 8–12 家最關鍵之台灣與國際代表廠商。"""
 
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={urllib.parse.quote(api_key)}"
-    body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
-    }).encode("utf-8")
-    try:
-        req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=35, context=SSL_CTX) as resp:
-            res = json.loads(resp.read().decode("utf-8"))
-        text = res["candidates"][0]["content"]["parts"][0]["text"]
-        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
-        parsed = json.loads(text)
-        if isinstance(parsed, dict) and parsed.get("report_title") and parsed.get("six_layer_impact"):
-            parsed["engine"] = "gemini-2.0-flash"
-            return parsed
-    except Exception:
-        pass
+    # 策略階梯：先嘗試 Gemini 2.5 Flash / 2.0 Flash + Google Search 即時聯網查證，失敗再降級純 JSON 模式
+    attempts = [
+        ("gemini-2.5-flash", True, 42),
+        ("gemini-2.0-flash", True, 34),
+        ("gemini-2.5-flash", False, 30),
+        ("gemini-2.0-flash", False, 25),
+    ]
+    for model_name, use_search, timeout_sec in attempts:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
+        req_payload: Dict[str, Any] = {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"temperature": 0.25},
+        }
+        if use_search:
+            req_payload["tools"] = [{"google_search": {}}]
+        else:
+            req_payload["generationConfig"]["responseMimeType"] = "application/json"
+
+        body = json.dumps(req_payload, ensure_ascii=False).encode("utf-8")
+        try:
+            req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=timeout_sec, context=SSL_CTX) as resp:
+                res = json.loads(resp.read().decode("utf-8"))
+            parts = ((res.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+            text = "\n".join(str(p.get("text") or "") for p in parts if isinstance(p, dict)).strip()
+            parsed = _extract_json_object(text)
+            if isinstance(parsed, dict) and parsed.get("report_title") and isinstance(parsed.get("six_layer_impact"), list) and len(parsed["six_layer_impact"]) >= 4:
+                parsed["engine"] = f"{model_name}-grounded" if use_search else model_name
+                if use_search:
+                    parsed["grounded_refs"] = _extract_grounding_refs(res)
+                return parsed
+        except Exception:
+            continue
     return None
 
 
@@ -731,7 +806,7 @@ def generate_impact_research_report(payload: Dict[str, Any]) -> Dict[str, Any]:
         reqs.insert(0, {
             "id": rid,
             "created_at": created_at,
-            "status": "pending_antigravity_upgrade" if analysis.get("engine") != "gemini-2.0-flash" else "generated_cloud_ai",
+            "status": "generated_cloud_ai" if str(analysis.get("engine") or "").startswith("gemini-") else "pending_antigravity_upgrade",
             "report_title": analysis.get("report_title", ""),
             "focus_question": focus_question,
             "notes": user_notes[:3000],

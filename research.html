@@ -574,7 +574,7 @@ function renderShelf() {
         <div class="sum-top">
           <span class="sum-rating ${toneClass}">${esc(r.rating || '中性觀察')}</span>
           <div style="display:flex;align-items:center;gap:6px">
-            ${r.engine === 'antigravity-deep-research' ? `<span class="sum-new-tag" style="background:#1c5db8">✨ 深度精修</span>` : ''}
+            ${r.engine === 'antigravity-deep-research' ? `<span class="sum-new-tag" style="background:#1c5db8">✨ 深度精修</span>` : (String(r.engine||'').includes('grounded') ? `<span class="sum-new-tag" style="background:#0f766e">🌐 AI 聯網精修</span>` : (String(r.engine||'').startsWith('gemini-') ? `<span class="sum-new-tag" style="background:#4f46e5">✨ AI 深度</span>` : ''))}
             ${isNew ? `<span class="sum-new-tag">✨ NEW</span>` : ''}
             <span class="sum-meta">${esc((r.created_at || '').slice(0, 16))}</span>
           </div>
@@ -640,7 +640,7 @@ function openReport(rid) {
           <span class="rating-badge ${toneClass}">產業前景評級：${esc(r.rating || '中性觀察')}</span>
           <span class="meta-chip">📅 ${esc(r.created_at || '')}</span>
           <span class="meta-chip">📰 共分析 ${r.source_count || 0} 則素材（連結 ${r.url_count || 0} / 蒐集新聞 ${r.collected_count || 0}）</span>
-          <span class="meta-chip">⚙️ ${r.engine === 'antigravity-deep-research' ? '✨ Antigravity 深度精修版（含公開實績）' : (r.engine === 'gemini-2.0-flash' ? 'Gemini AI 深度引擎' : '光通訊供應鏈結構引擎')}</span>
+          <span class="meta-chip">⚙️ ${r.engine === 'antigravity-deep-research' ? '✨ Antigravity 深度精修版（含公開實績）' : (String(r.engine||'').includes('grounded') ? '🌐 Gemini AI ＋ Google 即時聯網查證深度版' : (String(r.engine||'').startsWith('gemini-') ? '✨ Gemini AI 深度分析引擎' : '光通訊供應鏈結構引擎'))}</span>
         </div>
       </div>
 
@@ -802,6 +802,14 @@ function openReport(rid) {
           </div>
         </div>
 
+        ${(r.grounded_refs && r.grounded_refs.length) ? `
+        <div>
+          <h2 class="sec-h2">八、AI 即時聯網查證延伸來源（Google Search Grounding）</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${r.grounded_refs.map(ref => `<a href="${esc(ref.uri)}" target="_blank" rel="noopener noreferrer" class="sel-pill" style="text-decoration:none">🌐 ${esc(ref.title)}</a>`).join('')}
+          </div>
+        </div>` : ''}
+
         <!-- Antigravity Deep Upgrade CTA -->
         <div class="ag-box">
           <div>
@@ -918,7 +926,7 @@ async function init() {
   DAILY_ITEMS = (d.daily && d.daily.items) || [];
   CATEGORIES = d.categories || [];
   REPORTS = r.reports || [];
-  document.getElementById('engineBadge').textContent = r.has_gemini_key ? '✨ Gemini AI 深度分析已啟用' : '⚙️ 光通訊供應鏈結構引擎（零 API Key 可用）';
+  document.getElementById('engineBadge').textContent = r.has_gemini_key ? '🌐 Gemini 聯網深度精修引擎已啟用（手機直出）' : '⚙️ 結構引擎（設定 GEMINI_API_KEY 即開啟手機直出聯網精修）';
   renderPickerCats();
   renderSelectedBox();
   renderPicker();

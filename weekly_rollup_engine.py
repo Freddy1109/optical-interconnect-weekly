@@ -180,33 +180,34 @@ def _gemini_synthesize_observations(
         "每個維度包含：headline（8~14字精煉副標）與 body（40~75字深度產業觀察，緊扣上述新聞事實，不得捏造未出現數據）。\n"
         "請只輸出純 JSON 陣列：[{\"id\":..., \"label\":..., \"headline\":..., \"body\":...}, ...]"
     )
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={urllib.parse.quote(api_key)}"
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
     }).encode("utf-8")
-    try:
-        req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=18, context=SSL_CTX) as resp:
-            res = json.loads(resp.read().decode("utf-8"))
-        text = res["candidates"][0]["content"]["parts"][0]["text"]
-        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
-        arr = json.loads(text)
-        icon_map = {"demand": "trend", "product": "layers", "manufacturing": "factory", "supply_chain": "globe"}
-        if isinstance(arr, list) and len(arr) == 4:
-            out = []
-            for row in arr:
-                rid = str(row.get("id") or "")
-                out.append({
-                    "id": rid,
-                    "label": str(row.get("label") or ""),
-                    "headline": str(row.get("headline") or ""),
-                    "body": str(row.get("body") or ""),
-                    "icon": icon_map.get(rid, "trend"),
-                })
-            return out
-    except Exception:
-        pass
+    for model_name in ("gemini-2.5-flash", "gemini-2.0-flash"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
+        try:
+            req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=18, context=SSL_CTX) as resp:
+                res = json.loads(resp.read().decode("utf-8"))
+            text = res["candidates"][0]["content"]["parts"][0]["text"]
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+            arr = json.loads(text)
+            icon_map = {"demand": "trend", "product": "layers", "manufacturing": "factory", "supply_chain": "globe"}
+            if isinstance(arr, list) and len(arr) == 4:
+                out = []
+                for row in arr:
+                    rid = str(row.get("id") or "")
+                    out.append({
+                        "id": rid,
+                        "label": str(row.get("label") or ""),
+                        "headline": str(row.get("headline") or ""),
+                        "body": str(row.get("body") or ""),
+                        "icon": icon_map.get(rid, "trend"),
+                    })
+                return out
+        except Exception:
+            continue
     return None
 
 
