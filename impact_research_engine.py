@@ -650,15 +650,20 @@ def _gemini_generate_report(
 }}
 company_impact_matrix 請提供 8–12 家最關鍵之台灣與國際代表廠商。"""
 
-    # 策略階梯：使用 Google 永續別名 gemini-flash-latest 與現役 Gemini 3 / 3.1 系列，優先啟用 Google Search 即時聯網查證
-    attempts = [
+    # 策略階梯：若使用者於 Vercel 設定 GEMINI_MODEL（如 gemini-3.1-pro / gemini-4.0-pro / gemini-pro-latest），優先使用該高階模型！
+    custom_model = (os.environ.get("GEMINI_MODEL") or "").strip()
+    attempts: List[Tuple[str, bool, int]] = []
+    if custom_model:
+        attempts.append((custom_model, True, 44))
+        attempts.append((custom_model, False, 34))
+    attempts.extend([
         ("gemini-flash-latest", True, 38),
         ("gemini-3-flash-preview", True, 34),
         ("gemini-3.1-flash-lite", True, 26),
         ("gemini-flash-latest", False, 24),
         ("gemini-3.1-flash-lite", False, 20),
         ("gemini-flash-lite-latest", False, 18),
-    ]
+    ])
     errors: List[str] = []
     for model_name, use_search, timeout_sec in attempts:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
@@ -731,8 +736,10 @@ def diagnose_gemini_and_store() -> Dict[str, Any]:
         out["models_sample"] = [
             m.get("name", "").replace("models/", "")
             for m in (mdata.get("models") or [])
-            if "flash" in (m.get("name") or "").lower()
-        ][:12]
+            if any(k in (m.get("name") or "").lower() for k in ("flash", "pro", "gemini-4"))
+            and not any(x in (m.get("name") or "").lower() for x in ("image", "tts", "embedding", "aqa"))
+        ][:20]
+        out["custom_model"] = (os.environ.get("GEMINI_MODEL") or "").strip() or None
     except urllib.error.HTTPError as he:
         out["models_error"] = f"HTTP {he.code}: {he.read(240).decode('utf-8', errors='replace')}"
     except Exception as e:
