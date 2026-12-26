@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2026-12-27 00:04:13",
+  "updated_at": "2026-12-27 02:35:12",
   "schedule_note": "每日 08:00 固定更新前一日新聞摘要・每週一 08:00 自動彙整上週重點",
   "latest_daily_digest_date": "2026-12-25",
   "daily_digests": [
@@ -2493,15 +2493,15 @@
     "end_date": "2026-12-27",
     "status": "in_progress",
     "used_fallback_window": false,
-    "generated_at": "2026-12-27 00:04:13",
-    "total_news_count": 117,
+    "generated_at": "2026-12-27 02:35:12",
+    "total_news_count": 122,
     "sections": [
       {
         "id": "end_customer",
         "name": "終端客戶",
         "subtitle": "雷射供應與AI雲端需求",
         "icon": "server",
-        "total_count": 12,
+        "total_count": 13,
         "highlights": [
           {
             "id": "opt_7e078687ba12",
@@ -2854,6 +2854,32 @@
             "brief": "【經濟日報新聞報導】原文聚焦「面板雙虎卡位光通訊 群創報捷 傳躋身輝達、Google 關鍵元件代工夥伴」，歸類於光通訊「終端客戶（雷射供應與AI雲端需求）」環節。\n涉及關鍵廠商：NVIDIA 輝達（AI 算力與 CPO 交換器架構定義者）、Google / Alphabet（OCS 光交換機與 TPU 光互連領導者）。"
           },
           {
+            "id": "opt_d61505760252",
+            "title": "輝達Rubin引爆CPO商機！「這大廠」後年EPS衝18.6元 目標價衝破550元",
+            "bullet": "輝達Rubin引爆CPO商機！「這大廠」後年EPS衝18.6元 目標價衝破550元。",
+            "snippet": "輝達Rubin引爆CPO商機！「這大廠」後年EPS衝18.6元 目標價衝破550元 三立新聞",
+            "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5aQjBIYWZHS0FYOWJseG41RXFSNjdqTndyWWF1SnoteXpYZ3VSalVsWUttRHRWbTd1MzdmbWJxLTFhTjI0OWJXbklLQQ?oc=5",
+            "source": "三立新聞",
+            "lang": "zh-TW",
+            "category": "end_customer",
+            "category_name": "終端客戶",
+            "published_at": "2026-12-21 02:22:05",
+            "published_date": "2026-12-21",
+            "collected_at": "2026-12-27 02:33:51",
+            "entities": [
+              "NVIDIA 輝達"
+            ],
+            "tickers": [
+              "NVDA (US)"
+            ],
+            "tech_tags": [
+              "CPO"
+            ],
+            "metrics": [],
+            "relevance": 3,
+            "brief": "【三立新聞新聞報導】聚焦光通訊「終端客戶（雷射供應與AI雲端需求）」領域動態。\n涉及關鍵廠商：NVIDIA 輝達（AI 算力與 CPO 交換器架構定義者）。\n相關技術與進度：CPO（認證中 / 早期試產）。"
+          },
+          {
             "id": "opt_7d2c2cad6728",
             "title": "STMicroelectronics N.V. Completes Acquisition of PICadvanced to Expand Silicon-Photonics Capabilities",
             "bullet": "STMicroelectronics N.V. Completes Acquisition of PICadvanced to Expand Silicon-Photonics Cap…",
@@ -2947,33 +2973,6 @@
             "brief": "美國收緊先進AI晶片出口管制後，Rosenblatt稱中國恐以磷化銦(InP)出口許可作為反制。 該券商估邁威爾收購Lumentum案成交機率僅55%至60%，最可能是中國拉長反壟斷審查後附條件批准。 摩根大通估全球資料中心光通訊市場今年逾450億美元，2028年將逾750億美元。\n涉及關鍵廠商：Lumentum（全球 EML / 高功率 CW 雷射晶片龍頭）。\n相關技術與進度：EML/InP（已量產（產能瓶頸））。\n文內關鍵數據／時程：2028年、1,150億美元、55%、60%。"
           },
           {
-            "id": "opt_82678b219fa6",
-            "title": "PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了",
-            "bullet": "QKD 技術受重視，聯亞、華星光等台廠有望受惠資安升級需求。",
-            "snippet": "PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了 經濟日報",
-            "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB5VHRmdlNkczZjNEtGS1VHSy1IQnNkajJiQkVid2NZeWYzLWw5NmhNbUdyYmJ3ZEpBbnhXYV9SS3RaNmFuOU9HWmxJdTJmRHd1dGlZeUJKWDV2d9IBX0FVX3lxTE1IeTJUbWVNYzBGVVJBVmNUVkIydUZYTmZxcEJEQXE5ZTE3andRYm9QNXhqMnZVVlZZQUZEYnhXM01qLV94NlYwYWR1T2FzS0V4bHBUTXotb1NPYTlhbnZZ?oc=5",
-            "source": "經濟日報",
-            "lang": "zh-TW",
-            "category": "active",
-            "category_name": "主動元件",
-            "published_at": "2026-12-24 16:00:00",
-            "published_date": "2026-12-24",
-            "collected_at": "2026-12-26 11:33:55",
-            "entities": [
-              "聯亞",
-              "華星光"
-            ],
-            "tickers": [
-              "3081.TW",
-              "4979.TW"
-            ],
-            "tech_tags": [],
-            "metrics": [],
-            "relevance": 9,
-            "ai_polished": true,
-            "brief": "【經濟日報新聞報導】原文聚焦「PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了」，歸類於光通訊「主動元件（高功率光源與VCSEL）」環節。\n涉及關鍵廠商：聯亞（台灣 InP 矽光雷射磊晶片核心廠）、華星光（CW Laser 封裝與 800G 光引擎代工）。"
-          },
-          {
             "id": "opt_48a24f393f3f",
             "title": "收購法 InP 雷射！意法半導體最新 AI 光互連平台，整合四大關鍵技術",
             "bullet": "收購法 InP 雷射！意法半導體最新 AI 光互連平台，整合四大關鍵技術。",
@@ -2998,6 +2997,31 @@
             "metrics": [],
             "relevance": 6,
             "brief": "【TechNews 科技新報新聞報導】聚焦光通訊「主動元件（高功率光源與VCSEL）」領域動態。\n涉及關鍵廠商：STMicroelectronics（矽光 PIC 製程與 AWS 光互連夥伴）。\n相關技術與進度：EML/InP（已量產（產能瓶頸））。"
+          },
+          {
+            "id": "opt_b8da706a6832",
+            "title": "Coherent Market Insights Launches CoherentLead, an AI-Powered B2B Prospecting and Sales Intelligence Platform",
+            "bullet": "Coherent Market Insights 推出 AI 驅動的 B2B 銷售情報平台 CoherentLead。",
+            "snippet": "Coherent Market Insights Launches CoherentLead, an AI-Powered B2B Prospecting and Sales Intelligence Platform Business Insider",
+            "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOVER2WUFLT2l3Mk5oTTRsZ3NRbmo4NHdqaU5HVWRWd19FQWw2UEpCQjBrX0JZUnhrUzhTZkVYRU4xcU9qalRoTnUxamVncFVmZEV1VFk3c2lra1hZUWhxNnZfamNOS0I3cXFCWURNU1BXdTc1UWNRdUc4djlpa0NMZkxwbGxiMlNCcHhRTlBCUHROTjZLZy02bHJWcHAzMkluckJZb3prSWYwdHBYY1h4U2UzU1IwbGphd3l2S2pZODdjZjRoMXFNU1l0WHIwbm5IMFBCUjlzSElscGtLQ24xNFpfTXJ1ZnB5cVo4ZXZqaFJUVkdaSFpuZUNfbjVlLVlOb0JIaGNaZThfTUNINl9fcUVDeUlNbEU?oc=5",
+            "source": "Business Insider",
+            "lang": "en-US",
+            "category": "active",
+            "category_name": "主動元件",
+            "published_at": "2026-12-24 19:34:00",
+            "published_date": "2026-12-24",
+            "collected_at": "2026-12-26 10:05:58",
+            "entities": [
+              "Coherent"
+            ],
+            "tickers": [
+              "COHR (US)"
+            ],
+            "tech_tags": [],
+            "metrics": [],
+            "relevance": 3,
+            "ai_polished": true,
+            "brief": "【Business Insider英文報導】原文聚焦「Coherent Market Insights Launches CoherentLead, an AI-Powered B2B Prospecting and Sales Intelligence Platform」，歸類於光通訊「主動元件（高功率光源與VCSEL）」環節。\n涉及關鍵廠商：Coherent（InP 雷射與高速光收發器垂直巨頭）。"
           }
         ],
         "all_items": [
@@ -3034,33 +3058,6 @@
             "relevance": 8,
             "ai_polished": true,
             "brief": "美國收緊先進AI晶片出口管制後，Rosenblatt稱中國恐以磷化銦(InP)出口許可作為反制。 該券商估邁威爾收購Lumentum案成交機率僅55%至60%，最可能是中國拉長反壟斷審查後附條件批准。 摩根大通估全球資料中心光通訊市場今年逾450億美元，2028年將逾750億美元。\n涉及關鍵廠商：Lumentum（全球 EML / 高功率 CW 雷射晶片龍頭）。\n相關技術與進度：EML/InP（已量產（產能瓶頸））。\n文內關鍵數據／時程：2028年、1,150億美元、55%、60%。"
-          },
-          {
-            "id": "opt_82678b219fa6",
-            "title": "PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了",
-            "bullet": "QKD 技術受重視，聯亞、華星光等台廠有望受惠資安升級需求。",
-            "snippet": "PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了 經濟日報",
-            "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB5VHRmdlNkczZjNEtGS1VHSy1IQnNkajJiQkVid2NZeWYzLWw5NmhNbUdyYmJ3ZEpBbnhXYV9SS3RaNmFuOU9HWmxJdTJmRHd1dGlZeUJKWDV2d9IBX0FVX3lxTE1IeTJUbWVNYzBGVVJBVmNUVkIydUZYTmZxcEJEQXE5ZTE3andRYm9QNXhqMnZVVlZZQUZEYnhXM01qLV94NlYwYWR1T2FzS0V4bHBUTXotb1NPYTlhbnZZ?oc=5",
-            "source": "經濟日報",
-            "lang": "zh-TW",
-            "category": "active",
-            "category_name": "主動元件",
-            "published_at": "2026-12-24 16:00:00",
-            "published_date": "2026-12-24",
-            "collected_at": "2026-12-26 11:33:55",
-            "entities": [
-              "聯亞",
-              "華星光"
-            ],
-            "tickers": [
-              "3081.TW",
-              "4979.TW"
-            ],
-            "tech_tags": [],
-            "metrics": [],
-            "relevance": 9,
-            "ai_polished": true,
-            "brief": "【經濟日報新聞報導】原文聚焦「PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了」，歸類於光通訊「主動元件（高功率光源與VCSEL）」環節。\n涉及關鍵廠商：聯亞（台灣 InP 矽光雷射磊晶片核心廠）、華星光（CW Laser 封裝與 800G 光引擎代工）。"
           },
           {
             "id": "opt_48a24f393f3f",
@@ -3112,6 +3109,32 @@
             "relevance": 3,
             "ai_polished": true,
             "brief": "【Business Insider英文報導】原文聚焦「Coherent Market Insights Launches CoherentLead, an AI-Powered B2B Prospecting and Sales Intelligence Platform」，歸類於光通訊「主動元件（高功率光源與VCSEL）」環節。\n涉及關鍵廠商：Coherent（InP 雷射與高速光收發器垂直巨頭）。"
+          },
+          {
+            "id": "opt_82678b219fa6",
+            "title": "PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了",
+            "bullet": "PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了。",
+            "snippet": "PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了 經濟日報",
+            "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB5VHRmdlNkczZjNEtGS1VHSy1IQnNkajJiQkVid2NZeWYzLWw5NmhNbUdyYmJ3ZEpBbnhXYV9SS3RaNmFuOU9HWmxJdTJmRHd1dGlZeUJKWDV2d9IBX0FVX3lxTE1IeTJUbWVNYzBGVVJBVmNUVkIydUZYTmZxcEJEQXE5ZTE3andRYm9QNXhqMnZVVlZZQUZEYnhXM01qLV94NlYwYWR1T2FzS0V4bHBUTXotb1NPYTlhbnZZ?oc=5",
+            "source": "經濟日報",
+            "lang": "zh-TW",
+            "category": "active",
+            "category_name": "主動元件",
+            "published_at": "2026-12-25 16:00:00",
+            "published_date": "2026-12-25",
+            "collected_at": "2026-12-27 02:33:51",
+            "entities": [
+              "聯亞",
+              "華星光"
+            ],
+            "tickers": [
+              "3081.TW",
+              "4979.TW"
+            ],
+            "tech_tags": [],
+            "metrics": [],
+            "relevance": 9,
+            "brief": "【經濟日報新聞報導】聚焦光通訊「主動元件（高功率光源與VCSEL）」領域動態。\n涉及關鍵廠商：聯亞（台灣 InP 矽光雷射磊晶片核心廠）、華星光（CW Laser 封裝與 800G 光引擎代工）。"
           },
           {
             "id": "opt_2874c140be29",
@@ -3533,7 +3556,7 @@
         "name": "被動元件",
         "subtitle": "FAU 與高精度光學件",
         "icon": "fiber",
-        "total_count": 27,
+        "total_count": 28,
         "highlights": [
           {
             "id": "opt_ac53981f2f0a",
@@ -4172,7 +4195,7 @@
         "name": "光引擎與光模組",
         "subtitle": "3.2T / 6.4T 進展",
         "icon": "module",
-        "total_count": 42,
+        "total_count": 45,
         "highlights": [
           {
             "id": "opt_da0d85f53f10",
@@ -5052,29 +5075,29 @@
       {
         "id": "demand",
         "label": "需求面",
-        "headline": "AI算力與資安升級驅動光互連需求",
-        "body": "輝達Vera Rubin量產與意法半導體Lumiere平台推升AI資料中心對光互連的需求。同時，Google力推OCS技術及資安升級帶動QKD需求，為光通訊市場注入百億美元規模的成長動能。",
+        "headline": "AI算力需求爆發，光進銅退成定局",
+        "body": "輝達Vera Rubin量產與CPO正式出貨，搭配意法半導體Lumiere平台與Google OCS技術，顯示AI資料中心正加速突破銅線傳輸極限，帶動百億美元光通訊商機。",
         "icon": "trend"
       },
       {
         "id": "product",
         "label": "產品面",
-        "headline": "CPO進入出貨元年與NPO技術先行",
-        "body": "輝達CPO正式出貨象徵「光進銅退」轉折點，市場預期NPO將率先放量，而CPO普及仍需克服FAU等封裝挑戰。意法半導體整合InP雷射技術，顯示矽光子與光電整合已成次世代產品核心。",
+        "headline": "CPO與矽光子技術邁向商用里程碑",
+        "body": "意法半導體整合InP雷射推AI光互連，德科立與中際旭創積極佈局LPO、NPO及CPO。市場預期NPO將先行放量，而CPO則需克服FAU等封裝技術瓶頸。",
         "icon": "layers"
       },
       {
         "id": "manufacturing",
         "label": "製造面",
-        "headline": "自動化封裝與矽光生產體系加速建構",
-        "body": "ficonTEC致力於自動化光子晶片封裝與檢測，強化矽光產業生產效率。隨著技術由模組轉向晶圓級，華為等大廠持續投資晶片製造，反映出製造端正朝向高度整合與自主化發展。",
+        "headline": "自動化封測與矽光生產體系趨於成熟",
+        "body": "ficonTEC強化矽光晶片自動化封裝檢測能力，華為加大晶片產業投資。隨著技術由模組轉向晶圓級，光引擎生產效率與自動化程度成為2027年供應鏈競爭關鍵。",
         "icon": "factory"
       },
       {
         "id": "supply_chain",
         "label": "供應鏈",
-        "headline": "地緣政治管制衝擊全球供應鏈佈局",
-        "body": "2026年出口管制法案與磷化銦限制，使美中晶片戰延燒至光通訊，衝擊邁威爾收購案並引發股價波動。台廠如聯亞、上詮雖具技術優勢，仍需在技術封鎖風險下謹慎佈局全球供應鏈。",
+        "headline": "地緣政治風險升溫，供應鏈面臨重組",
+        "body": "美中晶片戰與出口管制法案衝擊InP材料供應，影響Marvell收購案及Coherent股價。台廠聯亞、上詮、光聖憑藉技術優勢，在輝達與Google供應鏈中佔據戰略地位。",
         "icon": "globe"
       }
     ],

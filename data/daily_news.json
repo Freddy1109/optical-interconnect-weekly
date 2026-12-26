@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-27 00:03:47",
+  "updated_at": "2026-12-27 02:34:47",
   "last_trigger": "22:00",
   "last_slot": "22:00",
   "fetched_raw_count": 177,
-  "new_added_count": 15,
-  "total_count": 159,
+  "new_added_count": 5,
+  "total_count": 164,
   "today_count": 0,
   "category_counts": {
-    "end_customer": 13,
+    "end_customer": 14,
     "active": 32,
-    "passive": 32,
-    "module": 49,
+    "passive": 33,
+    "module": 52,
     "testing": 20,
     "market": 13
   },
@@ -511,6 +511,32 @@
       "brief": "上銀在投信積極作帳與機器人題材發酵下走強，24日收394.5元、創5年半新高，本周累計漲幅逾13%。 11月營收29.02億元，年增33%；前11月營收277.5億元，全年可望挑戰300億元新高。 滾珠螺桿、線性滑軌接單暢旺，部分半導體訂單能見度至2027年中，內資買盤支撐股價。\n傳動元件大廠上銀(2049-TW)在投信積極作帳下，以及機器人題材持續發酵，成為近期台股盤面焦點。上銀24日終場上漲15.5元、漲幅4.09%，收394.5元，創 5 年半新高；繼上周累計飆漲21.04%後，本周雖僅四個交易日，股價仍大漲13.36%，短線多頭氣勢強勁。 基本面方面，上銀11月自結營收29億227萬元，月增1.82%、年增33%，單月業績續攀高峰；累計今年前11月合併營收277億5,002萬元，年增25.89%，全年營…\n相關技術與進度：SiPh/PIC（量產擴張 / 3D 整合中）。\n文內關鍵數據／時程：2027年、13%、29.02億元、33%。"
     },
     {
+      "id": "opt_916ed929b7f0",
+      "title": "TSMC Writes How to Make It, Samsung How to Package It, GF How to Get Light In: Inside GlobalFoundries' Silicon Photonics Patents",
+      "bullet": "TSMC Writes How to Make It, Samsung How to Package It, GF How to Get Light In: Inside Global…",
+      "snippet": "TSMC Writes How to Make It, Samsung How to Package It, GF How to Get Light In: Inside GlobalFoundries' Silicon Photonics Patents Simple Tech Trend",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNSDNub00xVDhCeC1wd2xlZ1hOeDZOekZJTmV0eUFtVnlWTGQxRWljaEwxUU9NWVJRcUxwMXBPR1VYbW1EWm9IcUxqYV9iejBMamF2TjJGR0l5M0FxdU9WRkpJT09pUElmU3hSVlduRk9lbjBGaF94NG10aWMtVHk2UjNIYjRLOGNtOGgtT095aFhObWxRLVdndWVBb1Bqb1U2TUpnVmNDUQ?oc=5",
+      "source": "Simple Tech Trend",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-26 10:33:13",
+      "published_date": "2026-12-26",
+      "collected_at": "2026-12-27 02:33:51",
+      "entities": [
+        "台積電 TSMC"
+      ],
+      "tickers": [
+        "2330.TW / TSM"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 6,
+      "brief": "【Simple Tech Trend英文報導】原文聚焦「TSMC Writes How to Make It, Samsung How to Package It, GF How to Get Light In: Inside GlobalFoundries' Silicon Photonics Patents」，歸類於光通訊「光引擎與光模組（3.2T / 6.4T 進展）」環節。\n涉及關鍵廠商：台積電 TSMC（COUPE 矽光製程與 CoWoS-CPO 異質整合核心）。\n相關技術與進度：SiPh/PIC（量產擴張 / 3D 整合中）。"
+    },
+    {
       "id": "opt_3aeb6b87997b",
       "title": "Corning (GLW) Following AI Fiber Deals Looks Undervalued But Not Cheap",
       "bullet": "Corning 受惠 AI 基礎建設需求，光纖業務持續擴張。",
@@ -650,6 +676,32 @@
       "brief": "陳立武與兒子等創立的Salience Capital已募得逾8000萬美元，超越原訂5000萬美元目標。 基金鎖定Pre-Seed、Seed新創，涵蓋半導體、AI基礎設施、網安、醫療與機器人。 微軟、Salesforce、Zoom等高層及逾20家上市公司CEO參與出資，強化科技人脈連結。\n英特爾( INTC-US ) 執行長陳立武（Lip-Bu Tan）持續擴大在科技投資領域的布局。根據美國科技媒體《WIRED》22日報導，陳立武與兒子Andrew Tan及另外兩名共同創辦人設立的早期創投機構Salience Capital，已獲得超過8000萬美元的承諾出資，不僅超越原訂5000萬美元的募資目標，也吸引微軟( MSFT-US ) 、Salesforce( CRM-US ) 及Zoom( ZM-US ) 等科技…\n涉及關鍵廠商：Microsoft 微軟（Azure AI 資料中心與空芯光纖推動者）、Marvell（光通訊 DSP、矽光光引擎與 3.2T 方案）、Ayar Labs / Lightmatter（新創光學 I/O 與 CPO 光引擎先鋒）。\n文內關鍵數據／時程：1%、5%。"
     },
     {
+      "id": "opt_82678b219fa6",
+      "title": "PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了",
+      "bullet": "PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了。",
+      "snippet": "PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB5VHRmdlNkczZjNEtGS1VHSy1IQnNkajJiQkVid2NZeWYzLWw5NmhNbUdyYmJ3ZEpBbnhXYV9SS3RaNmFuOU9HWmxJdTJmRHd1dGlZeUJKWDV2d9IBX0FVX3lxTE1IeTJUbWVNYzBGVVJBVmNUVkIydUZYTmZxcEJEQXE5ZTE3andRYm9QNXhqMnZVVlZZQUZEYnhXM01qLV94NlYwYWR1T2FzS0V4bHBUTXotb1NPYTlhbnZZ?oc=5",
+      "source": "經濟日報",
+      "lang": "zh-TW",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-25 16:00:00",
+      "published_date": "2026-12-25",
+      "collected_at": "2026-12-27 02:33:51",
+      "entities": [
+        "聯亞",
+        "華星光"
+      ],
+      "tickers": [
+        "3081.TW",
+        "4979.TW"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 9,
+      "brief": "【經濟日報新聞報導】聚焦光通訊「主動元件（高功率光源與VCSEL）」領域動態。\n涉及關鍵廠商：聯亞（台灣 InP 矽光雷射磊晶片核心廠）、華星光（CW Laser 封裝與 800G 光引擎代工）。"
+    },
+    {
       "id": "opt_9166fb360042",
       "title": "光模組卡在一顆大家都想拿掉的晶片",
       "bullet": "光模組產業面臨關鍵晶片技術瓶頸，市場正尋求替代方案。",
@@ -693,6 +745,31 @@
       "relevance": 6,
       "ai_polished": true,
       "brief": "【观点网簡中報導】原文聚焦「华工科技800G和1.6T光模块已批量交付 客户覆盖头部厂商」，歸類於光通訊「光引擎與光模組（3.2T / 6.4T 進展）」環節。\n相關技術與進度：800G（已量產（主力出貨））、1.6T（量產爬坡（2026 主軸））。"
+    },
+    {
+      "id": "opt_708938bae53f",
+      "title": "Silicon photonics maker Xphor jumps 250% in $432M IPO debut",
+      "bullet": "Silicon photonics maker Xphor jumps 250% in $432M IPO debut",
+      "snippet": "Silicon photonics maker Xphor jumps 250% in $432M IPO debut Dealroom",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQYU9EN0N6bkNlQ2RXLTB0bU9LMWdFNi1zS0ZFRm4zbThVaWFzQlJSdmthcEpOZXkzRktsOWttRXhZOVVYa0VmeEY3TC1RbVFYNlZ1ckNKRG5WbDVCcmZBd3hfOFlBYVRnSWVvdXRWSEt1WVhJZjA2M1hlclQtVVMxYmN3bGVTbFhsUlQ4N3h3SEI5bkpDbnc?oc=5",
+      "source": "Dealroom",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-25 12:52:07",
+      "published_date": "2026-12-25",
+      "collected_at": "2026-12-27 02:33:51",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [
+        "$432M",
+        "250%"
+      ],
+      "relevance": 6,
+      "brief": "【Dealroom英文報導】聚焦光通訊「光引擎與光模組（3.2T / 6.4T 進展）」領域動態。\n相關技術與進度：SiPh/PIC（量產擴張 / 3D 整合中）。\n文內關鍵數據／時程：$432M、250%。"
     },
     {
       "id": "opt_3306e5a851f8",
@@ -751,6 +828,30 @@
       "relevance": 3,
       "ai_polished": true,
       "brief": "神準跨足AI伺服器電源，客戶訂單已接至2027年底，周漲約21%至131.5元 總經理林伯彰稱將把AI運算由雲端延伸至地端，結合AI伺服器、AI代理軟體與雲端管理平台 Raxol地端AI平台可串接內部資料庫與LLM，並布局100G/400G/800G交換器、北美外拓日本及東南亞\n相關技術與進度：800G（已量產（主力出貨））。\n文內關鍵數據／時程：2027年、21.2%、21%。"
+    },
+    {
+      "id": "opt_10d3975f1df2",
+      "title": "Corning Inc (GLW) Stock Price, Quote, News & History",
+      "bullet": "Corning Inc (GLW) Stock Price, Quote, News & History",
+      "snippet": "Corning Inc (GLW) Stock Price, Quote, News & History Benzinga",
+      "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE5HSndKcDBTSHRPRTFhQWtkbVFVMjVTNllxUjkwblBEbGROUlFuM1l4Q1JQXzZLdXpvRHNUbDB1SU90NHBpb1BSRnBR?oc=5",
+      "source": "Benzinga",
+      "lang": "en-US",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-25 05:59:00",
+      "published_date": "2026-12-25",
+      "collected_at": "2026-12-27 02:33:51",
+      "entities": [
+        "Corning 康寧"
+      ],
+      "tickers": [
+        "GLW (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3,
+      "brief": "【Benzinga英文報導】聚焦光通訊「被動元件（FAU 與高精度光學件）」領域動態。\n涉及關鍵廠商：Corning 康寧（AI 資料中心高密度光纖與 CPO 光學連接）。"
     },
     {
       "id": "opt_ab13530476f4",
@@ -1166,33 +1267,6 @@
       "metrics": [],
       "relevance": 3,
       "brief": "【Business Insider英文報導】原文聚焦「Coherent Market Insights Launches CoherentConnect, a 24x7 Autonomous AI Sales Agent for B2B Outbound Sales」，歸類於光通訊「主動元件（高功率光源與VCSEL）」環節。\n涉及關鍵廠商：Coherent（InP 雷射與高速光收發器垂直巨頭）。"
-    },
-    {
-      "id": "opt_82678b219fa6",
-      "title": "PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了",
-      "bullet": "QKD 技術受重視，聯亞、華星光等台廠有望受惠資安升級需求。",
-      "snippet": "PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB5VHRmdlNkczZjNEtGS1VHSy1IQnNkajJiQkVid2NZeWYzLWw5NmhNbUdyYmJ3ZEpBbnhXYV9SS3RaNmFuOU9HWmxJdTJmRHd1dGlZeUJKWDV2d9IBX0FVX3lxTE1IeTJUbWVNYzBGVVJBVmNUVkIydUZYTmZxcEJEQXE5ZTE3andRYm9QNXhqMnZVVlZZQUZEYnhXM01qLV94NlYwYWR1T2FzS0V4bHBUTXotb1NPYTlhbnZZ?oc=5",
-      "source": "經濟日報",
-      "lang": "zh-TW",
-      "category": "active",
-      "category_name": "主動元件",
-      "published_at": "2026-12-24 16:00:00",
-      "published_date": "2026-12-24",
-      "collected_at": "2026-12-26 11:33:55",
-      "entities": [
-        "聯亞",
-        "華星光"
-      ],
-      "tickers": [
-        "3081.TW",
-        "4979.TW"
-      ],
-      "tech_tags": [],
-      "metrics": [],
-      "relevance": 9,
-      "ai_polished": true,
-      "brief": "【經濟日報新聞報導】原文聚焦「PQC 之後 QKD 有望躍資安明日之星 聯亞、華星光等光通訊廠發達了」，歸類於光通訊「主動元件（高功率光源與VCSEL）」環節。\n涉及關鍵廠商：聯亞（台灣 InP 矽光雷射磊晶片核心廠）、華星光（CW Laser 封裝與 800G 光引擎代工）。"
     },
     {
       "id": "opt_60969c381768",
@@ -1645,6 +1719,30 @@
       "relevance": 3,
       "ai_polished": true,
       "brief": "【Barron's英文報導】原文聚焦「China’s Retaliation Target Might Be Marvell’s $115 Billion Deal for Lumentum」，歸類於光通訊「主動元件（高功率光源與VCSEL）」環節。\n涉及關鍵廠商：Lumentum（全球 EML / 高功率 CW 雷射晶片龍頭）、Marvell（光通訊 DSP、矽光光引擎與 3.2T 方案）。\n文內關鍵數據／時程：$115 B。"
+    },
+    {
+      "id": "opt_ffe541dc3282",
+      "title": "矽格砸10億元進駐竹科 搶攻矽光子、AI ASIC 測試商機",
+      "bullet": "矽格砸10億元進駐竹科 搶攻矽光子、AI ASIC 測試商機。",
+      "snippet": "矽格砸10億元進駐竹科 搶攻矽光子、AI ASIC 測試商機 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBzU3V6RlFDUGZmSjZReHV3SU9qR0JUQ0RGb0NzeE9tMWRnSktleG5ZTWdMQzZZbEdrQlZQaGlGN1RnWkt2QTRFMGRSSWRqTHVmSDBQUGRVNnlxQdIBX0FVX3lxTE5MZDY5WnhHYzVtRXBXR010VndBa29yYkpSd3B3YUtXZTV1Yms1VTVWdzRjTXhlUjdZXzE0VWM5QnlsXzR2dEx3cWRWeHd0bUlLakNEdEJJMjVPdzZ6UzFF?oc=5",
+      "source": "經濟日報",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-23 22:12:41",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-27 02:33:51",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [
+        "10億元"
+      ],
+      "relevance": 6,
+      "brief": "【經濟日報新聞報導】聚焦光通訊「光引擎與光模組（3.2T / 6.4T 進展）」領域動態。\n相關技術與進度：SiPh/PIC（量產擴張 / 3D 整合中）。\n文內關鍵數據／時程：10億元。"
     },
     {
       "id": "opt_d8722d7e03b6",
@@ -3365,6 +3463,32 @@
       "metrics": [],
       "relevance": 3,
       "brief": "【工商時報新聞報導】聚焦光通訊「被動元件（FAU 與高精度光學件）」領域動態。\n涉及關鍵廠商：先進光（高精度光學件與 V-Groove 送樣切入）。\n相關技術與進度：CPO（認證中 / 早期試產）。"
+    },
+    {
+      "id": "opt_d61505760252",
+      "title": "輝達Rubin引爆CPO商機！「這大廠」後年EPS衝18.6元 目標價衝破550元",
+      "bullet": "輝達Rubin引爆CPO商機！「這大廠」後年EPS衝18.6元 目標價衝破550元。",
+      "snippet": "輝達Rubin引爆CPO商機！「這大廠」後年EPS衝18.6元 目標價衝破550元 三立新聞",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5aQjBIYWZHS0FYOWJseG41RXFSNjdqTndyWWF1SnoteXpYZ3VSalVsWUttRHRWbTd1MzdmbWJxLTFhTjI0OWJXbklLQQ?oc=5",
+      "source": "三立新聞",
+      "lang": "zh-TW",
+      "category": "end_customer",
+      "category_name": "終端客戶",
+      "published_at": "2026-12-21 02:22:05",
+      "published_date": "2026-12-21",
+      "collected_at": "2026-12-27 02:33:51",
+      "entities": [
+        "NVIDIA 輝達"
+      ],
+      "tickers": [
+        "NVDA (US)"
+      ],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [],
+      "relevance": 3,
+      "brief": "【三立新聞新聞報導】聚焦光通訊「終端客戶（雷射供應與AI雲端需求）」領域動態。\n涉及關鍵廠商：NVIDIA 輝達（AI 算力與 CPO 交換器架構定義者）。\n相關技術與進度：CPO（認證中 / 早期試產）。"
     },
     {
       "id": "opt_704a76406764",
