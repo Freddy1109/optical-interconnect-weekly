@@ -285,7 +285,7 @@ def _gemini_polish_bullets(items: List[Dict[str, Any]]) -> None:
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
     }).encode("utf-8")
-    for model_name in ("gemini-2.5-flash", "gemini-2.0-flash"):
+    for model_name in ("gemini-flash-latest", "gemini-3-flash-preview", "gemini-3.1-flash-lite"):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
         try:
             req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})

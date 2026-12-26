@@ -650,23 +650,22 @@ def _gemini_generate_report(
 }}
 company_impact_matrix 請提供 8–12 家最關鍵之台灣與國際代表廠商。"""
 
-    # 策略階梯：先嘗試 Gemini 2.5 Flash + Google Search 即時聯網查證，控制 thinkingBudget 與 maxOutputTokens 確保快又完整
+    # 策略階梯：使用 Google 永續別名 gemini-flash-latest 與現役 Gemini 3 / 3.1 系列，優先啟用 Google Search 即時聯網查證
     attempts = [
-        ("gemini-2.5-flash", True, 38, {"thinkingBudget": 1024}),
-        ("gemini-2.5-flash", False, 24, {"thinkingBudget": 512}),
-        ("gemini-2.5-flash-lite", True, 24, None),
-        ("gemini-2.0-flash", True, 24, None),
-        ("gemini-2.0-flash", False, 18, None),
+        ("gemini-flash-latest", True, 38),
+        ("gemini-3-flash-preview", True, 34),
+        ("gemini-3.1-flash-lite", True, 26),
+        ("gemini-flash-latest", False, 24),
+        ("gemini-3.1-flash-lite", False, 20),
+        ("gemini-flash-lite-latest", False, 18),
     ]
     errors: List[str] = []
-    for model_name, use_search, timeout_sec, think_cfg in attempts:
+    for model_name, use_search, timeout_sec in attempts:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
         gen_cfg: Dict[str, Any] = {
             "temperature": 0.25,
             "maxOutputTokens": 8192,
         }
-        if think_cfg is not None:
-            gen_cfg["thinkingConfig"] = think_cfg
         req_payload: Dict[str, Any] = {
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": gen_cfg,
@@ -739,7 +738,7 @@ def diagnose_gemini_and_store() -> Dict[str, Any]:
     except Exception as e:
         out["models_error"] = f"{type(e).__name__}: {e}"
 
-    for test_model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+    for test_model in ("gemini-flash-latest", "gemini-3-flash-preview", "gemini-3.1-flash-lite"):
         p_url = f"https://generativelanguage.googleapis.com/v1beta/models/{test_model}:generateContent?key={urllib.parse.quote(api_key)}"
         payload = json.dumps({
             "contents": [{"parts": [{"text": "Reply with OK"}]}],
