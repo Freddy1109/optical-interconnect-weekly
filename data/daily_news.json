@@ -1,0 +1,2527 @@
+{
+  "ok": true,
+  "updated_at": "2026-12-26 10:05:59",
+  "last_trigger": "12:00",
+  "last_slot": "12:00",
+  "fetched_raw_count": 112,
+  "new_added_count": 89,
+  "total_count": 89,
+  "today_count": 1,
+  "category_counts": {
+    "end_customer": 5,
+    "active": 18,
+    "passive": 11,
+    "module": 36,
+    "testing": 9,
+    "market": 10
+  },
+  "categories": [
+    {
+      "id": "end_customer",
+      "name": "終端客戶",
+      "subtitle": "雷射供應與AI雲端需求",
+      "icon": "server",
+      "color": "#1a56a8",
+      "keywords": [
+        "aws",
+        "amazon",
+        "oracle",
+        "google",
+        "alphabet",
+        "meta",
+        "microsoft",
+        "azure",
+        "nvidia",
+        "輝達",
+        "amd",
+        "broadcom",
+        "博通",
+        "openai",
+        "xai",
+        "anthropic",
+        "csp",
+        "hyperscaler",
+        "雲端巨頭",
+        "雲端服務",
+        "ai資料中心",
+        "ai 資料中心",
+        "ai基礎設施",
+        "ai 基礎設施",
+        "ai infrastructure",
+        "capex",
+        "資本支出",
+        "stmicro",
+        "意法半導體",
+        "scale-out",
+        "scale-up",
+        "光互連合作",
+        "rubin",
+        "blackwell",
+        "spectrum-x",
+        "quantum-x",
+        "tpu",
+        "trainium",
+        "mtia",
+        "asic"
+      ]
+    },
+    {
+      "id": "active",
+      "name": "主動元件",
+      "subtitle": "高功率光源與VCSEL",
+      "icon": "chip",
+      "color": "#1a56a8",
+      "keywords": [
+        "cw laser",
+        "cw雷射",
+        "cw 雷射",
+        "高功率雷射",
+        "雷射晶片",
+        "雷射二極體",
+        "eml",
+        "dfb",
+        "vcsel",
+        "pcsel",
+        "inp",
+        "磷化銦",
+        "磊晶",
+        "epiwafer",
+        "photodiode",
+        "pd晶片",
+        "光源",
+        "els",
+        "external laser",
+        "外置光源",
+        "源杰",
+        "源傑",
+        "光環",
+        "聯亞",
+        "全新",
+        "環宇",
+        "華星光",
+        "長光華芯",
+        "lumentum",
+        "coherent",
+        "axt",
+        "axti",
+        "macom",
+        "sumitomo electric",
+        "住友電工",
+        "古河電工",
+        "furukawa",
+        "mitsubishi electric",
+        "三菱電機",
+        "broadcom laser",
+        "laser diode",
+        "indium phosphide",
+        "dml",
+        "soa"
+      ]
+    },
+    {
+      "id": "passive",
+      "name": "被動元件",
+      "subtitle": "FAU 與高精度光學件",
+      "icon": "fiber",
+      "color": "#1a56a8",
+      "keywords": [
+        "fau",
+        "fiber array",
+        "光纖陣列",
+        "v-groove",
+        "v型槽",
+        "v槽",
+        "mpo",
+        "mt ferrule",
+        "插芯",
+        "光纖連接器",
+        "光學元件",
+        "微透鏡",
+        "microlens",
+        "濾光片",
+        "隔離器",
+        "isolator",
+        "法拉第",
+        "保偏光纖",
+        "pm fiber",
+        "空芯光纖",
+        "hollow-core",
+        "hcf",
+        "光纖纜線",
+        "ocs",
+        "光交換機",
+        "光開關",
+        "天孚",
+        "天孚通信",
+        "光聖",
+        "上詮",
+        "波若威",
+        "聯光通",
+        "先進光",
+        "太辰光",
+        "仕佳光子",
+        "康寧",
+        "corning",
+        "senko",
+        "us conec",
+        "合聖",
+        "前鼎",
+        "眾達",
+        "光被動",
+        "被動元件",
+        "光耦合元件"
+      ]
+    },
+    {
+      "id": "module",
+      "name": "光引擎與光模組",
+      "subtitle": "3.2T / 6.4T 進展",
+      "icon": "module",
+      "color": "#1a56a8",
+      "keywords": [
+        "光引擎",
+        "optical engine",
+        "oe",
+        "光模組",
+        "光收發模組",
+        "transceiver",
+        "cpo",
+        "npo",
+        "lpo",
+        "lro",
+        "矽光子",
+        "矽光",
+        "silicon photonics",
+        "siph",
+        "pic",
+        "eic",
+        "3d異質整合",
+        "異質整合",
+        "coupe",
+        "台積電",
+        "tsmc",
+        "1.6t",
+        "3.2t",
+        "6.4t",
+        "800g",
+        "1.6tbps",
+        "3.2tbps",
+        "6.4tbps",
+        "400g",
+        "中際旭創",
+        "旭創",
+        "innolight",
+        "新易盛",
+        "eoptolink",
+        "光迅",
+        "accelink",
+        "義禾",
+        "英偉芯",
+        "聯鈞",
+        "智邦",
+        "訊芯",
+        "日月光",
+        "ase",
+        "marvell",
+        "fabrinet",
+        "aaoi",
+        "applied optoelectronics",
+        "ayar labs",
+        "celestial ai",
+        "lightmatter",
+        "ranovus",
+        "nubix",
+        "enablence",
+        "cisco",
+        "acacia",
+        "arista",
+        "co-packaged optics",
+        "near-packaged optics",
+        "pluggable",
+        "可插拔"
+      ]
+    },
+    {
+      "id": "testing",
+      "name": "製造與檢測",
+      "subtitle": "高功測試與晶粒測試",
+      "icon": "testing",
+      "color": "#1a56a8",
+      "keywords": [
+        "200g/lane",
+        "224g",
+        "448g",
+        "光電測試",
+        "晶粒測試",
+        "die-level",
+        "die level",
+        "wafer-level",
+        "晶圓級測試",
+        "測試光源",
+        "insertion",
+        "光耦合",
+        "主動對準",
+        "active alignment",
+        "自動化組裝",
+        "封裝前測試",
+        "量測",
+        "檢測",
+        "探針卡",
+        "probe card",
+        "點測",
+        "分選",
+        "燒錄",
+        "老化測試",
+        "burn-in",
+        "良率",
+        "閎康",
+        "keysight",
+        "是德",
+        "光焱",
+        "光焱科技",
+        "旺矽",
+        "穎崴",
+        "致茂",
+        "均豪",
+        "志聖",
+        "惠特",
+        "汎銓",
+        "宜特",
+        "exfo",
+        "viavi",
+        "formfactor",
+        "ficontec",
+        "mycronic",
+        "advantest",
+        "teradyne",
+        "anritsu",
+        "安立知",
+        "矽格",
+        "京元電",
+        "矽品",
+        "封測",
+        "先進封裝測試"
+      ]
+    },
+    {
+      "id": "market",
+      "name": "市場與技術",
+      "subtitle": "需求預測與供應鏈布局",
+      "icon": "chart",
+      "color": "#1a56a8",
+      "keywords": [
+        "trendforce",
+        "集邦",
+        "lightcounting",
+        "yole",
+        "omdia",
+        "gartner",
+        "idc",
+        "資策會",
+        "mic",
+        "工研院",
+        "itri",
+        "semi",
+        "矽光子聯盟",
+        "ofc",
+        "ecoc",
+        "cioe",
+        "光博會",
+        "市場規模",
+        "需求預測",
+        "預估",
+        "出貨量",
+        "滲透率",
+        "cagr",
+        "非中供應鏈",
+        "去中化",
+        "供應鏈多元化",
+        "出口管制",
+        "美中科技管制",
+        "關稅",
+        "tariff",
+        "export control",
+        "白皮書",
+        "路線圖",
+        "roadmap",
+        "標準組織",
+        "oif",
+        "ieee",
+        "產業展望",
+        "供需缺口",
+        "缺貨",
+        "漲價",
+        "產能瓶頸"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "opt_13a8a2848a89",
+      "title": "China’s First 8-Inch Silicon Photonics Fab Trails TSMC and GlobalFoundries’ 12-Inch Lines, But Its 90nm Process Needs No EUV Scanners to Scale AI",
+      "bullet": "China’s First 8-Inch Silicon Photonics Fab Trails TSMC and GlobalFoundries’ 12-Inch Lines, B…",
+      "snippet": "China’s First 8-Inch Silicon Photonics Fab Trails TSMC and GlobalFoundries’ 12-Inch Lines, But Its 90nm Process Needs No EUV Scanners to Scale AI Wccftech",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNGhFR202dzBRRmRBdWY2ZU9rZ2E0MS0tdEJNZ2g5UTV4a29mYm4wOGZkaUU5UVpLR2RnZHowcEgyb2ZQWk5sVU9VVU5zb2pENzIxRXR3c1REUW1yNEtuZGJsODMwVTFCdWVHNGVKUWNMMkd4MVVPTm82TVd6ak1BV1llNUVkZVNlNEtn0gGQAUFVX3lxTE1heE1NUEpmdGFQUTZ1TE83bm52ODFPOFJPb2R4T3ZJUXZoUkdXZWl0aEUwdm9ZVnE0ZGRzcVpQQ1NLaXdTcHRTb2RtTDJhQkVKVUpseUJKNjMzd2w3b283NHJZMmx6Z2xBWDc5M0dqbUl2TFR4d3RMMjZERVREcWhDMFlDSURla1VPdDJQN1JTdw?oc=5",
+      "source": "Wccftech",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-26 02:20:50",
+      "published_date": "2026-12-26",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "台積電 TSMC"
+      ],
+      "tickers": [
+        "2330.TW / TSM"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
+      "id": "opt_1efc2cab4ec4",
+      "title": "华工科技800G和1.6T光模块已批量交付 客户覆盖头部厂商",
+      "bullet": "华工科技800G和1.6T光模块已批量交付 客户覆盖头部厂商。",
+      "snippet": "华工科技800G和1.6T光模块已批量交付 客户覆盖头部厂商 观点网",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5NVF9WaEhWVUhjWEE0SGpieGp4TFBRT3NCM0tYdjZlTkRSOUtPbkhvaTFtM3ZZcmtwTVFZQWk1Nl9KbWJ2dEZMbU1DS2FvaVAzWkZuS3ZBSmRTdTMwd0Q5VkNB?oc=5",
+      "source": "观点网",
+      "lang": "zh-CN",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-25 15:46:36",
+      "published_date": "2026-12-25",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "800G",
+        "1.6T"
+      ],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
+      "id": "opt_a4edfb927857",
+      "title": "〈熱門股〉神準搶攻地端AI訂單看到2027年底 谷底反彈周漲21.2%",
+      "bullet": "〈熱門股〉神準搶攻地端AI訂單看到2027年底 谷底反彈周漲21.2%。",
+      "snippet": "神準跨足AI伺服器電源，客戶訂單已接至2027年底，周漲約21%至131.5元 總經理林伯彰稱將把AI運算由雲端延伸至地端，結合AI伺服器、AI代理軟體與雲端管理平台 Raxol地端AI平台可串接內部資料庫與LLM，並布局100G/400G/800G交換器、北美外拓日本及東南亞",
+      "link": "https://news.cnyes.com/news/id/6704488",
+      "source": "鉅亨網",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-25 09:00:32",
+      "published_date": "2026-12-25",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "800G"
+      ],
+      "metrics": [
+        "2027年",
+        "21.2%",
+        "21%"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_f9a0261cbdc9",
+      "title": "Ciena vs. Lumentum: Which Optical Networking Stock Is the Better Buy?",
+      "bullet": "Ciena vs. Lumentum: Which Optical Networking Stock Is the Better Buy?",
+      "snippet": "Ciena vs. Lumentum: Which Optical Networking Stock Is the Better Buy? The Globe and Mail",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNYkZEcmdmSHphZ1RRQngwR0dHbWp3bDlqbzEyTnU4NjFtX1J5YTRqVk05SkEtZXo4MnJkNU1wT2tKM1FkNHpuNTNvdk4tbUpjQmFoaDU3N0ZNa2QtRGg5N0E4RDF2eUlERi1qTEc4b0NQb3VkNDUyWWwyck83NmpHTzZSZzF4bzFnNFAwOUVWanRQZE9uWm4yeGlUVVZ1UW1jV0dnZ0RucFM3TnhRdkF3S2hjd1BqaTlzRnd0ejlzU3VBMG5Tdjd6RmpFTktPQ1hxazJpZ0JLS2VMU2w3em9reFpPeDZNQQ?oc=5",
+      "source": "The Globe and Mail",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-25 02:27:35",
+      "published_date": "2026-12-25",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "Lumentum"
+      ],
+      "tickers": [
+        "LITE (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_3c2bf2a5619f",
+      "title": "Can Coherent's Manufacturing Expansion Unlock Its Next Growth Phase?",
+      "bullet": "Can Coherent's Manufacturing Expansion Unlock Its Next Growth Phase?",
+      "snippet": "Can Coherent's Manufacturing Expansion Unlock Its Next Growth Phase? Nasdaq",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTlpRRmg1djdmMG5RQ1I1a0RRQVdtTkVPR05XT0lUM01KSlRFZkhYdGprYzkxOEZtRTBLX21lQUUydEdOXzVPZWpUcE8wQTNpUklNaVFGT2ZYUGZoQXdiaTl3Y1dpUUVYcV9pLUZqWDlZYWd0X3psejFfdnZ3UUhyTlppd3ZSSW91NFB2RVQ0a1RxcWMyLU9VYkdYdkp5cEE?oc=5",
+      "source": "Nasdaq",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-25 01:50:00",
+      "published_date": "2026-12-25",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "Coherent"
+      ],
+      "tickers": [
+        "COHR (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_da0d85f53f10",
+      "title": "產業龍頭中際旭創喊光模組出貨看旺 聯亞、全新沾光",
+      "bullet": "產業龍頭中際旭創喊光模組出貨看旺 聯亞、全新沾光。",
+      "snippet": "產業龍頭中際旭創喊光模組出貨看旺 聯亞、全新沾光 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5GN2prMndKaktHN191M19FMW11TFdUa2QzUmUtdnV1NDk3V2ZxLVdaZ1hqc2hRVGpvdUhkUTk5QXNINVBXT0JLUVFGMV83RXdxQnRnTTNuZUFqd9IBX0FVX3lxTE1qVVFHS2dTdmw2OXdIMHZ2MnI3d3ViQndUQXg1djdzb1BBMHBiNE92RmRDdDV0dmV4TkdGM1RGS0dQVERSNEw5TmRXNWgzYmFLMzJhWUdXRk1sNkRZcEFj?oc=5",
+      "source": "經濟日報",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-25 01:29:56",
+      "published_date": "2026-12-25",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "聯亞",
+        "全新",
+        "中際旭創 InnoLight"
+      ],
+      "tickers": [
+        "3081.TW",
+        "2455.TW",
+        "300308.SZ"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 12
+    },
+    {
+      "id": "opt_8b988d993212",
+      "title": "美中晶片戰燒向光通訊！？威爾1,150億美元收購案恐遭中國拖延 券商估成交率僅55%",
+      "bullet": "美中晶片戰燒向光通訊！？威爾1,150億美元收購案恐遭中國拖延 券商估成交率僅55%。",
+      "snippet": "美國收緊先進AI晶片出口管制後，Rosenblatt稱中國恐以磷化銦(InP)出口許可作為反制。 該券商估邁威爾收購Lumentum案成交機率僅55%至60%，最可能是中國拉長反壟斷審查後附條件批准。 摩根大通估全球資料中心光通訊市場今年逾450億美元，2028年將逾750億美元。",
+      "link": "https://news.cnyes.com/news/id/6703401",
+      "source": "鉅亨網",
+      "lang": "zh-TW",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-24 21:30:04",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "Lumentum"
+      ],
+      "tickers": [
+        "LITE (US)"
+      ],
+      "tech_tags": [
+        "EML/InP"
+      ],
+      "metrics": [
+        "2028年",
+        "1,150億美元",
+        "55%",
+        "60%",
+        "450億美元",
+        "750億美元"
+      ],
+      "relevance": 8
+    },
+    {
+      "id": "opt_b8da706a6832",
+      "title": "Coherent Market Insights Launches CoherentLead, an AI-Powered B2B Prospecting and Sales Intelligence Platform",
+      "bullet": "Coherent Market Insights Launches CoherentLead, an AI-Powered B2B Prospecting and Sales Inte…",
+      "snippet": "Coherent Market Insights Launches CoherentLead, an AI-Powered B2B Prospecting and Sales Intelligence Platform Business Insider",
+      "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOVER2WUFLT2l3Mk5oTTRsZ3NRbmo4NHdqaU5HVWRWd19FQWw2UEpCQjBrX0JZUnhrUzhTZkVYRU4xcU9qalRoTnUxamVncFVmZEV1VFk3c2lra1hZUWhxNnZfamNOS0I3cXFCWURNU1BXdTc1UWNRdUc4djlpa0NMZkxwbGxiMlNCcHhRTlBCUHROTjZLZy02bHJWcHAzMkluckJZb3prSWYwdHBYY1h4U2UzU1IwbGphd3l2S2pZODdjZjRoMXFNU1l0WHIwbm5IMFBCUjlzSElscGtLQ24xNFpfTXJ1ZnB5cVo4ZXZqaFJUVkdaSFpuZUNfbjVlLVlOb0JIaGNaZThfTUNINl9fcUVDeUlNbEU?oc=5",
+      "source": "Business Insider",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-24 19:34:00",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "Coherent"
+      ],
+      "tickers": [
+        "COHR (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_ac53981f2f0a",
+      "title": "2027 台灣光通訊供應鏈地圖：聯亞、上詮、光聖各做什麼？",
+      "bullet": "2027 台灣光通訊供應鏈地圖：聯亞、上詮、光聖各做什麼？",
+      "snippet": "2027 台灣光通訊供應鏈地圖：聯亞、上詮、光聖各做什麼？ vocus",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5Iak1NZjJyUjdkT05WYWtLOHdvT2FaYzNqMDNOdTYzRjVsUmdvUXA0RnktbWlyUTJ1TE9rcVMyckdLYUQ2b3htZ1hGcFF6SlhpYy03S1hxWlJadXBodlHSAWNBVV95cUxPLU5UWWU3dFBFaE1VeFM5eFFTOGcxczVEMzVNeGNVSm9zNzRreEFKbzRYeE9fT3pNMENkRjE0QlAwYWVFNHJnbFpkYUtQT29CVVVhSmdGVUdoZlhPakhGTzNiUVU?oc=5",
+      "source": "vocus",
+      "lang": "zh-TW",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-24 19:13:16",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "聯亞",
+        "光聖",
+        "上詮"
+      ],
+      "tickers": [
+        "3081.TW",
+        "6442.TW",
+        "3363.TW"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "2027"
+      ],
+      "relevance": 12
+    },
+    {
+      "id": "opt_f5a19ccb8164",
+      "title": "Tower Bets $4 Billion on Silicon Photonics as AI Data Center Demand Reshapes Foundry Race",
+      "bullet": "Tower Bets $4 Billion on Silicon Photonics as AI Data Center Demand Reshapes Foundry Race",
+      "snippet": "Tower Bets $4 Billion on Silicon Photonics as AI Data Center Demand Reshapes Foundry Race BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9CbF9RZFRyUVVKd2loZ0dBYWRNaTlKUmxLZHdheXlwZ1g2YVRKenZ3LVVJR3VqUko5MjRnRWl5NXEzZEFjTm1QLTVBQmVqQkdQTVJiRU5yanVrSjRKUlZ1eTJkNHRyS3dyUDhzbVRCVkQ3MjQtQVE?oc=5",
+      "source": "BigGo Finance",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-24 18:08:54",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [
+        "$4 B"
+      ],
+      "relevance": 6
+    },
+    {
+      "id": "opt_a1862b12b59e",
+      "title": "中際旭創某大客户可能削減訂單？花旗稱：據其瞭解，並非該\"大客户\"；2027年訂單影響有限，2028年早期能見度積極",
+      "bullet": "中際旭創某大客户可能削減訂單？花旗稱：據其瞭解，並非該\"大客户\"；2027年訂單影響有限，2028年早期能見度積極。",
+      "snippet": "中際旭創某大客户可能削減訂單？花旗稱：據其瞭解，並非該\"大客户\"；2027年訂單影響有限，2028年早期能見度積極 TradingView",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9odjRlbk5qM0VRQUwwa0VNdjVGY1JEV09qM2NtNWhWSXlkV0o1ay1vVkc0SEZEQ3RXWWYtU2tfYktfaE8xX0NnYmFmRDdRVnRwNTZrWUtUaF9pMzFSc1VvWEM1cTVubjFKT1E?oc=5",
+      "source": "TradingView",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-24 17:56:47",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "中際旭創 InnoLight"
+      ],
+      "tickers": [
+        "300308.SZ"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "2027年",
+        "2028年"
+      ],
+      "relevance": 6
+    },
+    {
+      "id": "opt_5fc286880bca",
+      "title": "意法擴大與AWS合作供雷射 支援AI資料中心雲端光互連",
+      "bullet": "意法擴大與AWS合作供雷射 支援AI資料中心雲端光互連。",
+      "snippet": "意法擴大與AWS合作供雷射 支援AI資料中心雲端光互連 新電子",
+      "link": "https://news.google.com/rss/articles/CBMivwJBVV95cUxPQ1JzUk9QN09DcVY1bHlRYmpiVXd5N2gxZklmdVRaczllbk9qbTRYOC1OOHJ1ZmFpNWhzcVBwUUIwYThnTGcxVWN0d3JkaHM5TW9pbHF0LUFyZy13Wk5Da0RGZENSNDN2UEFQRW16cDM0ZTNiNmVNTUtFV051aHFORzAxeEFMWktwZ2dfX2NsVVI4Y29aYWJPc3NzbUc2ckZFLW5OMHZzeFQzRTlzaTRVQVBxTXpkcXBVQWhtOHJGSW5WOWpWcDQ2Vkk1MllqcHpNc2NZSDk4WnJMRC1HUHVCbXp5QXZBNUd5RTh0RlJudUlHb1dqVjZhZFdlYWxJZUI3cHRtRmxfbTdKOVdrcEg1MU94YUVtRS0tUGNuQlZyVWk5dzBmNEhFTlhWTnNJRHh5UDUwbkFNcXhwRjRTUHY0?oc=5",
+      "source": "新電子",
+      "lang": "zh-TW",
+      "category": "end_customer",
+      "category_name": "終端客戶",
+      "published_at": "2026-12-24 17:27:09",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "AWS (Amazon)"
+      ],
+      "tickers": [
+        "AMZN (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_60969c381768",
+      "title": "面板雙虎卡位光通訊 群創報捷 傳躋身輝達、Google 關鍵元件代工夥伴",
+      "bullet": "面板雙虎卡位光通訊 群創報捷 傳躋身輝達、Google 關鍵元件代工夥伴。",
+      "snippet": "面板雙虎卡位光通訊 群創報捷 傳躋身輝達、Google 關鍵元件代工夥伴 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1sQVdlVGs4ZEM0S2RBN3E0OXNCWS1LUnM3T1o4NGM4UzZuaEM0ektrYlpISTR0emFEdng4Y1lMMkdQWDBEWnRWNno0bGxUU3E5UFdqWjJWT3I1Z9IBX0FVX3lxTE1Mc19ITndKeDVjczk1LUdfdzVtdjRyN1FoQnJOVlltbkJvdUdkWExoV0FIazNrQWQwSjlaV3d3eVJPUER6YTR1c3FoRjBsUDBCY1RKNG5rTDRRc0lRMXRn?oc=5",
+      "source": "經濟日報",
+      "lang": "zh-TW",
+      "category": "end_customer",
+      "category_name": "終端客戶",
+      "published_at": "2026-12-24 16:00:00",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "NVIDIA 輝達",
+        "Google / Alphabet"
+      ],
+      "tickers": [
+        "NVDA (US)",
+        "GOOGL (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_aaae04b2eab5",
+      "title": "台積電寫怎麼做，NVIDIA 寫怎麼用，三星寫怎麼包：拆解三星的 CPO 專利佈局",
+      "bullet": "台積電寫怎麼做，NVIDIA 寫怎麼用，三星寫怎麼包：拆解三星的 CPO 專利佈局。",
+      "snippet": "台積電寫怎麼做，NVIDIA 寫怎麼用，三星寫怎麼包：拆解三星的 CPO 專利佈局 Simple Tech Trend",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQbEhjS0h3c2stRGlFZXpybXBZTW1IRXRkQTlCdktvLV9MRVVkeVFFMUdfdVRtYkU0cGRnbmx5blkyQjhaczVEeEtEM1QyNFlacFNfZEMxUTZ3S3l5b2dkUWVNaDY4WFdhMm1WRGthZ0dCODFvNlhyQ25IcjRhUnVDYnBlZVdDWV8yQlYwdVlacTB6UVk?oc=5",
+      "source": "Simple Tech Trend",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-24 14:27:03",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "NVIDIA 輝達",
+        "台積電 TSMC"
+      ],
+      "tickers": [
+        "NVDA (US)",
+        "2330.TW / TSM"
+      ],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_ba4afb570072",
+      "title": "中際旭創：在手訂單未減，明年出貨料續較快成長",
+      "bullet": "中際旭創：在手訂單未減，明年出貨料續較快成長。",
+      "snippet": "中際旭創：在手訂單未減，明年出貨料續較快成長 台視全球資訊網",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQeDJHS1BiaUQ4bXZDRHI3d3gyOUpIZGE1MlFZWFhiRU5JRVl1TUVDdmJOWGVOQlJRUTE2alNMSTJNdDBpT29qbVU0Ukd6RkNYc3Q3cjlaLVY2Y3duZnlDekFKQnYtVWJndnYybE91UEc2N2h2VGN6djFyelV5ellxUzZhT0VZbUM1WjZub1gwOGY3MGZvVERBUVFMNW8?oc=5",
+      "source": "台視全球資訊網",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-24 13:33:06",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "中際旭創 InnoLight"
+      ],
+      "tickers": [
+        "300308.SZ"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
+      "id": "opt_bf5a5da46f8e",
+      "title": "STMicroelectronics Unveils AI Data Center Optical Engine Platform - THE ELEC, Korea Electronics Industry Media",
+      "bullet": "STMicroelectronics Unveils AI Data Center Optical Engine Platform - THE ELEC, Korea Electron…",
+      "snippet": "STMicroelectronics Unveils AI Data Center Optical Engine Platform THE ELEC, Korea Electronics Industry Media",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5jYjlxRkFfWlF2dHNDZmEyME9LRWxjQjVrNTJxQnBjVEd0dkllQUJRZkdCQnU3NkN0MWk4SU93VzhLX2NBUWxhQ3RLNmpKX0hzLS1NYXR5aUd6UEJIeFpzZ21wb2syLTQ?oc=5",
+      "source": "THE ELEC, Korea Electronics Industry Media",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-24 13:17:09",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "STMicroelectronics"
+      ],
+      "tickers": [
+        "STM (EU)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_328035df8e74",
+      "title": "智邦、啟碁、光聖...繼CPO、矽光子，OCS成光通訊新焦點！3檔概念股比一比",
+      "bullet": "智邦、啟碁、光聖...繼CPO、矽光子，OCS成光通訊新焦點！3檔概念股比一比。",
+      "snippet": "智邦、啟碁、光聖...繼CPO、矽光子，OCS成光通訊新焦點！3檔概念股比一比 Smart自學網",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9RNnRjeVRlV1dZV0plZTdXVkttRnV6aFRuckFkemh2X1l2dlBxWEZOTHd1aE5aTXVEOWt0OGZiSUlSYi1uejhnLWkzVlRtSl9OcXRFRkNINnNIeDRmS0pLX0N0NExOT09ZaXhfeXdlM0syWDBjYTlseTNUZF8?oc=5",
+      "source": "Smart自學網",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-24 11:30:04",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "光聖",
+        "智邦"
+      ],
+      "tickers": [
+        "6442.TW",
+        "2345.TW"
+      ],
+      "tech_tags": [
+        "CPO",
+        "SiPh/PIC",
+        "空芯光纖/OCS"
+      ],
+      "metrics": [],
+      "relevance": 18
+    },
+    {
+      "id": "opt_e4451f93f6d7",
+      "title": "两个月狂揽60亿订单背后，隐现源杰科技的追光“生意经”",
+      "bullet": "两个月狂揽60亿订单背后，隐现源杰科技的追光“生意经”。",
+      "snippet": "两个月狂揽60亿订单背后，隐现源杰科技的追光“生意经” 中华网财经",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5iX0JfQVppcVE3RDZSSFZLLXNBUUU3ZWJYZndtNm42cHZuUWdsa1VycUJ3WWpKNkxLZXJGRmlHR3hfNDRyYWVzcDNrMENLamVidFdqVHVxcTJScHVqaG0ySXVsNWljQ1drbWVraUtB?oc=5",
+      "source": "中华网财经",
+      "lang": "zh-CN",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-24 10:51:53",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "源杰科技"
+      ],
+      "tickers": [
+        "688498.SH"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_04313e2d79f1",
+      "title": "光通訊下一個爆紅題材是它？Google力推OCS，智邦、啟碁、光聖搶攻百億美元商機-股市最錢線-台股",
+      "bullet": "光通訊下一個爆紅題材是它？Google力推OCS，智邦、啟碁、光聖搶攻百億美元商機-股市最錢線-台股。",
+      "snippet": "光通訊下一個爆紅題材是它？Google力推OCS，智邦、啟碁、光聖搶攻百億美元商機-股市最錢線-台股 商周財富網",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1oVVZGMmZnVUpENkVlV3kxODRWQzl0ekFka3NPTWdFM2FIeDNZMFFTdXZsNHVhZU1ONTV6QkFrN3VvQWI0c0xlOFc3X2RYeXVOenZPb01Gc3NDMXZmX1FqY3FVYndjd3N5eDJVT2FKUTFZb0x1UkE?oc=5",
+      "source": "商周財富網",
+      "lang": "zh-TW",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-24 10:04:16",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "Google / Alphabet",
+        "光聖",
+        "智邦"
+      ],
+      "tickers": [
+        "GOOGL (US)",
+        "6442.TW",
+        "2345.TW"
+      ],
+      "tech_tags": [
+        "空芯光纖/OCS"
+      ],
+      "metrics": [],
+      "relevance": 9
+    },
+    {
+      "id": "opt_806536f890e1",
+      "title": "外网雄文! ficonTEC：构建硅光产业背后的工厂体系",
+      "bullet": "外网雄文! ficonTEC：构建硅光产业背后的工厂体系。",
+      "snippet": "外网雄文! ficonTEC：构建硅光产业背后的工厂体系 雪球",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBqNWVvY1VnMVJpUFVkZnlIY2dyamE0NVktc2FYSmRiLTB0SzhWeUJ4ak91cElseDRYellOaFB4VVVDWFdRQ0VrZl9oRFBNQ2dpRnVDVWF3?oc=5",
+      "source": "雪球",
+      "lang": "zh-CN",
+      "category": "testing",
+      "category_name": "製造與檢測",
+      "published_at": "2026-12-24 09:42:40",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "ficonTEC"
+      ],
+      "tickers": [
+        "Private (EU)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_2d6353e6a39e",
+      "title": "光進銅退劍指輝達供應鏈！台鋼組「光通訊五虎將」拚 2028 年放量",
+      "bullet": "光進銅退劍指輝達供應鏈！台鋼組「光通訊五虎將」拚 2028 年放量。",
+      "snippet": "光進銅退劍指輝達供應鏈！台鋼組「光通訊五虎將」拚 2028 年放量 財訊",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5hT25HZG1FNVBUZzU2NHlvWEs4YWhybGp2NTNfejlLMF9fNUNvNEd6dnc4X0NUWGNnOGpteTJJcWMxdU9wZUhUdXRHbU9TU2dSbzh3MHBoNkpmYjhqUTlfNE03aGVPbzljcEIwQlVCWnFZQjU4Q3VTSkZHMA?oc=5",
+      "source": "財訊",
+      "lang": "zh-TW",
+      "category": "end_customer",
+      "category_name": "終端客戶",
+      "published_at": "2026-12-24 09:00:00",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "NVIDIA 輝達"
+      ],
+      "tickers": [
+        "NVDA (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "2028 年"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_ac07fe59d049",
+      "title": "Coherent (COHR) Could Be a Major AI Winner in 2027 as Wall Street Bets on Optical Networking",
+      "bullet": "Coherent (COHR) Could Be a Major AI Winner in 2027 as Wall Street Bets on Optical Networking",
+      "snippet": "Coherent (COHR) Could Be a Major AI Winner in 2027 as Wall Street Bets on Optical Networking Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVmo3dnAwS003SW5YZ29GNjVPY0VPOEpTOEg2aEJaT2lCeHlTYjI0cUJ4SklfbmFzZks2MWd0czRvX1BSQjlvbl9tQ2otY2pyVG8wQ2dwX3RQY3F4NTRlYlkyYTdlQU43VmpBZWF4c0s1UjE5aWJVTmRndUhsUC1pc1VhRUpmRkYyQ00weFdWdmJNd2dMcDRj?oc=5",
+      "source": "Yahoo Finance",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-24 07:10:25",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "Coherent"
+      ],
+      "tickers": [
+        "COHR (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "2027"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_2b80e70ca95a",
+      "title": "Will Rising Laser Demand Accelerate Semtech's Photonics Growth?",
+      "bullet": "Will Rising Laser Demand Accelerate Semtech's Photonics Growth?",
+      "snippet": "Will Rising Laser Demand Accelerate Semtech's Photonics Growth? The Globe and Mail",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQb3JQOThkUkdWbjVCbThGN0VzSC1kVDBwb1ljc29tLWFLQ3N6ZXhqeElQNkJzMkl3TEU3M3NkenZZczhoenoyRUxXUlpZT3VweWpQYkwtcDdreXB6aWRxbDVsM1VaTGMxXzlXd1dZc2hwdHVCVVZfSWF3aVRreGdUNkJnR0xNRm41UDJkTVhHRDlUa3FLUENCdXo3eHpGdmFTeVZyUUNyQzN1M29iS1lQVm5halNzNV8zQUo0ZlgwSThhZ3NoS0xHMFhKcXJVVFZleUhodE1SRjhVbzRnOVU0?oc=5",
+      "source": "The Globe and Mail",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-24 06:02:53",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_246e4bba3ea1",
+      "title": "Lumentum Is Up 71% This Year, but a China Review Clouds Its Pending Takeover. What Will It Take to Get LITE Stock to $700?",
+      "bullet": "Lumentum Is Up 71% This Year, but a China Review Clouds Its Pending Takeover. What Will It T…",
+      "snippet": "Lumentum Is Up 71% This Year, but a China Review Clouds Its Pending Takeover. What Will It Take to Get LITE Stock to $700? 24/7 Wall St.",
+      "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPbG1SbUhTSlVnNDdkRWVzbjhvNzNUbk5ZWDUxa2d2Z3NQR0VDd1JWMXNiUS04MUxPbExib19lRFdENV9ZeXF6VExuWmhTdzNERkFZRlZMUFlkd21YMXhKb2R1UVZHdXMxYUxWRi1HWUc0RlppUXp1RUQtUmFVci1kR2c4OHFXbkN2TWx1Z0RxTmVHMlpHWEdqb28wZjhJSlVuRU9GZFQwRnRGQkRCTGt4Ty0yY2pLMnRKYVlNZ3hlUUxaRTVDYzM4U09wQmVsczhEbmg0M1F4aHliSVZMcHRLSWFDdExwQ2x1REtPTHEzRHpOMEU?oc=5",
+      "source": "24/7 Wall St.",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-24 00:55:00",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "Lumentum"
+      ],
+      "tickers": [
+        "LITE (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "$700",
+        "71%"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_970fadd59fd4",
+      "title": "China’s Retaliation Target Might Be Marvell’s $115 Billion Deal for Lumentum",
+      "bullet": "China’s Retaliation Target Might Be Marvell’s $115 Billion Deal for Lumentum",
+      "snippet": "China’s Retaliation Target Might Be Marvell’s $115 Billion Deal for Lumentum Barron's",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNaDM0ZHBSakw3X2JqVlBRQUJkbVlEY2VhTUNsU0c4ZV9QckxLeE50Zl9DVnNPblNvUW1wSjhYb2RTSkluV01BSHpyeFdjVWx6WlY5UjJHd25mZ1pmSHRhbE1Xa0k4R3gxM3I5cXlIdFZkSzhzU1RESXRrY3dUeVF0RXYtTHlMZVRlOFBB?oc=5",
+      "source": "Barron's",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-23 23:02:00",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "Lumentum",
+        "Marvell"
+      ],
+      "tickers": [
+        "LITE (US)",
+        "MRVL (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "$115 B"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_21ab4f69c10a",
+      "title": "天孚通信：从一颗陶瓷套管，做到全球光器件第一",
+      "bullet": "天孚通信：从一颗陶瓷套管，做到全球光器件第一。",
+      "snippet": "天孚通信：从一颗陶瓷套管，做到全球光器件第一 凤凰网财经",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9rRFd0ZGNGd2FFNy1lZmk5NlBoVTRrbnZoS2x5U2hBSVFGa29yN1h3Rm4wYW9TcmtLN2VYWFBBcFFhWHRCWUUydGNQWl9yQzJw?oc=5",
+      "source": "凤凰网财经",
+      "lang": "zh-CN",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-23 17:15:48",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "天孚通信"
+      ],
+      "tickers": [
+        "300394.SZ"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_e7af2bdd8d4d",
+      "title": "《2026年出口管制现代化法案》落地，光通信行业会被“卡脖子”吗？",
+      "bullet": "《2026年出口管制现代化法案》落地，光通信行业会被“卡脖子”吗？",
+      "snippet": "《2026年出口管制现代化法案》落地，光通信行业会被“卡脖子”吗？ 维科号",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBjblV1a01DSVNwalEwczBnQzdOdlY3bGYwSEVmWjhVRzl1Ni1iQW8wRFVKYU5ReGdoWWFUODlUQ0lhRmxRQ2ZiMGlDTVRkenZlbXkw?oc=5",
+      "source": "维科号",
+      "lang": "zh-CN",
+      "category": "market",
+      "category_name": "市場與技術",
+      "published_at": "2026-12-23 15:33:00",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [],
+      "metrics": [
+        "2026年"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_4e2e8d3d0eda",
+      "title": "天孚通信 无源光器件高毛利 算力互连升级与季度营收提速",
+      "bullet": "天孚通信 无源光器件高毛利 算力互连升级与季度营收提速。",
+      "snippet": "天孚通信 无源光器件高毛利 算力互连升级与季度营收提速 同花顺财经",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4wdnEwN3ItYlVsSkdsYTVSempuNExOeVduZTFLbUVQOEtZUFFDSXktNzEtMXJjS2ZRRDh4eERCOXRXcFJIMk1ZaFlIV2VxdGZQQmRIMnNBY1pCbHVzVGNxRQ?oc=5",
+      "source": "同花顺财经",
+      "lang": "zh-CN",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-23 13:47:00",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "天孚通信"
+      ],
+      "tickers": [
+        "300394.SZ"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_934bd094ee44",
+      "title": "源杰科技再获24.6亿元大单，两个月累计近60亿元！",
+      "bullet": "源杰科技再获24.6亿元大单，两个月累计近60亿元！",
+      "snippet": "源杰科技再获24.6亿元大单，两个月累计近60亿元！ 芯智讯",
+      "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE56WVNvWk5NRGN6Y05kS2hkdU9LaWpPUGk2UEd1T3JheUN2TmtUd3BqWEQ5YVhkd3diN2ZXUnZjcmgzVUlz?oc=5",
+      "source": "芯智讯",
+      "lang": "zh-CN",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-23 11:05:42",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "源杰科技"
+      ],
+      "tickers": [
+        "688498.SH"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_38e19db54103",
+      "title": "矽光子血流成河！「這檔」累漲28.5%後領聯亞、穩懋、光聖等8檔跌停 訊芯、前鼎摔9%",
+      "bullet": "矽光子血流成河！「這檔」累漲28.5%後領聯亞、穩懋、光聖等8檔跌停 訊芯、前鼎摔9%。",
+      "snippet": "矽光子血流成河！「這檔」累漲28.5%後領聯亞、穩懋、光聖等8檔跌停 訊芯、前鼎摔9% Yahoo股市",
+      "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQQTNyMFN5V3NhWTFSbllZNk9uMjRTYUljYWRuUXVTQWpBUWVKVTZnSVZ1cU45RVdPTTZGem5qcHByUFpjby1kakxWWFFXbno1VnBhRVo1Tk9qT1h5WWhwMTZuVEV3RlI5NXk2RkJ5MDZUUDVPS1U2ZHg4M2NyWTh1aklnOTJia1pyYXlORkF4ZXRETi1qTmFPMDM2ZVpGZFBpOU1tOV9yRVBTREI0Wm1zMGNIWThpQnNSU0doSHpuZkNJblBVVjFiYU5laF84cXRWNlVmWkNtNG1hNW94Q21yN3lCVXRUa1Q3S3hZU1k1bnppNktuVnJSY2lHNmtxQ3JNVGJfUmg2RW12bVVpMHQ0VVYyLUloTEJv?oc=5",
+      "source": "Yahoo股市",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-23 10:47:02",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "聯亞",
+        "光聖",
+        "訊芯-KY"
+      ],
+      "tickers": [
+        "3081.TW",
+        "6442.TW",
+        "6451.TW"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [
+        "28.5%",
+        "9%"
+      ],
+      "relevance": 18
+    },
+    {
+      "id": "opt_991ac7675d1d",
+      "title": "光模块“卖铲人”今日申购 中际旭创、新易盛为前两大客户",
+      "bullet": "光模块“卖铲人”今日申购 中际旭创、新易盛为前两大客户。",
+      "snippet": "光模块“卖铲人”今日申购 中际旭创、新易盛为前两大客户 川观新闻",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE10dExTS1dTYTlFYjB1b1hTdHJ0X3NIMnJLVFZFQkdvUmJPLVlWZ0JXY3h4dlZwSnVIUEhNa20tbzhWbkxqczY2V08wT2tCUQ?oc=5",
+      "source": "川观新闻",
+      "lang": "zh-CN",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-23 10:04:00",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "新易盛 Eoptolink"
+      ],
+      "tickers": [
+        "300502.SZ"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_9a490dca6e0f",
+      "title": "黃仁勳引爆「光進銅退」大商機！輝達CPO正式出貨 聯亞、上詮、波若威等16檔入列",
+      "bullet": "黃仁勳引爆「光進銅退」大商機！輝達CPO正式出貨 聯亞、上詮、波若威等16檔入列。",
+      "snippet": "黃仁勳引爆「光進銅退」大商機！輝達CPO正式出貨 聯亞、上詮、波若威等16檔入列 FTNN 新聞網",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBJWlhlQ1dvdWJRS1pFVWtqQkF1eXF2QjFGWnJWdTI1MDVINzNzU0hoMHh5TTlYTVVjNmF3WTkyYkd5aU5heWlkb3gxOA?oc=5",
+      "source": "FTNN 新聞網",
+      "lang": "zh-TW",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-23 08:40:00",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "NVIDIA 輝達",
+        "聯亞",
+        "上詮",
+        "波若威"
+      ],
+      "tickers": [
+        "NVDA (US)",
+        "3081.TW",
+        "3363.TW",
+        "3163.TW"
+      ],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [],
+      "relevance": 12
+    },
+    {
+      "id": "opt_f8e85c20b61b",
+      "title": "Coherent Stock Is Down 12.6% Has The Bull Case Changed?",
+      "bullet": "Coherent Stock Is Down 12.6% Has The Bull Case Changed?",
+      "snippet": "Coherent Stock Is Down 12.6% Has The Bull Case Changed? Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQb0JwZE5OU04wYThfNWU1MHRNOFFLMmhtN2ZfdzVCWkk4ZVo0SFJlWXpxNFhFdGh1VXpid25lNzVOTnhad3BlM2ZwWEd4d3FNeUk0aXdCX0xSTThUbVpQQmdSRW5ONngxdjRqemp2REJVTXV0d2Z1ejlPNWNnR2RSWHUzNHZ4Ymt4S1NyalNsX3JINlU?oc=5",
+      "source": "Yahoo Finance",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-23 08:13:00",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "Coherent"
+      ],
+      "tickers": [
+        "COHR (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "12.6%"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_c49e48cdfb57",
+      "title": "黃仁勳回歸輝達年終信曝 矽光子出貨進補台廠13強",
+      "bullet": "黃仁勳回歸輝達年終信曝 矽光子出貨進補台廠13強。",
+      "snippet": "黃仁勳回歸輝達年終信曝 矽光子出貨進補台廠13強 Yahoo新聞",
+      "link": "https://news.google.com/rss/articles/CBMi0wJBVV95cUxOVjJNUndYNlhsczJaLUVGUmhRRDQ1MkticWpfSFY3QVFFRHhXLUJDN05abFJOSS1BelV3Zkl2UFlLa3htQ2pkVlNUQ2t0SmtVVWh1YTA3NmRfb0N0ZkZ3RmswSDJ2bG1sSU9nUFRBN05rUVdaR0drUzVGNUxrOW00NEVQb2dKVWR2czV2akI2bFo2bG5GUjJjNkxINVZJOWFtcUk3S01Lc0xHMjRNVGt3RHBoNjFrMWd2MFlOY1VhamF5VGdWWFFPRzliUFJfd3F0UWhBS3ZyNWszWmFWTHpKSWU0ZEFSZTN3WkpTRFJnLUNUS3NpVGF2VjhIT3puSEViVUFVX00ydWJxdFg3cUhNblZUYkZtaXNCWS03VjNzVmR2eGJ3YWJXMkdGUGlZOXVOX0JHYUJTQjQzcWtiMTFrdGFGeGd2RmQteVk4VDY0ZFNENkU?oc=5",
+      "source": "Yahoo新聞",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-23 06:50:00",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "NVIDIA 輝達"
+      ],
+      "tickers": [
+        "NVDA (US)"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
+      "id": "opt_9df0d24ac52a",
+      "title": "光進銅退趨勢加速！台美日矽光子供應鏈大點名輝達CPO交換器出貨量美銀看好- 日報",
+      "bullet": "光進銅退趨勢加速！台美日矽光子供應鏈大點名輝達CPO交換器出貨量美銀看好- 日報。",
+      "snippet": "光進銅退趨勢加速！台美日矽光子供應鏈大點名輝達CPO交換器出貨量美銀看好- 日報 工商時報",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBoLVRCaE1yaUV2S3o4UGtGUW1MdmV4RThRMGdMQldMRGstQVVaek9QVHExcGJ2RTNRYkY1a1BpNTJfZWdnRmdzUUthTDdZaUVmRjlDc2s4Y2I3dzY2eEl3?oc=5",
+      "source": "工商時報",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-23 03:00:00",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "NVIDIA 輝達"
+      ],
+      "tickers": [
+        "NVDA (US)"
+      ],
+      "tech_tags": [
+        "CPO",
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 9
+    },
+    {
+      "id": "opt_09ac97ff142a",
+      "title": "Coherent stock plunges 14% as US chip export curbs trigger AI selloff",
+      "bullet": "Coherent stock plunges 14% as US chip export curbs trigger AI selloff",
+      "snippet": "Coherent stock plunges 14% as US chip export curbs trigger AI selloff Invezz",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOS0ZsQzhleUtNbGgzOV83LTBrOWRUdUhPTFdRUUJJbVVuOUIzTlZTNHhFbEU3TTZ3bXVNQktrcU03SGdFRkFGUGoxeVg1MGY4TGtJaElaMVdNRlY2c2xsMDU1M3BMVVk0NnNmMlc5ZUVkTlF6Sl9xSm9Qd0lIU3ZJN1N6Tm5LNWFwRzdfU1N3WVI2bEtqMEU3dWVWeWk0alFGRndYVDE3TQ?oc=5",
+      "source": "Invezz",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-23 02:24:45",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "Coherent"
+      ],
+      "tickers": [
+        "COHR (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "14%"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_6408b853d256",
+      "title": "Coherent slides 14% amid sector retreat (COHR)",
+      "bullet": "Coherent slides 14% amid sector retreat (COHR)",
+      "snippet": "Coherent slides 14% amid sector retreat (COHR) Seeking Alpha",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPWVp3eE5UdUgxc0hOQWY0RWhpZ3FrMm1tZjd3VFAxdG8tQWhQaGRoQVRRcEo5eDJjTmxxZlg3Y0Z2YlViVTd0ZUtRWkNqa2dya1B2dklhR2VhTl9ZVkstZkI3bVhoSlNsczhSYWF6QlVWR2hkdEs1MURZeTJwQkNTTmx3?oc=5",
+      "source": "Seeking Alpha",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-23 00:04:09",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "Coherent"
+      ],
+      "tickers": [
+        "COHR (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "14%"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_91a23637f171",
+      "title": "Fabrinet Drops 36% in 6 Months: Should You Buy the Stock on the Dip?",
+      "bullet": "Fabrinet Drops 36% in 6 Months: Should You Buy the Stock on the Dip?",
+      "snippet": "Fabrinet Drops 36% in 6 Months: Should You Buy the Stock on the Dip? TradingView",
+      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQi1jR1VURENfZlpnX0kzTjdpcXRES1luWDN2SGFsR19TWVNqNE10TUtpamZVZGhGczVtMWgzWTZadlhDWGFWMWJuQTdWLXctVmxnOVNNWlZaSm1QNkRFaldOU3AxNHhhSFRIaUlLN2U0eW9fTkNnc2JBUHdSaTR5LXJDU0dFcHdGUHZQTTF4MnRQWlBfSmhIb2VXUEpwVDQxRkNyMXpfMVdJNTFJLWFISGZfal9PaWU1NnFMcw?oc=5",
+      "source": "TradingView",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-22 23:52:00",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "Fabrinet"
+      ],
+      "tickers": [
+        "FN (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "36%"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_bc1763eb6bd2",
+      "title": "天孚通信：CPO/NPO的提产节奏近期未出现明显变化，目前发布的相关进出口政策不涉及对公司业务产生影响",
+      "bullet": "天孚通信：CPO/NPO的提产节奏近期未出现明显变化，目前发布的相关进出口政策不涉及对公司业务产生影响。",
+      "snippet": "天孚通信：CPO/NPO的提产节奏近期未出现明显变化，目前发布的相关进出口政策不涉及对公司业务产生影响 东方财富",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFAweVFsOTU1SjJSbWJQWGhkN0FMWkEydTNiSXJhV3BncjN0TDEyVzMzV0tPSUdpdTBybmc2ZUltTUJULWNpUkpUbDJLc01sbTBXYldFMXd1ODgzd1g0S0ZKZQ?oc=5",
+      "source": "东方财富",
+      "lang": "zh-CN",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-22 21:40:16",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "天孚通信"
+      ],
+      "tickers": [
+        "300394.SZ"
+      ],
+      "tech_tags": [
+        "CPO",
+        "NPO"
+      ],
+      "metrics": [],
+      "relevance": 9
+    },
+    {
+      "id": "opt_30f6b3c37b5d",
+      "title": "千亿CPO龙头，1.5亿元回购股份全部注销",
+      "bullet": "千亿CPO龙头，1.5亿元回购股份全部注销。",
+      "snippet": "千亿CPO龙头，1.5亿元回购股份全部注销 东方财富",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBhYk9zS1pReHI4TUtWcHRFNlJ4a1c1MlgybUJfaWYyUWhOZ0xtYlBEcmp1S1FNYkZIaWVVVVFvLTNBZVBJRVFMWFljc2lrZk5sYzVqdEg5N1lPUHB2dDZ2ZA?oc=5",
+      "source": "东方财富",
+      "lang": "zh-CN",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-22 19:32:35",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_af4cf5bd962b",
+      "title": "东山精密(002384.SZ)：光模块产品覆盖10G至1.6T全速率_公司新闻",
+      "bullet": "东山精密(002384.SZ)：光模块产品覆盖10G至1.6T全速率_公司新闻。",
+      "snippet": "东山精密(002384.SZ)：光模块产品覆盖10G至1.6T全速率_公司新闻 证券之星",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1QaG5uT0xQMU43bVZYRGhhTWE1X1JsM0NOSXRaSEZEZWVMbzkteGlXTHh1ODVPYnNONnc2Nkw4U0pnSU14cllpbmhJTklBYmphY3JhRHlRSmUzWDJLcURnLXpIR2I?oc=5",
+      "source": "证券之星",
+      "lang": "zh-CN",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-22 17:31:00",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "1.6T"
+      ],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_3e4f2c248b6c",
+      "title": "(12月28日) 矽光子科技研發成果記者會",
+      "bullet": "(12月28日) 矽光子科技研發成果記者會。",
+      "snippet": "(12月28日) 矽光子科技研發成果記者會 經濟部",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQRWxFc1gtcWZ5NW44aWlZNkdwSkE0a2JFU09MY0EzLTFHb3hIWkZBeGwwQUYweUNsS1lnRWJIY190NTdQd0JHYUgxc2t4OXQ1V2wwUWFyQnhVdGItdHptZTVVVXVGSjFDUV9jbGVnSHhjdDVIYlpoU2JvS2tWVFRGcEhGX1RTdW5zSmc?oc=5",
+      "source": "經濟部",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-22 17:00:00",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
+      "id": "opt_e30eae03cb05",
+      "title": "光通信板块持续下挫，源杰科技跌超10%",
+      "bullet": "光通信板块持续下挫，源杰科技跌超10%。",
+      "snippet": "光通信板块持续下挫，源杰科技跌超10% 东方财富",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5oMDFPMER0aDBBYVA4YlZ1NGFUTkNtaDdZb1RZcVNXLTdFUHdDZGR2RmVRTmVVM2ZmNUxJQWdrVGw4ZHVrbTRPYjN0dGxGc0h0ZGtOWXRaUE1mLTBPb1Y5Sw?oc=5",
+      "source": "东方财富",
+      "lang": "zh-CN",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-22 16:00:00",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "源杰科技"
+      ],
+      "tickers": [
+        "688498.SH"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "10%"
+      ],
+      "relevance": 6
+    },
+    {
+      "id": "opt_e8b958d70d1c",
+      "title": "新易盛 高速光模块放量提速 产能兑现迎估值修复",
+      "bullet": "新易盛 高速光模块放量提速 产能兑现迎估值修复。",
+      "snippet": "新易盛 高速光模块放量提速 产能兑现迎估值修复 同花顺财经",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0zbmVRWWNlQlBmTG1iOUtRWUV2VjdPTFJwcVpFOVpWakdBSmpQN3A3cnl1Ylg0MkF3Mmd4d3RfcEVONDJFbVBDaTI5Nm1wUjFXdHRKVE10a05Kbng3Vkx0aw?oc=5",
+      "source": "同花顺财经",
+      "lang": "zh-CN",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-22 15:32:07",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "新易盛 Eoptolink"
+      ],
+      "tickers": [
+        "300502.SZ"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_45db7d0f9556",
+      "title": "黄仁勋年终信：英伟达 CPO 首批出货，3 家云厂客户",
+      "bullet": "黄仁勋年终信：英伟达 CPO 首批出货，3 家云厂客户。",
+      "snippet": "黄仁勋年终信：英伟达 CPO 首批出货，3 家云厂客户 光通信Pro",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE52RzJ5TmZab2hOTC1pM0x1SGtvTEE0RWN3eFdQc1o5Y2NVVjN0eHg1cnFwRW1PUTJQWUxTdUN6OTNkVWdENXF2OF8zaEh6YzRlb0tWZg?oc=5",
+      "source": "光通信Pro",
+      "lang": "zh-CN",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-22 15:04:34",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [],
+      "relevance": 4
+    },
+    {
+      "id": "opt_c55a0d5c02e9",
+      "title": "輝達（NVDA）黃仁勳談 CPO 出貨與 Vera Rubin 量產，台廠要看什麼？",
+      "bullet": "輝達（NVDA）黃仁勳談 CPO 出貨與 Vera Rubin 量產，台廠要看什麼？",
+      "snippet": "輝達（NVDA）黃仁勳談 CPO 出貨與 Vera Rubin 量產，台廠要看什麼？ 口袋證券",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5MOGZVUXQ0dnBEMHVMNm96OHVMVG5EbE80OEtnV1c2Smt6QlhVWW9Bd0ZXUE1naFN6LWoxQktSME0tVDg3dzdzT2U2V1plaEQ3SVc0czV3UGNBYkp2Q0dZZXJvMTBfZw?oc=5",
+      "source": "口袋證券",
+      "lang": "zh-TW",
+      "category": "end_customer",
+      "category_name": "終端客戶",
+      "published_at": "2026-12-22 14:58:26",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "NVIDIA 輝達"
+      ],
+      "tickers": [
+        "NVDA (US)"
+      ],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_6cf761c81d66",
+      "title": "A股CPO概念股集体下挫，新易盛、天孚通信跌超7%",
+      "bullet": "A股CPO概念股集体下挫，新易盛、天孚通信跌超7%。",
+      "snippet": "A股CPO概念股集体下挫，新易盛、天孚通信跌超7% 格隆汇",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9taWJaY1ZXMjk5cWo2VHJXS3hnM3hvN3RDWHR6N2VqQ1lGeW54SFFnaUxoQmM1LU1vYWgtVXVIaHcxQ1F4TUxpWE4wRmIyZEk?oc=5",
+      "source": "格隆汇",
+      "lang": "zh-CN",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-22 13:48:53",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "天孚通信",
+        "新易盛 Eoptolink"
+      ],
+      "tickers": [
+        "300394.SZ",
+        "300502.SZ"
+      ],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [
+        "7%"
+      ],
+      "relevance": 9
+    },
+    {
+      "id": "opt_fef1fc8500cf",
+      "title": "黃仁勳高喊CPO已出貨點火台美日供應鏈- 產業",
+      "bullet": "黃仁勳高喊CPO已出貨點火台美日供應鏈- 產業。",
+      "snippet": "黃仁勳高喊CPO已出貨點火台美日供應鏈- 產業 工商時報",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBOOUx4ZktTRkl6WTlZbFJRaG92bnNvMFNxMVluMXkwVUJTTmVlNFktcEhXWkk3Ymh0dVoyQ2F1WVJfYnBLWFJreFd5b0ljR0ZCUTVTb3hidGg3dmVOZE9Z?oc=5",
+      "source": "工商時報",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-22 11:56:00",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_93dc1fe1930d",
+      "title": "SEMICON Japan 2026: Silicon Photonics Moves Toward Mass Production, Ushering in a New Era of Electro-Optical Testing",
+      "bullet": "SEMICON Japan 2026: Silicon Photonics Moves Toward Mass Production, Ushering in a New Era of…",
+      "snippet": "SEMICON Japan 2026: Silicon Photonics Moves Toward Mass Production, Ushering in a New Era of Electro-Optical Testing semivision",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNeEQxb3hwemwzREtxa0JyU2xmMmdoSXY0RlJiRDY0YmdIZGkxel9HNjhfcklkOE1zY3dvc2hwdUJUTEdoZHByZHNFRkJneE56elM0WUZnNmlDekFnakxZWTA0dVdvZjZuYXduZVBFYkl5TWdhS3lwbVNoc1lBZFBXTUFGWQ?oc=5",
+      "source": "semivision",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-22 10:39:15",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [
+        "2026"
+      ],
+      "relevance": 6
+    },
+    {
+      "id": "opt_2dc128f43210",
+      "title": "黃仁勳籲用免費AI防駭 CPO出貨、Vera Rubin量產 - 頭條新聞 - 新聞",
+      "bullet": "黃仁勳籲用免費AI防駭 CPO出貨、Vera Rubin量產 - 頭條新聞。",
+      "snippet": "黃仁勳籲用免費AI防駭 CPO出貨、Vera Rubin量產 - 頭條新聞 - 新聞 MoneyDJ理財網",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQT3k2ai1TYlB6emRzekgteXNxUnlTU29weFY4Vkd5aU1qdVg5VGtFOVk2WWNEQU1MUUs5c0o2RUFjVjdJZGpfQ1VKLWNnQzRQSmpYd3BsY2VzeC1pQUtPZnRWcXJCVE1kTzRGNXdKZUF1a284VUlCTmpfOWw2WVctQ1lJNUtHaDNCSW04MVdnY3lqQQ?oc=5",
+      "source": "MoneyDJ理財網",
+      "lang": "zh-TW",
+      "category": "end_customer",
+      "category_name": "終端客戶",
+      "published_at": "2026-12-22 09:01:00",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_e2003f5813c6",
+      "title": "Module to Wafer: Yole Group’s OFC 2027 Market Briefing on AI Optics",
+      "bullet": "Module to Wafer: Yole Group’s OFC 2027 Market Briefing on AI Optics",
+      "snippet": "Module to Wafer: Yole Group’s OFC 2027 Market Briefing on AI Optics Yole Group",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPSTdjLTFnTmt6eExCME9wcEVHT29qeml0cWdMNTd6M1k2bkpXNkNaODFPTkxORTJhWUFET0JYdGJYWXlsZ1U1c01fZDdtT1p2UzZ6YjlLb3JPWTIyVEYwem9pemVyLV9RSEEySFlTSk9aZUUtWGphSFlzWkFKUnlKWFNQb2oxVkNNbFQyX3IydFZaTnFFTWJyTGdXR05GNDU5Z3Z1aFVSODNVUklfMFAyQ1g2b1Y5blNoSXY1RktCNA?oc=5",
+      "source": "Yole Group",
+      "lang": "en-US",
+      "category": "market",
+      "category_name": "市場與技術",
+      "published_at": "2026-12-22 08:30:22",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "Yole / Omdia"
+      ],
+      "tickers": [
+        "Research"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "2027"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_453c8d7b9f0c",
+      "title": "ST Adds InP Laser Technology to Optical Interconnect Platform",
+      "bullet": "ST Adds InP Laser Technology to Optical Interconnect Platform",
+      "snippet": "ST Adds InP Laser Technology to Optical Interconnect Platform EE Times Asia",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNS0djRUFkNm5aaTF0X0prV25Zdl9xQzVHTDFjWkZ5aHVYY0pxMnpDNFozQ0ZsRXc5SjJLbXVBTDVvZXlrTnlydk9UYkJuZ2dEUGdyS0VOMThtNV9oY0xrZ1BJelFLMlFUWGJHaXpyLTJWdzEweU5rNXhIeUZoaDBvZkh3UVpva0VreFNEWlRVMA?oc=5",
+      "source": "EE Times Asia",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-22 07:21:38",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "EML/InP"
+      ],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
+      "id": "opt_ba48f073ff4d",
+      "title": "突发！860亿光通信概念股签订25亿元大功率激光器芯片订单|盘后公告集锦",
+      "bullet": "突发！860亿光通信概念股签订25亿元大功率激光器芯片订单|盘后公告集锦。",
+      "snippet": "突发！860亿光通信概念股签订25亿元大功率激光器芯片订单|盘后公告集锦 财联社电报",
+      "link": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFB4ZHV1b3dJU3NLbzFYVXR3OUtMUmdScUJqc2lUdzJDLV9zdEtTcGpyLXF2aHV1emE1VnMxMjFNdkxnZUNEU2c?oc=5",
+      "source": "财联社电报",
+      "lang": "zh-CN",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-22 04:26:00",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_ddf2502dabcf",
+      "title": "Coherent Is Up 33% Over the Past Month, but the Optics Rally Is Slowing Down. Can COHR Still Hit $350 by 2027?",
+      "bullet": "Coherent Is Up 33% Over the Past Month, but the Optics Rally Is Slowing Down. Can COHR Still…",
+      "snippet": "Coherent Is Up 33% Over the Past Month, but the Optics Rally Is Slowing Down. Can COHR Still Hit $350 by 2027? 24/7 Wall St.",
+      "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNZ3RCdEZYZ05iU3dEZHdrNG40RldVRWpsZUpVRU84UmhWdnA2bTBqSnhHSGxJWEFKUUh0VHVBMDZaX0Nwb25UOHhqRHpBMEpTd0c4WnNZdEtlZFh3RElSenRqeTZoMzJ6dUREN010S090enpiNm9lZ1d3ek1BRmpRaHNRWGJZNUlvY080SjVKc1FURDZqMUpISjlsMDdEMmhJejJENXBOQlZnYWJPOF9xUjdUdlFRVDZKa3ExdjJDWVVJdldFeldFak5ReFNzWlpZMHJLYUJOTTR4azFaaDFQUzRxNA?oc=5",
+      "source": "24/7 Wall St.",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-22 03:58:00",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "Coherent"
+      ],
+      "tickers": [
+        "COHR (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "2027",
+        "$350 b",
+        "33%"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_1748a6c908a3",
+      "title": "完成注销！CPO龙头天孚通信，总股本缩减至10.8963亿股，当日股价下跌10%",
+      "bullet": "完成注销！CPO龙头天孚通信，总股本缩减至10.8963亿股，当日股价下跌10%。",
+      "snippet": "完成注销！CPO龙头天孚通信，总股本缩减至10.8963亿股，当日股价下跌10% 东方财富",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE96Y0dYWEZKYmY2ZkZOOWZxelltLWl2c3lnUFZwWHB6X0trYWJyNjNDNEc2SmFwbUd2NTMxeDdFOWl3TzZnNmZUTkRGa0VLSmp3SkpDcmpnOXFLeVZVLUdWYnhPVUtYdw?oc=5",
+      "source": "东方财富",
+      "lang": "zh-CN",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-22 03:56:22",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "天孚通信"
+      ],
+      "tickers": [
+        "300394.SZ"
+      ],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [
+        "10%"
+      ],
+      "relevance": 6
+    },
+    {
+      "id": "opt_11080acefa66",
+      "title": "Marvell's $115B Lumentum Bet Targets AI's Optical Shift - Marvell Technology (NASDAQ:MRVL), Lumentum Hold",
+      "bullet": "Marvell's $115B Lumentum Bet Targets AI's Optical Shift - Marvell Technology (NASDAQ:MRVL)…",
+      "snippet": "Marvell's $115B Lumentum Bet Targets AI's Optical Shift - Marvell Technology (NASDAQ:MRVL), Lumentum Hold Benzinga",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQOVdWZW93X2NQa1oyMUVSYVMza1JiT0pjdXlYUmFRMkNDS0c1YXBwNmNMV3hyWGZEUVhSSm43X3VadUJHQWdENWdPdFRLZldPWEZuWG9remxDejBFb3dMRFl4Sl9HaHJBSmc3alJaY1pxdWVuQ2ZRNUV1RmhLMFA2a1kwSXhiUm5ueGxQSjhNNy0tM0EtdEluaHNIMFc?oc=5",
+      "source": "Benzinga",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-22 02:30:11",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "Lumentum",
+        "Marvell"
+      ],
+      "tickers": [
+        "LITE (US)",
+        "MRVL (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "$115B"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_170afd9b882f",
+      "title": "Marvell's Lumentum acquisition: Terms, targets, and timeline",
+      "bullet": "Marvell's Lumentum acquisition: Terms, targets, and timeline",
+      "snippet": "Marvell's Lumentum acquisition: Terms, targets, and timeline qz.com",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPaVl1dE03a0NWVDIwVmNndEk1TVZMSnhpWWZEYkx0dDRieURONlNISVExeXJxSnFtMktRZEc3SWJnLXY2MmtZWDNkM3NIV0RLbERJYjJwMmhrNmo5VUEzTjdyN05IblJfX0lUeHhadnZHNFJ6TE83RFpJX05EemNRSlExbWxhRTA?oc=5",
+      "source": "qz.com",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-22 01:51:33",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "Lumentum",
+        "Marvell"
+      ],
+      "tickers": [
+        "LITE (US)",
+        "MRVL (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_16b5a3ac8617",
+      "title": "矽光子CPO 是什麼？量子金鑰QKD 點火？2026 矽光子概念股與光通訊產業鏈一次看｜豐雲學堂2026 年 12 月",
+      "bullet": "矽光子CPO 是什麼？量子金鑰QKD 點火？2026 矽光子概念股與光通訊產業鏈一次看。",
+      "snippet": "矽光子CPO 是什麼？量子金鑰QKD 點火？2026 矽光子概念股與光通訊產業鏈一次看｜豐雲學堂2026 年 12 月 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMi4wNBVV95cUxQTGNvSk9RYU5kalBLSVhzLXdMeXZFSXBuZF9yaUtLcFd4bWRQVDNOU2d6UlpUcHltelZVb2xSRVVDeVdqLWlCQm02QXZ6b3dfaWhBRnBReUxwYVdabjVYbXpjZkhiVjdZVXVfaUlFSXhhS2NwVVoyM0tKOUZBaW9aeTlHSm9icDhSc2xRRUFlcmxtaldSbTNrMmEwQ01wRXJkY3VfODBaMW9QS253b2poNnVWY3BNUG1RR3lSZXJmRGRBWFZ6d01aWTdOZDdmbExldldwRVAzZWlfM2JJSDkyYk1ndkg5bWhEUndheGVYMFpJWUg4eVFIdzhxaGR6LWZ6dVM3MWZ4Tjdzd245emViaU9nYnplLVdEZGh6Q0haU0ZlREo3d2hlWURCV3ZPWVI2N1BMWWVCaFViM3FpNmd4Vk9jVWdUNWJwUHk3Znk3S3lUSGtmbGU3VWYxQW84TlNNMnhjSUotVDFfa3g4UTM4NUFRT3c1dHFLcGpGU04xdm5xa2tqYmJWaVlyMkNhMHVwV09yM29rVEJaMS11VzZleHh6X2cxVU03Tk5Ia2VKMkZKNXJYSVpDZzBRU2l6Z3F4Z2F0Z1hRYmszWFl5X2d3Qk5CaTBldGxMQko0NEhiZmVBUWM?oc=5",
+      "source": "永豐金證券",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-21 17:52:49",
+      "published_date": "2026-12-21",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO",
+        "SiPh/PIC"
+      ],
+      "metrics": [
+        "2026",
+        "2026 年"
+      ],
+      "relevance": 12
+    },
+    {
+      "id": "opt_dcb9a96bfaec",
+      "title": "新易盛 高速率光模块需求升温 产能释放支撑盈利修复",
+      "bullet": "新易盛 高速率光模块需求升温 产能释放支撑盈利修复。",
+      "snippet": "新易盛 高速率光模块需求升温 产能释放支撑盈利修复 同花顺财经",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9MN1pBcFAzMkJTZEk4NVdSQXlvTkI5aXNLenFNb2w0eGtIOWRYUUFHZnYwdmlFNFR2dUZaejN5bGJLZGRjNUY2NE92SXNrdFJURHFlZTYtUTVGaVc2N2JQMA?oc=5",
+      "source": "同花顺财经",
+      "lang": "zh-CN",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-21 17:17:28",
+      "published_date": "2026-12-21",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "新易盛 Eoptolink"
+      ],
+      "tickers": [
+        "300502.SZ"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_4623f0ac793d",
+      "title": "德科立(688205.SH)：積極跟蹤佈局LPO、NPO、CPO等下一代光互聯技術路線",
+      "bullet": "德科立(688205.SH)：積極跟蹤佈局LPO、NPO、CPO等下一代光互聯技術路線。",
+      "snippet": "德科立(688205.SH)：積極跟蹤佈局LPO、NPO、CPO等下一代光互聯技術路線 TradingView",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBTSmcwTTdnN0dhU0NIWXIyY3phemlnRnFvN3pwUW5TUk5NYmZDRlhpX1BYcC14RFJnUHpQUTZua29nMlFvNURiZHdLT1ZRZzJlWGNXbnBaT2I4a0lnOVhFcEN1Z2FkTjVFaWc?oc=5",
+      "source": "TradingView",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-21 16:10:25",
+      "published_date": "2026-12-21",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO",
+        "NPO",
+        "LPO"
+      ],
+      "metrics": [],
+      "relevance": 9
+    },
+    {
+      "id": "opt_fd891f0712ad",
+      "title": "【IPO】华为投资，江苏芯片公司拟IPO！",
+      "bullet": "华为投资，江苏芯片公司拟IPO！",
+      "snippet": "【IPO】华为投资，江苏芯片公司拟IPO！ 光通信Pro",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5XeU5va1h3NVFVd2tBdU1SU0t5cnVpcHQ0bjVLM183MkRNdU1fcnJuLWY3dElfaXRMOG5YS1duVWZJUFltbzVEbjFRSWJYRFA5WHliNg?oc=5",
+      "source": "光通信Pro",
+      "lang": "zh-CN",
+      "category": "testing",
+      "category_name": "製造與檢測",
+      "published_at": "2026-12-21 16:00:00",
+      "published_date": "2026-12-21",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 1
+    },
+    {
+      "id": "opt_4b30a7c968c5",
+      "title": "2028 年 6,286 万颗光引擎：NPO 先上量，CPO 还在等 FAU",
+      "bullet": "2028 年 6,286 万颗光引擎：NPO 先上量，CPO 还在等 FAU。",
+      "snippet": "2028 年 6,286 万颗光引擎：NPO 先上量，CPO 还在等 FAU 光通信Pro",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9aRWx2N1N6dHlvQ2p1M1FWNWdadGQtLVhkRzhad3MzUUtabU1wRTJCM1VvakVVelgtT21xQlNvOUdVT1RiZG5ESmNUVzVCVGQzWG9RZQ?oc=5",
+      "source": "光通信Pro",
+      "lang": "zh-CN",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-21 14:41:06",
+      "published_date": "2026-12-21",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO",
+        "NPO",
+        "FAU/V-Groove"
+      ],
+      "metrics": [
+        "2028 年"
+      ],
+      "relevance": 13
+    },
+    {
+      "id": "opt_faf57892515a",
+      "title": "矽光子漲不停！「這檔」連3漲23.5%同波若威、聯鈞漲停 光聖飆破9%、眾達及IET也噴8%",
+      "bullet": "矽光子漲不停！「這檔」連3漲23.5%同波若威、聯鈞漲停 光聖飆破9%、眾達及IET也噴8%。",
+      "snippet": "矽光子漲不停！「這檔」連3漲23.5%同波若威、聯鈞漲停 光聖飆破9%、眾達及IET也噴8% Yahoo股市",
+      "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxPYmIyZG1SallTSE95WFdXN203emNFa1NLTEVXMHJFdWRESDdaZTI3S2dzeHRfSzR5c0p2MVFTRWhEeVlRRF9NM24xaGdvSlRFc0hGMEVpVlQzRTNreHphZzA3dFAwa2xlcGViWFhIRGlScGl1VWNQM1IwR1g4Y1dlNW9wT2toQjFvX0d6VmRBa1RWUEprTzRXbEZyNk1zTUkyQjJCclpMT0NmNDRaSURqVDk0UUY2QXNfeE1GdlE4TGltS00tVmFXajFrbFNaY3FtNjdnUjBna1BEa1ozNnFHQWtOb1pCZy1FUURUY3cyRHkzUDQtNU9rVTJQaEhmSDJmMlBoOU9RWW90ZURpa1E?oc=5",
+      "source": "Yahoo股市",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-21 10:29:21",
+      "published_date": "2026-12-21",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "光聖",
+        "波若威",
+        "聯鈞",
+        "眾達-KY"
+      ],
+      "tickers": [
+        "6442.TW",
+        "3163.TW",
+        "3450.TW",
+        "4977.TW"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [
+        "23.5%",
+        "9%",
+        "8%"
+      ],
+      "relevance": 18
+    },
+    {
+      "id": "opt_a6368a7a94a1",
+      "title": "【10:12 即時新聞】聯鈞(3450)亮燈漲停，低軌衛星與高速光通訊成盤中焦點",
+      "bullet": "聯鈞(3450)亮燈漲停，低軌衛星與高速光通訊成盤中焦點。",
+      "snippet": "【10:12 即時新聞】聯鈞(3450)亮燈漲停，低軌衛星與高速光通訊成盤中焦點 CMoney投資網誌",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNM0lLX2gtXzd0dWNoa0ZaUGsxMW92aVVtX1pIdDhOWWtkTVlJWDduWXp6T0tBMVdTX1B3RVBKdkhJbjRjUU5EejNiNkEyOVVXMnc3YUtRU1VORjFRcmhhOFRIZGVxdEE5MHFoTHVqdC1MODNfalZsR1pVUXQwc0gzTEdyeDN1Zmo4SURENjZ3?oc=5",
+      "source": "CMoney投資網誌",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-21 10:12:59",
+      "published_date": "2026-12-21",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "聯鈞"
+      ],
+      "tickers": [
+        "3450.TW"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
+      "id": "opt_025b5fefa80f",
+      "title": "惠特擴產預算增加；下週法說聚焦矽光子展望 - 頭條新聞 - 新聞",
+      "bullet": "惠特擴產預算增加；下週法說聚焦矽光子展望 - 頭條新聞。",
+      "snippet": "惠特擴產預算增加；下週法說聚焦矽光子展望 - 頭條新聞 - 新聞 MoneyDJ理財網",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPR29PODFaLWVYT2diaERQT2ZUZWpTc1Z5UDdFRC1WNzZBcGFzQjBmNEJzOUpGbnBuVFBKQUg0eWJRUE92Z2tJVTNpUUJLWUpFZ2kwX3lDbU1SWXBaSzVvSFIyTDYyYXVtcFJ5YVY0MUpnSnZpZFRmeGxKbHhHbTBZaUo2eEhtaWdRUUVLY2l1azU3Zw?oc=5",
+      "source": "MoneyDJ理財網",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-21 09:18:00",
+      "published_date": "2026-12-21",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "惠特"
+      ],
+      "tickers": [
+        "6706.TW"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
+      "id": "opt_704a76406764",
+      "title": "Marvell And Lumentum: Why The Plunge Opened Up 40%+ Upside Potential (NASDAQ:MRVL)",
+      "bullet": "Marvell And Lumentum: Why The Plunge Opened Up 40%+ Upside Potential (NASDAQ:MRVL)",
+      "snippet": "Marvell And Lumentum: Why The Plunge Opened Up 40%+ Upside Potential (NASDAQ:MRVL) Seeking Alpha",
+      "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQLUFFMVlLYXM2UVFnSkJqcy1pNlViYUY4LS1jMWpvcmllYTh3OUtCRGFxVFJoNDY3b3Nmd2NKRTdLWmt0MFBqeFUwWm1pQ25CTlczUTR5a0FqSVI1cVhoNkExazBNbXR0cXFyQ3hLbWFac3lwS2ZCYXViUlJaYzF6dlMwWm5PVlFZdFUyUVQwbGhheWozazVsZElBb25pM3hZZVVVSDZxbmF4S2l2a0dGcno3LWF4NTRxaVJR?oc=5",
+      "source": "Seeking Alpha",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-20 18:04:52",
+      "published_date": "2026-12-20",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "Lumentum",
+        "Marvell"
+      ],
+      "tickers": [
+        "LITE (US)",
+        "MRVL (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "40%"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_8a27580faec5",
+      "title": "【矽光子浪潮】NPO異軍突起！攜手CPO帶旺台廠2028放量",
+      "bullet": "NPO異軍突起！攜手CPO帶旺台廠2028放量。",
+      "snippet": "【矽光子浪潮】NPO異軍突起！攜手CPO帶旺台廠2028放量 太報 TaiSounds",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9xUHJBYkQxT0YyUmU2OFpzLXVvcG1RR1hDR01ndXlKZ1RwczFYZWFVZTVWYTFRM1dJdmozb0hBSC1mXzFnRnlDTXRjNVJfWVF4OTkzQW4zYzBON3RW?oc=5",
+      "source": "太報 TaiSounds",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-20 07:40:00",
+      "published_date": "2026-12-20",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO",
+        "NPO",
+        "SiPh/PIC"
+      ],
+      "metrics": [
+        "2028"
+      ],
+      "relevance": 12
+    },
+    {
+      "id": "opt_20697e7a9cb6",
+      "title": "A股本周主力资金流向曝光：新易盛、中际旭创、天孚通信获64亿资金抢筹；贵州茅台遭6.46亿元资金抛售，食品饮料板块净流出超20亿元",
+      "bullet": "A股本周主力资金流向曝光：新易盛、中际旭创、天孚通信获64亿资金抢筹；贵州茅台遭6.46亿元资金抛售，食品饮料板块净流出超20亿元。",
+      "snippet": "A股本周主力资金流向曝光：新易盛、中际旭创、天孚通信获64亿资金抢筹；贵州茅台遭6.46亿元资金抛售，食品饮料板块净流出超20亿元 21财经",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUW04TXFyc0kyY0lLaE1DWm9qZ3I4SWFlZDdaYWppSjdMQWJwOGh0ZHJlbFVaSnRLbEN1M3Fnb2RfdUlldUVvSDFxYjBvZXpzTTd4c2lxZlg5VmpNbEFVTjY1OWZKamVod1hXaEthSFlxWm02SXNzeDJTU3hhaVI3d004STQtZUliWWRSag?oc=5",
+      "source": "21财经",
+      "lang": "zh-CN",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-19 17:51:08",
+      "published_date": "2026-12-19",
+      "collected_at": "2026-12-26 10:05:58",
+      "entities": [
+        "天孚通信",
+        "新易盛 Eoptolink"
+      ],
+      "tickers": [
+        "300394.SZ",
+        "300502.SZ"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
+      "id": "opt_53ddf76a7f27",
+      "title": "GlobalFoundries Secures US$300 Million to Advance Optical Interconnects",
+      "bullet": "GlobalFoundries Secures US$300 Million to Advance Optical Interconnects",
+      "snippet": "GlobalFoundries Secures US$300 Million to Advance Optical Interconnects Optics & Photonics News",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQLTFvaXVzZ0xiLVJNQjVtRVhPRWhBVXNxTGdiQTdFUGlvOUh3YThLaXZGWWphZ21TZkxvMHZoYkR5LWlTcjAzaC1QRHIxYzFLOXpqa3M1MFNIN0lWTDhOZmVoZUdPdm5zaDFlQWVrcG1NQTkzRHpUNk1QZXVpeW5LYjY4N3VCOTZlVVh1VzBFMHdPbDl1M01VNkJBNkdlQjRNQ1c3WU56UDdDVWxHQS10UWZkMTRGZ2hzVDBTYmhJVzZoT3hnZGc?oc=5",
+      "source": "Optics & Photonics News",
+      "lang": "en-US",
+      "category": "market",
+      "category_name": "市場與技術",
+      "published_at": "2026-12-18 00:18:08",
+      "published_date": "2026-12-18",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [],
+      "metrics": [
+        "US$300 M"
+      ],
+      "relevance": 4
+    },
+    {
+      "id": "opt_071d20de025d",
+      "title": "矽光子概念股名單與龍頭：台積電、聯亞等 16 家台廠分 5 層看量產與送樣進度",
+      "bullet": "矽光子概念股名單與龍頭：台積電、聯亞等 16 家台廠分 5 層看量產與送樣進度。",
+      "snippet": "矽光子概念股名單與龍頭：台積電、聯亞等 16 家台廠分 5 層看量產與送樣進度 口袋證券",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBoa1VESmFSaHpqQmVqU0RVdlgzVGR6TlJlVWNFSkpkeEZEQUJjTk40UHVtdFdlWWFDYkFjeFJ2ZWp6ZTktaTVQWFRCenV2VHJYZkFIel9R?oc=5",
+      "source": "口袋證券",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-17 16:00:00",
+      "published_date": "2026-12-17",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "聯亞",
+        "台積電 TSMC"
+      ],
+      "tickers": [
+        "3081.TW",
+        "2330.TW / TSM"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 9
+    },
+    {
+      "id": "opt_e2b62b2f39e6",
+      "title": "台鋼光通訊亮劍3》「科技軍火庫」向謝裕民招手 從晶片到球場都有拿手好戲",
+      "bullet": "台鋼光通訊亮劍3》「科技軍火庫」向謝裕民招手 從晶片到球場都有拿手好戲。",
+      "snippet": "台鋼光通訊亮劍3》「科技軍火庫」向謝裕民招手 從晶片到球場都有拿手好戲 民報",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBEcEhUX19hbmVDZDNFUERZZDF4dnlqWlRYMkN6b3JJY0RIakRTeXU0LVZ5bVliQmFZaU1WV0ZDbDJfb3oxUzE0cy16ZXlDUzNPSXROZk9LT2ZQTWlJNkxJWDJYVEs?oc=5",
+      "source": "民報",
+      "lang": "zh-TW",
+      "category": "market",
+      "category_name": "市場與技術",
+      "published_at": "2026-12-17 16:00:00",
+      "published_date": "2026-12-17",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_f1c71d38bd83",
+      "title": "聯光通搶CPO光互連，台南760坪新廠拚2027年Q1試產！4條MPO線目標年產50萬條，攜工研院開發FAU | 魏鑫陽 | 財經",
+      "bullet": "聯光通搶CPO光互連，台南760坪新廠拚2027年Q1試產！4條MPO線目標年產50萬條，攜工研院開發FAU | 魏鑫陽。",
+      "snippet": "聯光通搶CPO光互連，台南760坪新廠拚2027年Q1試產！4條MPO線目標年產50萬條，攜工研院開發FAU | 魏鑫陽 | 財經 風傳媒",
+      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE05emQ0QWc5c0lhaUlLUFZKZHpYdGpVVzFxRUp5djBPVW5NNENiSFZISnJoTTl1QkJJVUdQNU83OThuUm5VOEFNdEhtb1pVZw?oc=5",
+      "source": "風傳媒",
+      "lang": "zh-TW",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-16 23:51:00",
+      "published_date": "2026-12-16",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "聯光通",
+        "資策會 MIC / 工研院"
+      ],
+      "tickers": [
+        "4903.TW",
+        "Research"
+      ],
+      "tech_tags": [
+        "CPO",
+        "FAU/V-Groove"
+      ],
+      "metrics": [
+        "2027年"
+      ],
+      "relevance": 15
+    },
+    {
+      "id": "opt_373f61bfcd17",
+      "title": "OFC 2027 Plenary Unites Pioneers Across Industry and Academia Driving the Next Era of Connectivity",
+      "bullet": "OFC 2027 Plenary Unites Pioneers Across Industry and Academia Driving the Next Era of Connec…",
+      "snippet": "OFC 2027 Plenary Unites Pioneers Across Industry and Academia Driving the Next Era of Connectivity Business Insider",
+      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNM0JENWRzVWhsNXNGWFc2UEhKZWdsTXR4WXI3b21US1hleW5TUzYtNFJYWFVlMW1WREFGQTVmNkc1VXktaVZFV3NCLUhPMzNKRHlOUl81R1Z3dWtxd3JlY1ZRUXFLZnRiR2I3LUFZWWhRQ2oyS2ZyVkhHTTdqeVBXNzk3djJuWWJMZFBteU0yVDNyT2lYQkltaHFFX2xvX19KVWdnZFhjVVRKSGJ6dVJQaHJXQ3ZTUlhKUmQ4NUZYejdUVW1FTWthM1NjMjg1Ym9mUko4U015VURjdjd1YlNpZkdBTTRCRnRVLUtqMTg3THhUS2VuTkliRy1ma2xMSERHUENBZm5mYU1hZw?oc=5",
+      "source": "Business Insider",
+      "lang": "en-US",
+      "category": "market",
+      "category_name": "市場與技術",
+      "published_at": "2026-12-16 22:05:00",
+      "published_date": "2026-12-16",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [],
+      "metrics": [
+        "2027"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_c34c2965012c",
+      "title": "台鋼集團攜工研院攻AI光通訊，後年營收貢獻漸顯| MoneyDJ理財網",
+      "bullet": "台鋼集團攜工研院攻AI光通訊，後年營收貢獻漸顯| MoneyDJ理財網。",
+      "snippet": "台鋼集團攜工研院攻AI光通訊，後年營收貢獻漸顯| MoneyDJ理財網 LINE TODAY",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAzVjlxNkw5aG5NSV9iWVA2Z3NCTjhBRlp1ZWNrb3EtWE9iMFpoOFNlblF2TlNFMjRxNmRObDliZVFSOXIwOGl1VDAzZVM5ajQwMkdjbHJ3?oc=5",
+      "source": "LINE TODAY",
+      "lang": "zh-TW",
+      "category": "market",
+      "category_name": "市場與技術",
+      "published_at": "2026-12-16 20:23:47",
+      "published_date": "2026-12-16",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "資策會 MIC / 工研院"
+      ],
+      "tickers": [
+        "Research"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_ee3e2df1c2e3",
+      "title": "產業：台鋼集團攜手工研院深化光通訊布局，明年Q1試量產、2028年放量",
+      "bullet": "產業：台鋼集團攜手工研院深化光通訊布局，明年Q1試量產、2028年放量。",
+      "snippet": "產業：台鋼集團攜手工研院深化光通訊布局，明年Q1試量產、2028年放量 富聯網",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOW85dmZjNTFIbXk3MVdmdGlPVkpaaGg4ZmVsN195SEpzUURBSFktaldCUUJjVmJzSTZsbWM3aTZwSWtqRlFyWkVEM25RLTFxVXIyV2paeXpuM3RRUmRrS2dhZFctZmJmTXZmQ3A5Q2hWVVlvaE9ydVhpSHk3anRsSzkyd1ZRR1pu?oc=5",
+      "source": "富聯網",
+      "lang": "zh-TW",
+      "category": "market",
+      "category_name": "市場與技術",
+      "published_at": "2026-12-16 17:01:00",
+      "published_date": "2026-12-16",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "資策會 MIC / 工研院"
+      ],
+      "tickers": [
+        "Research"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "2028年"
+      ],
+      "relevance": 3
+    },
+    {
+      "id": "opt_7f61a2e8fc45",
+      "title": "30年光纜功力變 AI 利器 聯光通攜工研院攻客製化 FAU",
+      "bullet": "30年光纜功力變 AI 利器 聯光通攜工研院攻客製化 FAU。",
+      "snippet": "30年光纜功力變 AI 利器 聯光通攜工研院攻客製化 FAU 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5tV0Z4TWNIREg2TzBFMVZZTVh3MXJqVHl5b1VvLUppMWQ3U3I4YlV0VmlDdUJTX1hKV0g3M2FCYjRjdW5DV3hrOVMzZFZKaG5vOEtEdzJxLVpad9IBX0FVX3lxTE9fUW9OeHZJRlFQZW5rZkdfdERKZnpVSVBsdmJBNDNGdFRxa2w2ZllhUktQV3pxNVV3Q2FoS2IxZkhELVpNb0ZhZkx6RGVWVmQ0Um9YWVROM2VYMF9JNFln?oc=5",
+      "source": "經濟日報",
+      "lang": "zh-TW",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-16 16:00:00",
+      "published_date": "2026-12-16",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "聯光通",
+        "資策會 MIC / 工研院"
+      ],
+      "tickers": [
+        "4903.TW",
+        "Research"
+      ],
+      "tech_tags": [
+        "FAU/V-Groove"
+      ],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
+      "id": "opt_afd0b5776bb4",
+      "title": "台鋼3.0正式啟動 攜手工研院深化光通訊技術合作",
+      "bullet": "台鋼3.0正式啟動 攜手工研院深化光通訊技術合作。",
+      "snippet": "台鋼3.0正式啟動 攜手工研院深化光通訊技術合作 Yahoo新聞",
+      "link": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxQMHJMTGN0V1M3aE5Ld09CbGdZaHp6RTNaaF9YaTZySDMxYnNNV0lUcGVJT1FSQUF6RUI5dUFrRHFCSGk3d3FUclRON0FndkNQUl9LNFpqRFoyeXNKeUpPOEFSYnZBellEVWZ3NVZXbnkyNjhmMm1VOV85eXNsQ0NueGg1alhodU41M1hfQUdVcGo3TVI2TV9BdThqcElqY2VabU9xSVZiNUZ2SENZM1JnT1E4Z01wc28wXzFiQmFFeDVvTHdpSENEdGtXUG9Sa0NwX09pWC1VVGV1VjZCaDJyOU1maUsyODRPN2tUenJMUUxseDhtOV91UDhvcHpNU2N0elJLNTdkYUxXSVVGNmtuSDh6SWRFLVNfd2NiY2ctM0RnZXBPWTFtSFRHaUhBSTNFeW05QUc2Nm02OWl1WFMwc2pPMjRGSHFF?oc=5",
+      "source": "Yahoo新聞",
+      "lang": "zh-TW",
+      "category": "market",
+      "category_name": "市場與技術",
+      "published_at": "2026-12-16 16:00:00",
+      "published_date": "2026-12-16",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "資策會 MIC / 工研院"
+      ],
+      "tickers": [
+        "Research"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_17c03e929ded",
+      "title": "不只做鋼鐵 台鋼光通訊艦隊成軍",
+      "bullet": "不只做鋼鐵 台鋼光通訊艦隊成軍。",
+      "snippet": "不只做鋼鐵 台鋼光通訊艦隊成軍 自由財經",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9mbzctUHRaSE5yLW8xUURrNjlUdERZOXFiUjA3MHZXNGY3b1RzZjNqX1NuS2dBTXh5RDJRQkZuTTUwblBBRjhMdHVUSFhyVTJWdEY2ZUsyN3FOckpRNUww0gFkQVVfeXFMTUtmQzhPa1hjWUdjcGxEaE9MV05ZdHV2d0FRbDJGS0lhbW5obTR3UERQamVjQjJHcDVSTHdzMkxHX1RCZV85OWpQaDhWeTdXYnpzdTFyTmJ3NDRYLTlsZnRsUHdEMA?oc=5",
+      "source": "自由財經",
+      "lang": "zh-TW",
+      "category": "market",
+      "category_name": "市場與技術",
+      "published_at": "2026-12-16 16:00:00",
+      "published_date": "2026-12-16",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_f5725a1913c4",
+      "title": "Oxford Instruments Outlines Path to Mass Production of 6-Inch InP Wafers for Optical Communications - THE ELEC, Korea Electronics Industry Media",
+      "bullet": "Oxford Instruments Outlines Path to Mass Production of 6-Inch InP Wafers for Optical Communi…",
+      "snippet": "Oxford Instruments Outlines Path to Mass Production of 6-Inch InP Wafers for Optical Communications THE ELEC, Korea Electronics Industry Media",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE54YUI5QmFRQmpHWlNVMFhZbldlemxtSlF1Z2F1SVFlSVp6ZFJ2SXZSWDFBSzlMTjVCblp5NklBb0EyQWRZakhNcld0QV85bkZWS3pMYWhLT3VSM2ZfVnp1WWtvOXg0eWs?oc=5",
+      "source": "THE ELEC, Korea Electronics Industry Media",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-16 08:26:44",
+      "published_date": "2026-12-16",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "EML/InP"
+      ],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_9600c4ada384",
+      "title": "光焱推雷射測試光源新品 擴大矽光子檢測版圖",
+      "bullet": "光焱推雷射測試光源新品 擴大矽光子檢測版圖。",
+      "snippet": "光焱推雷射測試光源新品 擴大矽光子檢測版圖 台視全球資訊網",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPOElkMjhXSXFkMm1OWmpuOW5WSHY2QUNVcmJveHlUelFmdVZrRHd0OVQ0Zm1RMGpVeTB2ZGl6UG05akRJQVZOMXR1cWVNdXJSSWZZTW5QYlB5SF9ad0c4c0hwRkNOMmxOSjY5TWZmcUllQ3JFOFExUWdCclNGb1FIUnZRVVk5Wm1JT0NVLWx6Z1NEQQ?oc=5",
+      "source": "台視全球資訊網",
+      "lang": "zh-TW",
+      "category": "testing",
+      "category_name": "製造與檢測",
+      "published_at": "2026-12-15 12:50:31",
+      "published_date": "2026-12-15",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "光焱科技"
+      ],
+      "tickers": [
+        "7728.TW"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 9
+    },
+    {
+      "id": "opt_a46ec507fe7d",
+      "title": "UMC's AI Push Gains Momentum: Can Silicon Photonics Drive Growth?",
+      "bullet": "UMC's AI Push Gains Momentum: Can Silicon Photonics Drive Growth?",
+      "snippet": "UMC's AI Push Gains Momentum: Can Silicon Photonics Drive Growth? Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdGVIbFNiYTA1Q2R5VjdEX0lGWHZ6aFJjd19ZRHRfQnREeXc1V0RPTTNHRk1iOE1FT0FDT28tMVI4R1E5eVVpd3NuRkxVdHRKaEdWU2FIamY1dy1SbFEwa010bUZnU3NDVnVnNVlGNDltTko4ampkWFZGdGNKSmFWWkVId3FtUFB1U2pRVllJdkdFbnpZLVE?oc=5",
+      "source": "Yahoo Finance",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-14 16:00:00",
+      "published_date": "2026-12-14",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
+      "id": "opt_8fcc02745ad5",
+      "title": "Taiwan’s Ma-tek and Keysight expand silicon photonics partnership",
+      "bullet": "Taiwan’s Ma-tek and Keysight expand silicon photonics partnership",
+      "snippet": "Taiwan’s Ma-tek and Keysight expand silicon photonics partnership Taiwan News",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE51eDJ5MTZxcXlvTUk4XzBHYnFWemVJdTBSMlB5cEpDaFBrdkNYOGFvNG0wMEVYaWZ1bnprdUFoVHZ3ajRFdGRTWDZfRGFjV0lyRVhidA?oc=5",
+      "source": "Taiwan News",
+      "lang": "en-US",
+      "category": "testing",
+      "category_name": "製造與檢測",
+      "published_at": "2026-12-14 14:39:00",
+      "published_date": "2026-12-14",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "Keysight 是德"
+      ],
+      "tickers": [
+        "KEYS (US)"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
+      "id": "opt_856e70468706",
+      "title": "GlobalFoundries Lands $300M From Dept. of Commerce for Silicon Photonics",
+      "bullet": "GlobalFoundries Lands $300M From Dept. of Commerce for Silicon Photonics",
+      "snippet": "GlobalFoundries Lands $300M From Dept. of Commerce for Silicon Photonics Photonics Spectra",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTzNGVk4xUndFdkJWRHVJR1dlSUtPcldIM3lWQXF6bDhEbDlCazdNT0pkWlUxb2Q4UlZYQ0g5MDZ3X3J2MzE1ZjlvczEwenJOa195dEpNR1JweUZiSmllZkpuMnpJZVFRckxsM1lLOXR3ei1zdmRaTUl3TGFaUHYyZDFkWFc?oc=5",
+      "source": "Photonics Spectra",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-14 03:03:56",
+      "published_date": "2026-12-14",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [
+        "$300M"
+      ],
+      "relevance": 6
+    },
+    {
+      "id": "opt_93d0de9bef92",
+      "title": "Taiwan's Materials Analysis Technology Adopts Keysight XP1-Class Optical Wave Analyzer, Pushing Silicon Photonics Verification to 200Gbps",
+      "bullet": "Taiwan's Materials Analysis Technology Adopts Keysight XP1-Class Optical Wave Analyzer, Push…",
+      "snippet": "Taiwan's Materials Analysis Technology Adopts Keysight XP1-Class Optical Wave Analyzer, Pushing Silicon Photonics Verification to 200Gbps BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9SaWlIVXlFaHNIUVVCSGtocTdHY2wxYS01aktIcjRRS3NHQWtodkNvN2xBRHJfdkpmUmZfalVxbW5rQ0xNZUh2N09sNFZCOEtnS0toN29FZ2d6QTN3Y2VXWmFfckpLdHpFbFhHRE1GR1Z6VUNkZGc?oc=5",
+      "source": "BigGo Finance",
+      "lang": "en-US",
+      "category": "testing",
+      "category_name": "製造與檢測",
+      "published_at": "2026-12-13 16:00:00",
+      "published_date": "2026-12-13",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "Keysight 是德"
+      ],
+      "tickers": [
+        "KEYS (US)"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [
+        "200Gbps"
+      ],
+      "relevance": 6
+    },
+    {
+      "id": "opt_f7cc08200188",
+      "title": "The Project TINTO Eyes Quantum Scalable Infrared Photonics On Silicon",
+      "bullet": "The Project TINTO Eyes Quantum Scalable Infrared Photonics On Silicon",
+      "snippet": "The Project TINTO Eyes Quantum Scalable Infrared Photonics On Silicon Quantum Zeitgeist",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9qR3dXQVU1U1NRdFBxQTVXd0JTYjNvdFhaNHpiWUlWY2Q3YzlsTnAtcVlYRHIzanFfU1hvWXB2S3hmMHJQWWg1SFo3amNNVkZxTVhnalBCNE53YjlMNkUtNC0tOVZCZnpnVVZaT3ZjbHRicnFyX0ZGVw?oc=5",
+      "source": "Quantum Zeitgeist",
+      "lang": "en-US",
+      "category": "market",
+      "category_name": "市場與技術",
+      "published_at": "2026-12-13 16:00:00",
+      "published_date": "2026-12-13",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_599c54c13d9d",
+      "title": "The next frontier in AI testing! Bernstein: The CPO testing market significantly exceeds equipment vendors' guidance, with Advantest and Chroma ATE positioned on the eve of mass production.",
+      "bullet": "The next frontier in AI testing! Bernstein: The CPO testing market significantly exceeds equ…",
+      "snippet": "The next frontier in AI testing! Bernstein: The CPO testing market significantly exceeds equipment vendors' guidance, with Advantest and Chroma ATE positioned on the eve of mass production. Moomoo",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOc0FSRURaRjBLTHdvcVhXTDV0azhSUC1GVWxjcnZfenhCeUtXNjh0d01nY05QM2hxOXo1cW5CZjZFQ2xsQWpEaGN0LV9tUDVyR0ZRY2xkNlVxS1phbXhscFZBMFZhbTFkNVRoTG1nWjRhd0wtR2xfMDA2M2pXVFp1a0o0eHVFTEVVYmFHcXhidjl6aFhTTFdSSTNvZzc5QldkdFRv?oc=5",
+      "source": "Moomoo",
+      "lang": "en-US",
+      "category": "testing",
+      "category_name": "製造與檢測",
+      "published_at": "2026-11-30 16:00:00",
+      "published_date": "2026-11-30",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_963886c1b4f5",
+      "title": "ficonTEC and HTSI Strengthen Silicon Photonics Testing Capabilities in Taiwan",
+      "bullet": "ficonTEC and HTSI Strengthen Silicon Photonics Testing Capabilities in Taiwan",
+      "snippet": "ficonTEC and HTSI Strengthen Silicon Photonics Testing Capabilities in Taiwan digitimes",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNnVrNnozdFBCa2dRUTBDaE1aY3g1bElYT2hsM0psYXc5T0plOWQ3VDFkSmt0NlY4Vm4teGYzSVVMTExHdnVmOEtycTN5ZEUyREZXQ0Nienpfd0tXLTFqOFpXS0h4dWdxVnhkMXF4UVprakRrbDV1ZUFZemM3ZWV3MF9Wb1J4NmFSa1E?oc=5",
+      "source": "digitimes",
+      "lang": "en-US",
+      "category": "testing",
+      "category_name": "製造與檢測",
+      "published_at": "2026-11-27 16:00:00",
+      "published_date": "2026-11-27",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "ficonTEC"
+      ],
+      "tickers": [
+        "Private (EU)"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 9
+    },
+    {
+      "id": "opt_34fdcbdfbee0",
+      "title": "ficonTEC, HTSI Forge Test Solutions Partnership | Industry News | Dec 2026",
+      "bullet": "ficonTEC, HTSI Forge Test Solutions Partnership | Industry News",
+      "snippet": "ficonTEC, HTSI Forge Test Solutions Partnership | Industry News | Dec 2026 Photonics Spectra",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVjhkOGJ1RlgwREtqUXJwLVFxaFZlQXAycTM3djgwSHJoMmhleVFuT3ZXbmtWaEpabEpfdHZTTnhiX0E5WE1GNXhpRkw2NUxuSHpYclBLQmlWYVFESlh3YkxKRVFLZ2F0LTh3NmlOTG1hV2ZZalhrSXgzRlBvQXpMVVNPcVhCaHN3emdIUTY5NTJZdw?oc=5",
+      "source": "Photonics Spectra",
+      "lang": "en-US",
+      "category": "testing",
+      "category_name": "製造與檢測",
+      "published_at": "2026-11-21 05:56:26",
+      "published_date": "2026-11-21",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "ficonTEC"
+      ],
+      "tickers": [
+        "Private (EU)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "2026"
+      ],
+      "relevance": 4
+    },
+    {
+      "id": "opt_6f7b85b3ecf5",
+      "title": "Keysight ADS supports Tower’s PH18 silicon photonics PDK",
+      "bullet": "Keysight ADS supports Tower’s PH18 silicon photonics PDK",
+      "snippet": "Keysight ADS supports Tower’s PH18 silicon photonics PDK Engineering.com®",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOOTBGMnFTZFlrSm5DN3QyWThPcUE1VWFpNkRoLTE5XzZpYllNd2hJQ3JTVWxKYkRhZnlnOUVrbWlYM0QzX2h4eG1pU0E1cFFqYUNMWHdHTDFZcGR3bEZyWlRJN0ZuZWFHaDNGMnYtSDZVSGlDcUp5MDFCb3BIOVlxbnU4MHUwU0w5Tms1QQ?oc=5",
+      "source": "Engineering.com®",
+      "lang": "en-US",
+      "category": "testing",
+      "category_name": "製造與檢測",
+      "published_at": "2026-11-11 16:00:00",
+      "published_date": "2026-11-11",
+      "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "Keysight 是德"
+      ],
+      "tickers": [
+        "KEYS (US)"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 6
+    }
+  ]
+}

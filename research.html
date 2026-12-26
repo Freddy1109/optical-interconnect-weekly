@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>光通訊產業前景影響研究報告｜Optical Interconnect Research</title>
+<meta name="theme-color" content="#0f2b5b" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<style>
+  :root {
+    --navy-deep: #0b2147;
+    --navy: #12336b;
+    --blue-accent: #1c5db8;
+    --blue-soft: #e9f1fc;
+    --blue-border: #c9dbf5;
+    --gold: #c9972b;
+    --bg: #eef3fa;
+    --card: #ffffff;
+    --text: #152238;
+    --muted: #5a6b85;
+    --green: #0f766e;
+    --green-bg: #e6f7f5;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: clip;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    line-height: 1.55;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 65%, #1a4d96 100%);
+    color: #fff; padding: 12px 16px;
+    box-shadow: 0 4px 16px rgba(11, 33, 71, 0.25);
+  }
+  .topbar-inner {
+    max-width: 1240px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+  .brand-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+    display: grid; place-items: center;
+  }
+  .brand-title { font-weight: 800; font-size: 16px; }
+  .brand-sub { font-size: 11px; color: #b7d3ff; display: block; margin-top: -2px; }
+  .nav-tabs { display: flex; gap: 6px; }
+  .nav-tab {
+    color: #d6e6ff; text-decoration: none; font-size: 13.5px; font-weight: 600;
+    padding: 7px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .nav-tab.active { background: #fff; color: var(--navy-deep); }
+
+  .container { max-width: 1240px; margin: 0 auto; padding: 16px 14px 96px; }
+
+  /* Builder Card */
+  .builder-grid {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 16px;
+    margin-bottom: 20px;
+  }
+  .panel {
+    background: var(--card); border: 1px solid var(--blue-border); border-radius: 16px;
+    padding: 18px; box-shadow: 0 6px 20px rgba(13, 35, 72, 0.06);
+  }
+  .panel-title {
+    margin: 0 0 12px; font-size: 16px; font-weight: 800; color: var(--navy-deep);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  label.field-lbl {
+    display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin: 12px 0 5px;
+  }
+  textarea, input[type="text"], input[type="search"] {
+    width: 100%; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid #cbd5e1; font-family: inherit; font-size: 14px; color: var(--text);
+    background: #fcfdff;
+  }
+  textarea:focus, input:focus { outline: 2px solid #93c5fd; border-color: var(--blue-accent); }
+  .preset-chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .preset-chip {
+    font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    background: #eff6ff; color: var(--blue-accent); border: 1px solid #bfdbfe;
+    cursor: pointer; font-family: inherit;
+  }
+  .preset-chip:hover { background: #dbeafe; }
+
+  .selected-box {
+    background: #f5f9ff; border: 1px dashed #93c5fd; border-radius: 12px;
+    padding: 10px 12px; margin-top: 8px; min-height: 48px;
+  }
+  .sel-pill {
+    display: inline-flex; align-items: center; gap: 6px; margin: 3px 4px 3px 0;
+    background: #fff; border: 1px solid #bfd7f6; border-radius: 8px;
+    padding: 4px 8px; font-size: 12px; color: var(--navy-deep); max-width: 100%;
+  }
+  .sel-pill button {
+    border: none; background: none; color: #ef4444; font-weight: 900; cursor: pointer; padding: 0 2px;
+  }
+
+  /* Inline Collected News Picker */
+  .picker-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .picker-cat {
+    border: 1px solid var(--blue-border); background: #f8fbff; color: var(--navy);
+    font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; cursor: pointer;
+    font-family: inherit;
+  }
+  .picker-cat.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .picker-list {
+    max-height: 360px; overflow-y: auto; border: 1px solid #e2ebf8; border-radius: 12px;
+    padding: 6px; background: #fbfdff; display: flex; flex-direction: column; gap: 5px;
+  }
+  .picker-row {
+    display: flex; align-items: flex-start; gap: 8px; padding: 7px 8px;
+    border-radius: 8px; cursor: pointer; transition: background 0.12s;
+  }
+  .picker-row:hover { background: #eef5ff; }
+  .picker-row.checked { background: #e0edff; }
+  .picker-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--blue-accent); flex-shrink: 0; }
+  .picker-row-title { font-size: 12.5px; font-weight: 600; color: #102442; line-height: 1.38; }
+  .picker-row-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .cta-row {
+    margin-top: 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .btn {
+    border: none; cursor: pointer; font-family: inherit; font-weight: 700;
+    border-radius: 10px; padding: 10px 16px; font-size: 14px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--blue-accent) 100%);
+    color: #fff; box-shadow: 0 6px 18px rgba(28, 93, 184, 0.3);
+  }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+  .btn-soft { background: var(--blue-soft); color: var(--navy); border: 1px solid var(--blue-border); font-size: 13px; padding: 7px 12px; }
+  .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; font-size: 12.5px; padding: 7px 11px; }
+
+  /* Saved Reports Shelf */
+  .shelf-bar {
+    display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 4px 0 12px;
+  }
+  .rpt-tab {
+    flex-shrink: 0; background: #fff; border: 1px solid var(--blue-border); border-radius: 11px;
+    padding: 8px 13px; cursor: pointer; text-align: left; max-width: 280px; font-family: inherit;
+  }
+  .rpt-tab.active { background: var(--navy-deep); color: #fff; border-color: var(--navy-deep); }
+  .rpt-tab-title { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rpt-tab-meta { font-size: 11px; opacity: 0.78; margin-top: 2px; }
+
+  /* Magazine Report Viewer */
+  .report-doc {
+    background: #fff; border-radius: 18px; border: 1px solid #cbdcf4;
+    box-shadow: 0 14px 38px rgba(11, 33, 71, 0.1); overflow: hidden;
+  }
+  .rpt-cover {
+    background: linear-gradient(135deg, #091d3e 0%, #143975 72%, #1d55a6 100%);
+    color: #fff; padding: 24px 26px; border-bottom: 4px solid var(--gold);
+  }
+  .rpt-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: 1.5px; color: #f6d379; text-transform: uppercase; }
+  .rpt-title { margin: 6px 0 6px; font-size: clamp(20px, 3vw, 28px); font-weight: 900; line-height: 1.25; }
+  .rpt-sub { margin: 0; font-size: 14px; color: #cfe2ff; }
+  .rpt-badges { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .rating-badge {
+    font-size: 13px; font-weight: 900; padding: 5px 13px; border-radius: 999px;
+  }
+  .tone-bullish, .tone-positive { background: #10b981; color: #042f2e; }
+  .tone-neutral { background: #e2e8f0; color: #0f172a; }
+  .tone-cautious { background: #fbbf24; color: #451a03; }
+  .tone-bearish { background: #f87171; color: #450a0a; }
+  .meta-chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.14); color: #e2eeff; }
+
+  .rpt-toolbar {
+    padding: 12px 22px; background: #f6faff; border-bottom: 1px solid #dce7f7;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .rpt-body { padding: 22px 24px 28px; display: flex; flex-direction: column; gap: 22px; }
+
+  .verdict-box {
+    background: linear-gradient(90deg, #eff6ff 0%, #f8fbff 100%);
+    border-left: 5px solid var(--blue-accent); border-radius: 10px;
+    padding: 14px 16px; font-size: 15px; font-weight: 700; color: #0e2445;
+  }
+  .sec-h2 {
+    margin: 0 0 10px; font-size: 17px; font-weight: 900; color: var(--navy-deep);
+    padding-bottom: 6px; border-bottom: 2px solid #dbe7f7;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .horizon-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .h-card { background: #f8fbff; border: 1px solid #d7e4f8; border-radius: 12px; padding: 13px 14px; }
+  .h-card h4 { margin: 0 0 6px; font-size: 13.5px; color: var(--blue-accent); }
+  .h-card p { margin: 0; font-size: 13px; color: #334155; }
+
+  .dim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .dim-card { background: #fbfdff; border: 1px solid #d7e4f8; border-radius: 12px; padding: 14px; }
+  .dim-card h4 { margin: 0 0 6px; font-size: 14.5px; color: var(--navy-deep); }
+  .dim-card h4 span { color: var(--blue-accent); }
+  .dim-card p { margin: 0; font-size: 13px; color: #334155; }
+
+  .table-wrap { width: 100%; overflow-x: auto; border: 1px solid #dce7f7; border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+  th { background: #eef4fc; color: var(--navy-deep); font-weight: 800; text-align: left; padding: 10px 12px; border-bottom: 1px solid #cdddf4; }
+  td { padding: 10px 12px; border-bottom: 1px solid #edf2fa; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+
+  .pill {
+    display: inline-block; font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .pill-pos { background: var(--green-bg); color: var(--green); }
+  .pill-risk { background: var(--red-bg); color: var(--red); }
+  .pill-mid { background: #eff6ff; color: var(--blue-accent); }
+  .pill-future { background: var(--amber-bg); color: var(--amber); }
+
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .bull-box { background: #f0fdf8; border: 1px solid #a7f3d0; border-radius: 12px; padding: 14px; }
+  .bear-box { background: #fff7f7; border: 1px solid #fecaca; border-radius: 12px; padding: 14px; }
+  .bull-box h4 { margin: 0 0 8px; color: #065f46; font-size: 14.5px; }
+  .bear-box h4 { margin: 0 0 8px; color: #991b1b; font-size: 14.5px; }
+  .bull-box ul, .bear-box ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .bull-box li, .bear-box li { margin-bottom: 6px; }
+
+  .ag-box {
+    background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+
+  .mobile-nav {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+    background: rgba(255,255,255,0.97); border-top: 1px solid #d5e2f5;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); justify-content: space-around;
+  }
+  .m-tab {
+    flex: 1; text-align: center; text-decoration: none; color: #64748b;
+    font-size: 11.5px; font-weight: 700; padding: 5px 4px; border-radius: 10px;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .m-tab.active { color: var(--blue-accent); background: #eef5ff; }
+  .m-tab-ico { font-size: 18px; line-height: 1.1; }
+  .toast {
+    position: fixed; top: 76px; right: 16px; z-index: 80;
+    background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 11px;
+    font-size: 13px; font-weight: 600; display: none; max-width: 340px;
+  }
+  .toast.show { display: block; }
+
+  @media (max-width: 900px) {
+    .builder-grid, .horizon-grid, .dim-grid, .two-col { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .nav-tabs { display: none; }
+    .mobile-nav { display: flex; }
+    .rpt-body { padding: 16px 14px 22px; }
+    .rpt-cover { padding: 18px 16px; }
+  }
+  @media print {
+    .topbar, .builder-grid, .shelf-bar, .rpt-toolbar, .ag-box, .mobile-nav { display: none !important; }
+    body { background: #fff; }
+    .container { padding: 0; max-width: 100%; }
+    .report-doc { box-shadow: none; border: none; }
+    @page { size: A4 portrait; margin: 12mm; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/index.html">
+      <div class="brand-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round">
+          <path d="M2 12c3-5 6-5 10 0s7 5 10 0"/><circle cx="12" cy="12" r="2.2" fill="#fff" stroke="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">光通訊產業前景影響研究</div>
+        <span class="brand-sub">貼上連結或勾選新聞 → 立即產出結構化前景研究報告</span>
+      </div>
+    </a>
+    <nav class="nav-tabs">
+      <a class="nav-tab" href="/index.html">📊 週報摘要</a>
+      <a class="nav-tab" href="/daily.html">📰 每日新聞</a>
+      <a class="nav-tab active" href="/research.html">🔬 影響研究</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Input Builder -->
+  <section class="builder-grid">
+    <!-- Left: URLs + Question + Selected Basket -->
+    <div class="panel">
+      <h2 class="panel-title">
+        <span>1️⃣ 輸入新聞連結與分析焦點</span>
+        <span id="engineBadge" style="font-size:11.5px;color:var(--blue-accent);font-weight:700"></span>
+      </h2>
+
+      <label class="field-lbl" for="urlsInput">🔗 外部新聞連結（可貼上 1 個或多個網址，每行一個）</label>
+      <textarea id="urlsInput" rows="4" placeholder="https://news.example.com/optical-cpo-article-1&#10;https://news.example.com/cw-laser-order-2"></textarea>
+
+      <label class="field-lbl">☑️ 已勾選的蒐集新聞（<span id="selectedCount">0</span> 則）</label>
+      <div class="selected-box" id="selectedBox">
+        <span style="font-size:12.5px;color:var(--muted)">尚未勾選新聞：可從右側直接勾選，或在「週報摘要／每日新聞」勾選後自動帶入。</span>
+      </div>
+
+      <label class="field-lbl" for="focusInput">🎯 研究焦點／特定問題（選填）</label>
+      <input type="text" id="focusInput" placeholder="例如：評估這幾則新聞對 2027 年 CPO/FAU 與台灣光通訊供應鏈前景的影響" />
+      <div class="preset-chips">
+        <button class="preset-chip" type="button" onclick="setFocus('評估對台灣光通訊（主動雷射、FAU、檢測）2026–2027 營運前景影響')">台廠供應鏈影響</button>
+        <button class="preset-chip" type="button" onclick="setFocus('分析 CPO / NPO 與 1.6T / 3.2T 技術路線商業化節奏與瓶頸')">CPO/NPO 商業化評估</button>
+        <button class="preset-chip" type="button" onclick="setFocus('評估高功率 CW Laser / InP 供需缺口與擴產受益廠商')">雷射/InP 供需缺口</button>
+        <button class="preset-chip" type="button" onclick="setFocus('美中科技管制與非中供應鏈多元化的轉單機會與風險')">非中供應鏈轉單</button>
+      </div>
+
+      <label class="field-lbl" for="notesInput">📝 補充內文或筆記（選填，若連結有付費牆可直接貼重點）</label>
+      <textarea id="notesInput" rows="3" placeholder="可貼上關鍵段落、法說摘要或數據…"></textarea>
+
+      <div class="cta-row">
+        <label style="font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer">
+          <input type="checkbox" id="queueChk" checked style="width:16px;height:16px;accent-color:var(--blue-accent)" />
+          同步寫入 Antigravity 深度精修佇列
+        </label>
+        <button class="btn btn-primary" id="btnGenerate" onclick="generateReport()">🚀 產出光通訊前景研究報告</button>
+      </div>
+    </div>
+
+    <!-- Right: Direct Collected News Picker -->
+    <div class="panel">
+      <h2 class="panel-title">
+        <span>2️⃣ 從已蒐集的光通訊新聞勾選</span>
+        <button class="btn btn-soft" style="padding:4px 9px;font-size:12px" onclick="clearBasket()">清空已選</button>
+      </h2>
+      <div class="picker-controls" id="pickerCats"></div>
+      <input type="search" id="pickerSearch" placeholder="篩選新聞標題、廠商、CPO、FAU…" oninput="renderPicker()" style="margin-bottom:8px;padding:7px 10px;font-size:13px" />
+      <div class="picker-list" id="pickerList">
+        <div style="padding:20px;text-align:center;color:var(--muted);font-size:13px">載入已蒐集新聞中…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Saved Reports Shelf -->
+  <section>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+      <h3 style="margin:0;font-size:15px;color:var(--navy-deep)">📚 已產出之光通訊影響研究報告（<span id="reportCount">0</span> 份）</h3>
+    </div>
+    <div class="shelf-bar" id="reportShelf"></div>
+  </section>
+
+  <!-- Active Report Viewer -->
+  <section id="reportViewer">
+    <div class="panel" style="text-align:center;padding:36px;color:var(--muted)">
+      尚未選擇或產出研究報告。請在上方貼上一個或多個新聞連結，或勾選蒐集的光通訊新聞後點擊「產出光通訊前景研究報告」。
+    </div>
+  </section>
+</main>
+
+<nav class="mobile-nav">
+  <a class="m-tab" href="/index.html"><span class="m-tab-ico">📊</span><span>週報摘要</span></a>
+  <a class="m-tab" href="/daily.html"><span class="m-tab-ico">📰</span><span>每日新聞</span></a>
+  <a class="m-tab active" href="/research.html"><span class="m-tab-ico">🔬</span><span>影響研究</span></a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const BASKET_KEY = 'optical_research_basket_v1';
+let DAILY_ITEMS = [];
+let CATEGORIES = [];
+let REPORTS = [];
+let ACTIVE_REPORT_ID = null;
+let PICKER_CAT = 'all';
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function showToast(msg, ms = 3500) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.classList.remove('show'), ms);
+}
+function getBasket() {
+  try { return JSON.parse(localStorage.getItem(BASKET_KEY) || '{}') || {}; } catch { return {}; }
+}
+function saveBasket(map) {
+  localStorage.setItem(BASKET_KEY, JSON.stringify(map));
+  renderSelectedBox();
+  renderPicker();
+}
+function removeFromBasket(id) {
+  const b = getBasket(); delete b[id]; saveBasket(b);
+}
+function clearBasket() { saveBasket({}); }
+function togglePick(item) {
+  const b = getBasket();
+  if (b[item.id]) delete b[item.id]; else b[item.id] = item;
+  saveBasket(b);
+}
+function setFocus(txt) { document.getElementById('focusInput').value = txt; }
+
+function renderSelectedBox() {
+  const b = getBasket();
+  const vals = Object.values(b);
+  document.getElementById('selectedCount').textContent = vals.length;
+  const box = document.getElementById('selectedBox');
+  if (!vals.length) {
+    box.innerHTML = `<span style="font-size:12.5px;color:var(--muted)">尚未勾選新聞：可從右側直接勾選，或在「週報摘要／每日新聞」勾選後自動帶入。</span>`;
+    return;
+  }
+  box.innerHTML = vals.map(it => `
+    <span class="sel-pill">
+      <strong style="color:var(--blue-accent)">[${esc(it.category_name || '新聞')}]</strong>
+      <span>${esc((it.bullet || it.title || '').slice(0, 38))}${(it.bullet || it.title || '').length > 38 ? '…' : ''}</span>
+      <button type="button" onclick="removeFromBasket('${esc(it.id)}')" title="移除">×</button>
+    </span>
+  `).join('');
+}
+
+function renderPickerCats() {
+  document.getElementById('pickerCats').innerHTML =
+    `<button type="button" class="picker-cat ${PICKER_CAT==='all'?'active':''}" onclick="setPickerCat('all')">全部</button>` +
+    CATEGORIES.map(c => `<button type="button" class="picker-cat ${PICKER_CAT===c.id?'active':''}" onclick="setPickerCat('${esc(c.id)}')">${esc(c.name)}</button>`).join('');
+}
+function setPickerCat(cid) { PICKER_CAT = cid; renderPickerCats(); renderPicker(); }
+
+function renderPicker() {
+  const q = (document.getElementById('pickerSearch').value || '').trim().toLowerCase();
+  const basket = getBasket();
+  const rows = DAILY_ITEMS.filter(it => {
+    if (PICKER_CAT !== 'all' && it.category !== PICKER_CAT) return false;
+    if (q) {
+      const hay = `${it.title||''} ${it.bullet||''} ${(it.entities||[]).join(' ')} ${(it.tech_tags||[]).join(' ')}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).slice(0, 60);
+
+  if (!rows.length) {
+    document.getElementById('pickerList').innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted);font-size:12.5px">無符合新聞</div>`;
+    return;
+  }
+  document.getElementById('pickerList').innerHTML = rows.map(it => {
+    const chk = Boolean(basket[it.id]);
+    const safe = esc(JSON.stringify({
+      id: it.id, title: it.title, bullet: it.bullet, link: it.link,
+      source: it.source, published_date: it.published_date,
+      category: it.category, category_name: it.category_name,
+      snippet: it.snippet || '', entities: it.entities || [], tech_tags: it.tech_tags || []
+    }));
+    return `
+      <label class="picker-row ${chk ? 'checked' : ''}">
+        <input type="checkbox" ${chk ? 'checked' : ''} onchange='togglePick(${safe})' />
+        <div>
+          <div class="picker-row-title">${esc(it.bullet || it.title)}</div>
+          <div class="picker-row-meta">${esc(it.category_name || '')} · ${esc(it.source || '')} · ${esc(it.published_date || '')}</div>
+        </div>
+      </label>
+    `;
+  }).join('');
+}
+
+function renderShelf() {
+  document.getElementById('reportCount').textContent = REPORTS.length;
+  const shelf = document.getElementById('reportShelf');
+  if (!REPORTS.length) {
+    shelf.innerHTML = `<span style="font-size:12.5px;color:var(--muted)">尚無已保存的研究報告</span>`;
+    return;
+  }
+  shelf.innerHTML = REPORTS.map(r => `
+    <button type="button" class="rpt-tab ${r.id === ACTIVE_REPORT_ID ? 'active' : ''}" onclick="openReport('${esc(r.id)}')">
+      <div class="rpt-tab-title">${esc(r.report_title || '未命名報告')}</div>
+      <div class="rpt-tab-meta">${esc((r.created_at || '').slice(0, 16))} · ${r.source_count || 0} 則素材 · ${esc(r.rating || '')}</div>
+    </button>
+  `).join('');
+}
+
+function dirPillClass(dir) {
+  const s = String(dir || '');
+  if (s.includes('正') || s.includes('受惠')) return 'pill-pos';
+  if (s.includes('承壓') || s.includes('風險') || s.includes('利空')) return 'pill-risk';
+  return 'pill-mid';
+}
+function stagePillClass(code) {
+  if (code === 'mass') return 'pill-pos';
+  if (code === 'future') return 'pill-future';
+  return 'pill-mid';
+}
+
+function openReport(rid) {
+  ACTIVE_REPORT_ID = rid;
+  renderShelf();
+  const r = REPORTS.find(x => x.id === rid);
+  if (!r) return;
+
+  const h = r.horizon || {};
+  const toneClass = 'tone-' + (r.rating_tone || 'neutral');
+  document.getElementById('reportViewer').innerHTML = `
+    <article class="report-doc">
+      <div class="rpt-cover">
+        <div class="rpt-kicker">OPTICAL INTERCONNECT PROSPECT IMPACT REPORT</div>
+        <h1 class="rpt-title">${esc(r.report_title)}</h1>
+        <p class="rpt-sub">${esc(r.subtitle || '')}</p>
+        <div class="rpt-badges">
+          <span class="rating-badge ${toneClass}">產業前景評級：${esc(r.rating || '中性觀察')}</span>
+          <span class="meta-chip">📅 ${esc(r.created_at || '')}</span>
+          <span class="meta-chip">📰 共分析 ${r.source_count || 0} 則素材（連結 ${r.url_count || 0} / 蒐集新聞 ${r.collected_count || 0}）</span>
+          <span class="meta-chip">⚙️ ${r.engine === 'gemini-2.0-flash' ? 'Gemini AI 深度引擎' : '光通訊供應鏈結構引擎'}</span>
+        </div>
+      </div>
+
+      <div class="rpt-toolbar">
+        <div style="font-size:12.5px;color:var(--muted)">報告編號：<code>${esc(r.id)}</code></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-soft" onclick="copyAgPrompt('${esc(r.id)}')">📋 複製給 Antigravity 深度精修</button>
+          <button class="btn btn-soft" onclick="window.print()">🖨️ 列印 / 存 A4 PDF</button>
+          <button class="btn btn-danger" onclick="deleteReport('${esc(r.id)}')">🗑️ 刪除</button>
+        </div>
+      </div>
+
+      <div class="rpt-body">
+        <div class="verdict-box">📌 核心定調：${esc(r.one_liner || '')}</div>
+
+        <!-- 1. Short / Mid / Long Horizon -->
+        <div>
+          <h2 class="sec-h2">一、短／中／長期光通訊產業前景評估</h2>
+          <div class="horizon-grid">
+            <div class="h-card"><h4>⚡ 短期（3–6 個月）</h4><p>${esc(h.short_term || '')}</p></div>
+            <div class="h-card"><h4>📈 中期（6–18 個月）</h4><p>${esc(h.mid_term || '')}</p></div>
+            <div class="h-card"><h4>🌐 長期（18 個月以上）</h4><p>${esc(h.long_term || '')}</p></div>
+          </div>
+        </div>
+
+        <!-- 2. Six Supply Chain Layers -->
+        <div>
+          <h2 class="sec-h2">二、六大供應鏈環節衝擊與傳導矩陣</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:16%">供應鏈環節</th>
+                  <th style="width:14%">影響方向</th>
+                  <th style="width:14%">衝擊強度</th>
+                  <th style="width:42%">傳導機制與前景影響</th>
+                  <th style="width:14%">關鍵發酵時程</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(r.six_layer_impact || []).map(row => `
+                  <tr>
+                    <td><strong>${esc(row.name)}</strong><div style="font-size:11px;color:var(--muted)">${esc(row.subtitle || '')}</div></td>
+                    <td><span class="pill ${dirPillClass(row.direction)}">${esc(row.direction)}</span></td>
+                    <td>${esc(row.intensity || '')}</td>
+                    <td>${esc(row.transmission || '')}</td>
+                    <td><strong>${esc(row.timeline || '')}</strong></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Four Industry Dimensions -->
+        <div>
+          <h2 class="sec-h2">三、需求・產品・製造・供應鏈四維深度剖析</h2>
+          <div class="dim-grid">
+            ${(r.four_dimensions || []).map(d => `
+              <div class="dim-card">
+                <h4><span>${esc(d.label)}｜</span>${esc(d.headline)}</h4>
+                <p>${esc(d.analysis)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 4. Tech Commercial Maturity -->
+        <div>
+          <h2 class="sec-h2">四、關鍵技術路線與商業成熟度檢核</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th style="width:20%">技術規格</th><th style="width:26%">商業成熟度</th><th>商業化瓶頸與追蹤要點</th></tr>
+              </thead>
+              <tbody>
+                ${(r.tech_maturity_check || []).map(t => `
+                  <tr>
+                    <td><strong>${esc(t.tech)}</strong></td>
+                    <td><span class="pill ${stagePillClass(t.stage_code)}">${esc(t.maturity)}</span></td>
+                    <td>${esc(t.note || '')}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. Cross-market Company Matrix -->
+        <div>
+          <h2 class="sec-h2">五、跨市場受惠與承壓代表廠商對照（台／美／中／日）</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>廠商</th><th>代號／市場</th><th>環節</th><th>關聯</th><th>影響方向</th><th>關鍵影響理由</th></tr>
+              </thead>
+              <tbody>
+                ${(r.company_impact_matrix || []).map(c => `
+                  <tr>
+                    <td><strong>${esc(c.name)}</strong></td>
+                    <td><code>${esc(c.ticker || '')}</code></td>
+                    <td>${esc(c.category || '')}</td>
+                    <td>${esc(c.relation || '')}</td>
+                    <td><span class="pill ${dirPillClass(c.impact)}">${esc(c.impact)}</span></td>
+                    <td>${esc(c.reason || '')}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 6. Bull vs Bear & Milestones -->
+        <div>
+          <h2 class="sec-h2">六、正反方論點與關鍵驗證時間窗</h2>
+          <div class="two-col" style="margin-bottom:14px">
+            <div class="bull-box">
+              <h4>✅ 正方催化論點（Upside Drivers）</h4>
+              <ul>${(r.bull_points || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+            </div>
+            <div class="bear-box">
+              <h4>⚠️ 反方風險與限制（Downside & Bottlenecks）</h4>
+              <ul>${(r.bear_points || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:24%">驗證時間窗</th><th>必追關鍵驗證指標</th></tr></thead>
+              <tbody>
+                ${(r.verification_milestones || []).map(m => `
+                  <tr><td><strong>${esc(m.window)}</strong></td><td>${esc(m.metric)}</td></tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 7. Input Sources Audit Table -->
+        <div>
+          <h2 class="sec-h2">七、本次分析納入之新聞素材與連結清單</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:12%">來源類型</th><th style="width:15%">類別</th><th>新聞標題與連結</th><th style="width:16%">媒體／日期</th></tr></thead>
+              <tbody>
+                ${(r.sources || []).map(s => `
+                  <tr>
+                    <td>${s.input_type === 'url' ? '🔗 外部連結' : (s.input_type === 'note' ? '📝 筆記' : '☑️ 蒐集新聞')}</td>
+                    <td>${esc(s.category_name || '')}</td>
+                    <td>
+                      ${s.link ? `<a href="${esc(s.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--blue-accent);font-weight:700;text-decoration:none">${esc(s.title || s.link)}</a>` : `<strong>${esc(s.title)}</strong>`}
+                      ${s.fetch_note ? `<div style="font-size:11.5px;color:var(--amber);margin-top:2px">⚠️ ${esc(s.fetch_note)}</div>` : ''}
+                    </td>
+                    <td>${esc(s.source || '')}<br><span style="font-size:11.5px;color:var(--muted)">${esc(s.published_date || '')}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Antigravity Deep Upgrade CTA -->
+        <div class="ag-box">
+          <div>
+            <div style="font-weight:800;font-size:14px;color:#7dd3fc">🤖 想要結合公開財報與更深入的券商分歧擴寫？</div>
+            <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px">本任務已保留結構化素材紀錄，可一鍵複製指令給 Antigravity 進行進階雜誌級深度擴寫。</div>
+          </div>
+          <button class="btn btn-soft" onclick="copyAgPrompt('${esc(r.id)}')">📋 複製 Antigravity 精修指令</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+async function copyAgPrompt(rid) {
+  const r = REPORTS.find(x => x.id === rid);
+  if (!r || !r.antigravity_prompt) return;
+  try {
+    await navigator.clipboard.writeText(r.antigravity_prompt);
+    showToast('✅ 已複製 Antigravity 深度研究指令！直接貼到對話即可擴寫。');
+  } catch {
+    prompt('請複製以下指令貼給 Antigravity：', r.antigravity_prompt);
+  }
+}
+
+async function generateReport() {
+  const urls = document.getElementById('urlsInput').value.trim();
+  const focus = document.getElementById('focusInput').value.trim();
+  const notes = document.getElementById('notesInput').value.trim();
+  const queueFlag = document.getElementById('queueChk').checked;
+  const basketObj = getBasket();
+  const selectedItems = Object.values(basketObj);
+  const selectedIds = selectedItems.map(x => x.id);
+
+  if (!urls && !selectedIds.length && !notes) {
+    showToast('⚠️ 請至少輸入一個新聞連結、勾選蒐集新聞，或填寫補充內容！');
+    return;
+  }
+
+  const btn = document.getElementById('btnGenerate');
+  btn.disabled = true;
+  btn.textContent = '⏳ 正在解析連結並產出研究報告…';
+  try {
+    const resp = await fetch('/api/research/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        urls,
+        selected_ids: selectedIds,
+        selected_items: selectedItems,
+        focus_question: focus,
+        notes,
+        queue_for_antigravity: queueFlag
+      })
+    });
+    const data = await resp.json();
+    if (!data.ok) throw new Error(data.error || '產生失敗');
+    REPORTS = [data.report, ...REPORTS.filter(x => x.id !== data.report.id)];
+    openReport(data.report.id);
+    showToast('✅ 光通訊前景影響研究報告已產出！', 4000);
+    document.getElementById('reportViewer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    showToast('❌ ' + e.message, 4500);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🚀 產出光通訊前景研究報告';
+  }
+}
+
+async function deleteReport(rid) {
+  if (!confirm('確定要刪除這份研究報告？')) return;
+  try {
+    const resp = await fetch('/api/research/delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: rid })
+    });
+    const data = await resp.json();
+    if (!data.ok) throw new Error(data.error || '刪除失敗');
+    REPORTS = REPORTS.filter(x => x.id !== rid);
+    ACTIVE_REPORT_ID = REPORTS.length ? REPORTS[0].id : null;
+    renderShelf();
+    if (ACTIVE_REPORT_ID) openReport(ACTIVE_REPORT_ID);
+    else document.getElementById('reportViewer').innerHTML = `<div class="panel" style="text-align:center;padding:36px;color:var(--muted)">已刪除報告。</div>`;
+    showToast('已刪除研究報告');
+  } catch (e) {
+    showToast('❌ 刪除失敗：' + e.message);
+  }
+}
+
+async function init() {
+  const [dataResp, rptResp] = await Promise.all([
+    fetch('/api/data', { cache: 'no-store' }),
+    fetch('/api/research', { cache: 'no-store' })
+  ]);
+  const d = await dataResp.json();
+  const r = await rptResp.json();
+  DAILY_ITEMS = (d.daily && d.daily.items) || [];
+  CATEGORIES = d.categories || [];
+  REPORTS = r.reports || [];
+  document.getElementById('engineBadge').textContent = r.has_gemini_key ? '✨ Gemini AI 深度分析已啟用' : '⚙️ 光通訊供應鏈結構引擎（零 API Key 可用）';
+  renderPickerCats();
+  renderSelectedBox();
+  renderPicker();
+  renderShelf();
+  if (REPORTS.length) openReport(REPORTS[0].id);
+}
+
+init();
+</script>
+</body>
+</html>

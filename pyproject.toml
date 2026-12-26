@@ -1,0 +1,8 @@
+[project]
+name = "optical-interconnect-weekly"
+version = "1.0.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.vercel]
+entrypoint = "api.app:app"

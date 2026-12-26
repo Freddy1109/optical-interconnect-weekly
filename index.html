@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Optical Interconnect Weekly｜光通訊產業週報</title>
+<meta name="theme-color" content="#0f2b5b" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<style>
+  :root {
+    --navy-deep: #0b2147;
+    --navy: #12336b;
+    --blue-accent: #1c5db8;
+    --blue-soft: #e9f1fc;
+    --blue-border: #c9dbf5;
+    --bg: #eef3fa;
+    --card: #ffffff;
+    --text: #152238;
+    --muted: #5a6b85;
+    --green: #0f8a5f;
+    --green-bg: #e7f7f0;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(13, 35, 72, 0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: clip;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Top Header & Nav */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 65%, #1a4d96 100%);
+    color: #fff;
+    padding: 12px 16px;
+    box-shadow: 0 4px 16px rgba(11, 33, 71, 0.25);
+  }
+  .topbar-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+  .brand-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .brand-title { font-weight: 800; font-size: 16px; letter-spacing: 0.2px; }
+  .brand-sub { font-size: 11px; color: #b7d3ff; display: block; margin-top: -2px; }
+
+  .nav-tabs { display: flex; gap: 6px; }
+  .nav-tab {
+    color: #d6e6ff; text-decoration: none; font-size: 13.5px; font-weight: 600;
+    padding: 7px 14px; border-radius: 999px; transition: all 0.18s;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .nav-tab:hover { background: rgba(255,255,255,0.12); color: #fff; }
+  .nav-tab.active { background: #fff; color: var(--navy-deep); box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+  .basket-pill {
+    background: #ef4444; color: #fff; font-size: 11px; font-weight: 800;
+    padding: 1px 6px; border-radius: 999px; min-width: 18px; text-align: center;
+  }
+
+  .top-actions { display: flex; align-items: center; gap: 8px; }
+  .btn {
+    border: none; cursor: pointer; font-family: inherit; font-weight: 700;
+    border-radius: 10px; padding: 8px 13px; font-size: 13px;
+    display: inline-flex; align-items: center; gap: 6px; transition: all 0.18s;
+  }
+  .btn-refresh { background: #38bdf8; color: #08203e; }
+  .btn-refresh:hover { background: #7dd3fc; }
+  .btn-refresh:disabled { opacity: 0.6; cursor: wait; }
+  .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.24); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-navy:hover { background: var(--blue-accent); }
+  .btn-soft { background: var(--blue-soft); color: var(--navy); border: 1px solid var(--blue-border); }
+  .btn-soft:hover { background: #dce9fc; }
+
+  .container { max-width: 1320px; margin: 0 auto; padding: 14px 14px 86px; }
+
+  /* Schedule & Freshness Bar */
+  .status-strip {
+    background: var(--card); border: 1px solid var(--blue-border); border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 14px; box-shadow: var(--shadow);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+  .status-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .live-dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16,185,129,0.22); display: inline-block;
+  }
+  .slot-list { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .slot-chip {
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0;
+  }
+  .slot-chip.done { background: var(--green-bg); color: var(--green); border-color: #a7f3d0; }
+  .monday-badge {
+    font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    background: #eff6ff; color: var(--blue-accent); border: 1px solid #bfdbfe;
+  }
+
+  /* Controls Bar (Week switcher) */
+  .controls-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .mode-switch {
+    display: inline-flex; background: #dde8f8; padding: 4px; border-radius: 11px; gap: 4px;
+  }
+  .mode-btn {
+    border: none; background: transparent; color: var(--navy); font-weight: 700; font-size: 13px;
+    padding: 7px 14px; border-radius: 8px; cursor: pointer; font-family: inherit;
+  }
+  .mode-btn.active { background: #fff; color: var(--navy-deep); box-shadow: 0 2px 6px rgba(15,43,91,0.12); }
+  .week-select-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  select.week-select {
+    font-family: inherit; font-size: 13px; font-weight: 600; color: var(--navy-deep);
+    background: #fff; border: 1px solid var(--blue-border); border-radius: 10px;
+    padding: 7px 12px; cursor: pointer;
+  }
+
+  /* Executive Summary Slide Sheet (Matches Reference Image!) */
+  .exec-sheet {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    border-radius: 18px; border: 1px solid #cfe0f7;
+    box-shadow: 0 12px 36px rgba(12, 34, 70, 0.1);
+    overflow: hidden;
+  }
+  .exec-header {
+    padding: 20px 24px 16px;
+    background: linear-gradient(90deg, #ffffff 0%, #f1f7ff 70%, #e4f0ff 100%);
+    border-bottom: 3px solid var(--navy);
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .exec-en-title {
+    margin: 0; font-size: clamp(22px, 3.2vw, 34px); font-weight: 900;
+    color: var(--navy-deep); letter-spacing: -0.4px; line-height: 1.15;
+  }
+  .exec-zh-bar {
+    margin-top: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-size: 16px; font-weight: 700; color: var(--navy);
+  }
+  .exec-date-pill {
+    background: var(--navy-deep); color: #fff; font-size: 13.5px; font-weight: 700;
+    padding: 3px 12px; border-radius: 999px; letter-spacing: 0.4px;
+  }
+  .exec-status-tag {
+    font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0;
+  }
+  .exec-status-tag.live { background: var(--amber-bg); color: var(--amber); border-color: #fde68a; }
+  .exec-meta-right { text-align: right; font-size: 12px; color: var(--muted); }
+
+  /* 2-Column Slide Body */
+  .exec-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(300px, 0.95fr);
+    gap: 18px;
+    padding: 18px 20px 22px;
+    align-items: start;
+  }
+
+  /* Left 6 Category Rows */
+  .cat-stack { display: flex; flex-direction: column; gap: 12px; }
+  .cat-row {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    background: #fff;
+    border: 1px solid #dbe7f7;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(15, 43, 91, 0.04);
+    transition: border-color 0.15s;
+  }
+  .cat-row:hover { border-color: #93bbf3; }
+  .cat-badge {
+    background: linear-gradient(135deg, #1e5cb3 0%, #2a6fd1 100%);
+    color: #fff;
+    padding: 14px 14px;
+    display: flex; align-items: center; gap: 11px;
+  }
+  .cat-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: rgba(255,255,255,0.16);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .cat-name { font-size: 17px; font-weight: 800; line-height: 1.2; }
+  .cat-sub { font-size: 11.5px; color: #dbeafe; margin-top: 2px; line-height: 1.25; }
+  .cat-count-mini {
+    display: inline-block; margin-top: 4px; font-size: 10.5px; font-weight: 700;
+    background: rgba(255,255,255,0.2); padding: 1px 7px; border-radius: 999px;
+  }
+
+  .cat-content {
+    padding: 12px 15px; background: #fbfdff;
+    display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  }
+  .bullet-item {
+    display: flex; align-items: flex-start; gap: 9px;
+    padding: 5px 7px; border-radius: 8px; transition: background 0.15s;
+  }
+  .bullet-item:hover { background: #eef5ff; }
+  .bullet-item.selected { background: #e0edff; outline: 1px solid #93c5fd; }
+  .news-chk {
+    margin-top: 4px; width: 17px; height: 17px; accent-color: var(--blue-accent);
+    cursor: pointer; flex-shrink: 0;
+  }
+  .bullet-main { min-width: 0; flex: 1; }
+  .bullet-text {
+    font-size: 14.5px; font-weight: 600; color: #102442; text-decoration: none;
+    display: inline; line-height: 1.48;
+  }
+  .bullet-text:hover { color: var(--blue-accent); text-decoration: underline; }
+  .bullet-meta {
+    margin-top: 3px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 11.5px; color: var(--muted);
+  }
+  .tag-pill {
+    font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+    background: #e8f1ff; color: #1d4ed8;
+  }
+  .expand-btn {
+    align-self: flex-start; margin-top: 2px;
+    background: none; border: none; color: var(--blue-accent);
+    font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 6px; font-family: inherit;
+  }
+  .expand-btn:hover { text-decoration: underline; }
+  .more-list { display: none; border-top: 1px dashed #d7e4f8; padding-top: 6px; margin-top: 2px; }
+  .more-list.open { display: flex; flex-direction: column; gap: 6px; }
+  .empty-cat { font-size: 13px; color: var(--muted); font-style: italic; padding: 4px 6px; }
+
+  /* Right Weekly Industry Observations Panel */
+  .obs-panel {
+    background: #ffffff;
+    border: 2px solid #bfd7f6;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(15, 43, 91, 0.08);
+    position: sticky; top: 74px;
+  }
+  .obs-head {
+    background: linear-gradient(135deg, var(--navy-deep) 0%, #19458a 100%);
+    color: #fff; padding: 13px 18px;
+    font-size: 19px; font-weight: 900; letter-spacing: 1px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .obs-engine-tag {
+    font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.16); color: #dbeafe; letter-spacing: 0;
+  }
+  .obs-list { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 16px; }
+  .obs-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding-bottom: 14px; border-bottom: 1px solid #e6effc;
+  }
+  .obs-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .obs-icon {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: #eaf3ff; color: var(--blue-accent);
+    display: grid; place-items: center; flex-shrink: 0; margin-top: 2px;
+  }
+  .obs-title { font-size: 14.5px; font-weight: 800; color: var(--navy-deep); line-height: 1.35; }
+  .obs-title span { color: var(--blue-accent); }
+  .obs-body { margin: 5px 0 0; font-size: 13px; color: #334155; line-height: 1.62; }
+
+  /* Floating Research Basket Bar */
+  .basket-bar {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: 72px; z-index: 60;
+    background: var(--navy-deep); color: #fff;
+    padding: 10px 16px; border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(11, 33, 71, 0.35);
+    display: none; align-items: center; gap: 12px;
+    max-width: calc(100vw - 24px);
+  }
+  .basket-bar.show { display: flex; }
+  .basket-bar .go-btn {
+    background: #38bdf8; color: #08203e; border: none; border-radius: 999px;
+    padding: 7px 14px; font-size: 13px; font-weight: 800; cursor: pointer; text-decoration: none;
+    white-space: nowrap;
+  }
+  .basket-bar .clr-btn {
+    background: rgba(255,255,255,0.16); color: #fff; border: none; border-radius: 999px;
+    padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+
+  /* Mobile Bottom Nav */
+  .mobile-nav {
+    display: none;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+    background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
+    border-top: 1px solid #d5e2f5;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+  }
+  .m-tab {
+    flex: 1; text-align: center; text-decoration: none; color: #64748b;
+    font-size: 11.5px; font-weight: 700; padding: 5px 4px; border-radius: 10px;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .m-tab.active { color: var(--blue-accent); background: #eef5ff; }
+  .m-tab-ico { font-size: 18px; line-height: 1.1; }
+
+  /* Toast */
+  .toast {
+    position: fixed; top: 76px; right: 16px; z-index: 80;
+    background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 11px;
+    font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    display: none; max-width: 340px;
+  }
+  .toast.show { display: block; }
+
+  @media (max-width: 980px) {
+    .exec-body { grid-template-columns: 1fr; }
+    .obs-panel { position: static; }
+  }
+  @media (max-width: 720px) {
+    .nav-tabs { display: none; }
+    .mobile-nav { display: flex; }
+    .cat-row { grid-template-columns: 1fr; }
+    .cat-badge { padding: 11px 14px; }
+    .exec-header { padding: 16px 16px 14px; }
+    .exec-body { padding: 14px 12px 18px; }
+    .exec-meta-right { text-align: left; }
+    .btn-print-hide { display: none; }
+  }
+  @media print {
+    .topbar, .status-strip, .controls-bar, .mobile-nav, .basket-bar, .news-chk, .expand-btn { display: none !important; }
+    body { background: #fff; }
+    .container { padding: 0; max-width: 100%; }
+    .exec-sheet { box-shadow: none; border: none; }
+    .exec-body { grid-template-columns: 1.85fr 0.95fr !important; }
+    .cat-row { grid-template-columns: 210px 1fr !important; break-inside: avoid; }
+    @page { size: A4 landscape; margin: 10mm; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/index.html">
+      <div class="brand-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round">
+          <path d="M2 12c3-5 6-5 10 0s7 5 10 0"/>
+          <path d="M2 7c3-4 6-4 10 0s7 4 10 0" opacity="0.65"/>
+          <path d="M2 17c3-4 6-4 10 0s7 4 10 0" opacity="0.65"/>
+          <circle cx="12" cy="12" r="2.2" fill="#fff" stroke="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Optical Interconnect Weekly</div>
+        <span class="brand-sub">光通訊產業日報・每週一 08:00 彙整・前景影響研究</span>
+      </div>
+    </a>
+
+    <nav class="nav-tabs">
+      <a class="nav-tab active" href="/index.html">📊 週報摘要</a>
+      <a class="nav-tab" href="/daily.html">📰 每日新聞</a>
+      <a class="nav-tab" href="/research.html">🔬 影響研究 <span class="basket-pill" id="navBasketCount" style="display:none">0</span></a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="btn btn-refresh" id="btnRefresh" onclick="triggerManualRefresh()">🔄 立即手動更新</button>
+      <button class="btn btn-ghost btn-print-hide" onclick="window.print()">🖨️ 簡報列印</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Schedule Status Bar -->
+  <section class="status-strip">
+    <div class="status-left">
+      <span class="live-dot"></span>
+      <span>最後更新：<strong id="lastUpdatedAt">載入中…</strong></span>
+      <span id="totalCountBadge" style="color:var(--muted)"></span>
+    </div>
+    <div class="slot-list" id="slotChips">
+      <span class="slot-chip">08:00</span>
+      <span class="slot-chip">12:00</span>
+      <span class="slot-chip">18:00</span>
+      <span class="slot-chip">22:00</span>
+      <span class="monday-badge">每週一 08:00 自動彙整上週</span>
+    </div>
+  </section>
+
+  <!-- Mode & Issue Selector -->
+  <section class="controls-bar">
+    <div class="mode-switch">
+      <button class="mode-btn active" id="modeFinalized" onclick="switchViewMode('finalized')">📑 每週一正式週報</button>
+      <button class="mode-btn" id="modeCurrent" onclick="switchViewMode('current')">⚡ 本週即時累積</button>
+    </div>
+    <div class="week-select-wrap">
+      <select class="week-select" id="weekSelect" onchange="renderSelectedIssue()"></select>
+      <button class="btn btn-soft" id="btnRollup" onclick="triggerWeeklyRollup()">🗓️ 手動彙整上週</button>
+    </div>
+  </section>
+
+  <!-- Executive Summary Slide Sheet -->
+  <article class="exec-sheet" id="execSheet">
+    <div class="exec-header">
+      <div>
+        <h1 class="exec-en-title">Optical Interconnect Weekly | Executive Summary</h1>
+        <div class="exec-zh-bar">
+          <span>光通訊產業週報</span>
+          <span class="exec-date-pill" id="issueDateRange">載入中…</span>
+          <span class="exec-status-tag" id="issueStatusTag">正式彙整</span>
+        </div>
+      </div>
+      <div class="exec-meta-right">
+        <div>本週納入新聞：<strong id="issueNewsCount">-</strong> 則</div>
+        <div id="issueGeneratedAt">彙整時間：-</div>
+        <div style="margin-top:3px;color:var(--blue-accent);font-weight:700">勾選左側新聞可一鍵產出前景研究報告</div>
+      </div>
+    </div>
+
+    <div class="exec-body">
+      <section class="cat-stack" id="catStack">
+        <div style="padding:36px;text-align:center;color:var(--muted)">正在載入六大類別光通訊週報…</div>
+      </section>
+
+      <aside class="obs-panel">
+        <div class="obs-head">
+          <span>本週產業觀察</span>
+          <span class="obs-engine-tag" id="obsEngineTag">Executive Insights</span>
+        </div>
+        <div class="obs-list" id="obsList">
+          <div style="padding:20px;color:var(--muted)">載入中…</div>
+        </div>
+      </aside>
+    </div>
+  </article>
+</main>
+
+<!-- Floating Basket Bar -->
+<div class="basket-bar" id="basketBar">
+  <span style="font-size:13px;font-weight:700">已勾選 <strong id="basketBarCount">0</strong> 則新聞</span>
+  <a class="go-btn" href="/research.html">🔬 產出前景研究報告 →</a>
+  <button class="clr-btn" onclick="clearBasket()">清空</button>
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="mobile-nav">
+  <a class="m-tab active" href="/index.html"><span class="m-tab-ico">📊</span><span>週報摘要</span></a>
+  <a class="m-tab" href="/daily.html"><span class="m-tab-ico">📰</span><span>每日新聞</span></a>
+  <a class="m-tab" href="/research.html"><span class="m-tab-ico">🔬</span><span>影響研究 <span id="mBasketCount"></span></span></a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const BASKET_KEY = 'optical_research_basket_v1';
+let APP_DATA = null;
+let VIEW_MODE = 'finalized'; // 'finalized' or 'current'
+
+const CAT_ICONS = {
+  server: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><rect x="6" y="13" width="12" height="6" rx="1.5" fill="rgba(255,255,255,0.18)"/></svg>`,
+  chip: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>`,
+  fiber: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 13 11"/><path d="m11 9 4 4"/><path d="M13 7 20 4"/><path d="M15 9 21 9"/><path d="M17 11 20 15"/></svg>`,
+  module: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="14" height="8" rx="2"/><path d="M17 10h4v4h-4"/><path d="M7 12h6"/></svg>`,
+  testing: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/><path d="M5 11h3l2-4 3 8 2-4h4"/></svg>`,
+  chart: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="12" width="3" height="8" rx="0.5"/><rect x="10.5" y="8" width="3" height="12" rx="0.5"/><rect x="16" y="4" width="3" height="16" rx="0.5"/></svg>`
+};
+
+const OBS_ICONS = {
+  trend: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>`,
+  layers: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>`,
+  factory: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20V8l-6 4V8l-6 4V4H2v16Z"/><path d="M7 16h2M12 16h2M17 16h2"/></svg>`,
+  globe: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 0 0 18M12 3a14 14 0 0 1 0 18"/></svg>`
+};
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function showToast(msg, ms = 3200) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+}
+
+function getBasket() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(BASKET_KEY) || '{}');
+    return raw && typeof raw === 'object' ? raw : {};
+  } catch { return {}; }
+}
+
+function saveBasket(map) {
+  localStorage.setItem(BASKET_KEY, JSON.stringify(map));
+  updateBasketUI();
+}
+
+function toggleBasketItem(item) {
+  const b = getBasket();
+  if (b[item.id]) delete b[item.id];
+  else b[item.id] = item;
+  saveBasket(b);
+  renderSelectedIssue();
+}
+
+function clearBasket() {
+  saveBasket({});
+  renderSelectedIssue();
+}
+
+function updateBasketUI() {
+  const cnt = Object.keys(getBasket()).length;
+  const navPill = document.getElementById('navBasketCount');
+  const mCnt = document.getElementById('mBasketCount');
+  const bar = document.getElementById('basketBar');
+  const barCnt = document.getElementById('basketBarCount');
+  if (cnt > 0) {
+    navPill.style.display = 'inline-block';
+    navPill.textContent = cnt;
+    mCnt.textContent = `(${cnt})`;
+    barCnt.textContent = cnt;
+    bar.classList.add('show');
+  } else {
+    navPill.style.display = 'none';
+    mCnt.textContent = '';
+    bar.classList.remove('show');
+  }
+}
+
+function renderStatus(data) {
+  const daily = data.daily || {};
+  const st = data.status || {};
+  document.getElementById('lastUpdatedAt').textContent = daily.updated_at || st.updated_at || '尚未更新';
+  document.getElementById('totalCountBadge').textContent = `｜ 累積新聞庫 ${daily.total_count || 0} 則（今日 ${daily.today_count || 0} 則）`;
+
+  const slots = data.schedule_slots || ['08:00', '12:00', '18:00', '22:00'];
+  const doneMap = (st.today_slots && st.today_slots.slots) || {};
+  const chipsHtml = slots.map(sl => {
+    const ok = Boolean(doneMap[sl]);
+    return `<span class="slot-chip ${ok ? 'done' : ''}" title="${ok ? '已於 ' + esc(doneMap[sl].executed_at) + ' 執行' : '今日排程時段'}">${ok ? '✓ ' : ''}${sl}</span>`;
+  }).join('') + `<span class="monday-badge">每週一 08:00 彙整上週</span>`;
+  document.getElementById('slotChips').innerHTML = chipsHtml;
+}
+
+function populateWeekSelect() {
+  const arch = (APP_DATA && APP_DATA.archive) || {};
+  const issues = arch.issues || [];
+  const sel = document.getElementById('weekSelect');
+  if (VIEW_MODE === 'current') {
+    sel.style.display = 'none';
+    return;
+  }
+  sel.style.display = 'inline-block';
+  if (!issues.length) {
+    sel.innerHTML = `<option value="">尚無已封存週報</option>`;
+    return;
+  }
+  const prevVal = sel.value;
+  sel.innerHTML = issues.map(iss =>
+    `<option value="${esc(iss.week_id)}">${esc(iss.week_id)}｜${esc(iss.date_range)}（${iss.total_news_count || 0} 則）</option>`
+  ).join('');
+  if (prevVal && issues.some(i => i.week_id === prevVal)) sel.value = prevVal;
+}
+
+function switchViewMode(mode) {
+  VIEW_MODE = mode;
+  document.getElementById('modeFinalized').classList.toggle('active', mode === 'finalized');
+  document.getElementById('modeCurrent').classList.toggle('active', mode === 'current');
+  populateWeekSelect();
+  renderSelectedIssue();
+}
+
+function renderBulletRow(it, basket) {
+  const checked = Boolean(basket[it.id]);
+  const tags = (it.tech_tags || []).slice(0, 3).map(t => `<span class="tag-pill">${esc(t)}</span>`).join('');
+  const safeJson = esc(JSON.stringify({
+    id: it.id, title: it.title, bullet: it.bullet, link: it.link,
+    source: it.source, published_date: it.published_date,
+    category: it.category, category_name: it.category_name,
+    snippet: it.snippet || '', entities: it.entities || [], tech_tags: it.tech_tags || []
+  }));
+  return `
+    <div class="bullet-item ${checked ? 'selected' : ''}">
+      <input type="checkbox" class="news-chk" ${checked ? 'checked' : ''} onchange='toggleBasketItem(${safeJson})' title="勾選加入研究報告分析" />
+      <div class="bullet-main">
+        <a class="bullet-text" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">• ${esc(it.bullet || it.title)}</a>
+        <div class="bullet-meta">
+          <span>${esc(it.source || '')}</span>
+          <span>· ${esc(it.published_date || '')}</span>
+          ${tags}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderSelectedIssue() {
+  if (!APP_DATA) return;
+  const arch = APP_DATA.archive || {};
+  let issue = null;
+  if (VIEW_MODE === 'current') {
+    issue = arch.current_week_preview;
+  } else {
+    const wid = document.getElementById('weekSelect').value;
+    issue = (arch.issues || []).find(i => i.week_id === wid) || (arch.issues || [])[0] || arch.current_week_preview;
+  }
+
+  if (!issue) {
+    document.getElementById('catStack').innerHTML = `<div style="padding:36px;text-align:center;color:var(--muted)">尚無週報資料，請點擊右上角「立即手動更新」抓取最新光通訊新聞。</div>`;
+    return;
+  }
+
+  document.getElementById('issueDateRange').textContent = issue.date_range || issue.week_id;
+  const statusEl = document.getElementById('issueStatusTag');
+  if (issue.status === 'in_progress') {
+    statusEl.textContent = '本週即時累積中（週一 08:00 正式封存）';
+    statusEl.className = 'exec-status-tag live';
+  } else {
+    statusEl.textContent = issue.used_fallback_window ? '首期初始化基準週報' : '每週一正式彙整';
+    statusEl.className = 'exec-status-tag';
+  }
+  document.getElementById('issueNewsCount').textContent = issue.total_news_count || 0;
+  document.getElementById('issueGeneratedAt').textContent = `彙整時間：${issue.generated_at || '-'}`;
+
+  const basket = getBasket();
+  const sections = issue.sections || [];
+  document.getElementById('catStack').innerHTML = sections.map(sec => {
+    const highlights = sec.highlights || [];
+    const allItems = sec.all_items || [];
+    const extraItems = allItems.slice(highlights.length);
+    const bodyHtml = highlights.length
+      ? highlights.map(it => renderBulletRow(it, basket)).join('')
+      : `<div class="empty-cat">本週此類別尚無新增重點新聞，可點擊右上角手動更新或檢視每日新聞庫。</div>`;
+    const extraHtml = extraItems.length
+      ? `
+        <button class="expand-btn" onclick="toggleMore('${esc(sec.id)}', this)">展開其餘 ${extraItems.length} 則新聞 ▾</button>
+        <div class="more-list" id="more_${esc(sec.id)}">
+          ${extraItems.map(it => renderBulletRow(it, basket)).join('')}
+        </div>
+      ` : '';
+    return `
+      <div class="cat-row">
+        <div class="cat-badge">
+          <div class="cat-icon">${CAT_ICONS[sec.icon] || CAT_ICONS.module}</div>
+          <div>
+            <div class="cat-name">${esc(sec.name)}</div>
+            <div class="cat-sub">${esc(sec.subtitle)}</div>
+            <span class="cat-count-mini">${sec.total_count || 0} 則</span>
+          </div>
+        </div>
+        <div class="cat-content">
+          ${bodyHtml}
+          ${extraHtml}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const obs = issue.observations || [];
+  document.getElementById('obsEngineTag').textContent = issue.observation_engine === 'gemini' ? 'AI 深度綜整' : '四維動態洞察';
+  document.getElementById('obsList').innerHTML = obs.map(o => `
+    <div class="obs-item">
+      <div class="obs-icon">${OBS_ICONS[o.icon] || OBS_ICONS.trend}</div>
+      <div>
+        <div class="obs-title"><span>${esc(o.label)}｜</span>${esc(o.headline)}</div>
+        <p class="obs-body">${esc(o.body)}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleMore(cid, btn) {
+  const box = document.getElementById('more_' + cid);
+  const open = box.classList.toggle('open');
+  btn.textContent = open ? '收合更多新聞 ▴' : `展開其餘 ${box.children.length} 則新聞 ▾`;
+}
+
+async function loadData() {
+  try {
+    const resp = await fetch('/api/data', { cache: 'no-store' });
+    APP_DATA = await resp.json();
+    renderStatus(APP_DATA);
+    // 若正式週報尚空而本週已有即時新聞，自動切至本週即時累積顯示
+    const arch = APP_DATA.archive || {};
+    if (!(arch.issues || []).length && arch.current_week_preview) {
+      VIEW_MODE = 'current';
+      document.getElementById('modeFinalized').classList.remove('active');
+      document.getElementById('modeCurrent').classList.add('active');
+    }
+    populateWeekSelect();
+    renderSelectedIssue();
+    updateBasketUI();
+  } catch (e) {
+    showToast('載入資料失敗：' + e.message, 4500);
+  }
+}
+
+async function triggerManualRefresh() {
+  const btn = document.getElementById('btnRefresh');
+  btn.disabled = true;
+  btn.textContent = '⏳ 即時更新中…';
+  try {
+    const resp = await fetch('/api/refresh', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ force_weekly: false })
+    });
+    const data = await resp.json();
+    if (!data.ok) throw new Error(data.error || '更新失敗');
+    APP_DATA = data;
+    renderStatus(APP_DATA);
+    populateWeekSelect();
+    renderSelectedIssue();
+    const added = (data.daily && data.daily.new_added_count) || 0;
+    const total = (data.daily && data.daily.total_count) || 0;
+    showToast(`✅ 更新完成！本次抓取新增 ${added} 則（總庫 ${total} 則）`, 4000);
+  } catch (e) {
+    showToast('❌ 手動更新失敗：' + e.message, 4500);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🔄 立即手動更新';
+  }
+}
+
+async function triggerWeeklyRollup() {
+  const btn = document.getElementById('btnRollup');
+  btn.disabled = true;
+  btn.textContent = '⏳ 彙整中…';
+  try {
+    const resp = await fetch('/api/rollup', { method: 'POST' });
+    const data = await resp.json();
+    if (!data.ok) throw new Error(data.error || '彙整失敗');
+    APP_DATA.archive = data.archive;
+    switchViewMode('finalized');
+    showToast('✅ 已重新彙整上週週報 Executive Summary！', 3800);
+  } catch (e) {
+    showToast('❌ 彙整失敗：' + e.message, 4500);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '🗓️ 手動彙整上週';
+  }
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
+loadData();
+</script>
+</body>
+</html>

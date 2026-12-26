@@ -1,0 +1,43 @@
+{
+  "updated_at": "2026-12-26 10:06:12",
+  "requests": [
+    {
+      "id": "opt_rpt_20261226-100612_058436",
+      "created_at": "2026-12-26 10:06:12",
+      "status": "pending_antigravity_upgrade",
+      "report_title": "光通訊產業前景影響評估：評估本週輝達 CPO 與台廠矽光子／檢測供應鏈對 2027 年光通訊產業",
+      "focus_question": "評估本週輝達 CPO 與台廠矽光子／檢測供應鏈對 2027 年光通訊產業前景的影響",
+      "notes": "重點關注 CW Laser、FAU 與 200G/lane 封裝前測試的量產時程與良率瓶頸。",
+      "sources": [
+        {
+          "title": "China’s First 8-Inch Silicon Photonics Fab Trails TSMC and GlobalFoundries’ 12-Inch Lines, But Its 90nm Process Needs No EUV Scanners to Scale AI",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNGhFR202dzBRRmRBdWY2ZU9rZ2E0MS0tdEJNZ2g5UTV4a29mYm4wOGZkaUU5UVpLR2RnZHowcEgyb2ZQWk5sVU9VVU5zb2pENzIxRXR3c1REUW1yNEtuZGJsODMwVTFCdWVHNGVKUWNMMkd4MVVPTm82TVd6ak1BV1llNUVkZVNlNEtn0gGQAUFVX3lxTE1heE1NUEpmdGFQUTZ1TE83bm52ODFPOFJPb2R4T3ZJUXZoUkdXZWl0aEUwdm9ZVnE0ZGRzcVpQQ1NLaXdTcHRTb2RtTDJhQkVKVUpseUJKNjMzd2w3b283NHJZMmx6Z2xBWDc5M0dqbUl2TFR4d3RMMjZERVREcWhDMFlDSURla1VPdDJQN1JTdw?oc=5",
+          "source": "Wccftech",
+          "category": "光引擎與光模組",
+          "body_excerpt": "China’s First 8-Inch Silicon Photonics Fab Trails TSMC and GlobalFoundries’ 12-Inch Lines, But Its 90nm Process Needs No EUV Scanners to Scale AI Wccftech"
+        },
+        {
+          "title": "华工科技800G和1.6T光模块已批量交付 客户覆盖头部厂商",
+          "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5NVF9WaEhWVUhjWEE0SGpieGp4TFBRT3NCM0tYdjZlTkRSOUtPbkhvaTFtM3ZZcmtwTVFZQWk1Nl9KbWJ2dEZMbU1DS2FvaVAzWkZuS3ZBSmRTdTMwd0Q5VkNB?oc=5",
+          "source": "观点网",
+          "category": "光引擎與光模組",
+          "body_excerpt": "华工科技800G和1.6T光模块已批量交付 客户覆盖头部厂商 观点网"
+        },
+        {
+          "title": "〈熱門股〉神準搶攻地端AI訂單看到2027年底 谷底反彈周漲21.2%",
+          "link": "https://news.cnyes.com/news/id/6704488",
+          "source": "鉅亨網",
+          "category": "光引擎與光模組",
+          "body_excerpt": "神準跨足AI伺服器電源，客戶訂單已接至2027年底，周漲約21%至131.5元 總經理林伯彰稱將把AI運算由雲端延伸至地端，結合AI伺服器、AI代理軟體與雲端管理平台 Raxol地端AI平台可串接內部資料庫與LLM，並布局100G/400G/800G交換器、北美外拓日本及東南亞"
+        },
+        {
+          "title": "Ciena vs. Lumentum: Which Optical Networking Stock Is the Better Buy?",
+          "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNYkZEcmdmSHphZ1RRQngwR0dHbWp3bDlqbzEyTnU4NjFtX1J5YTRqVk05SkEtZXo4MnJkNU1wT2tKM1FkNHpuNTNvdk4tbUpjQmFoaDU3N0ZNa2QtRGg5N0E4RDF2eUlERi1qTEc4b0NQb3VkNDUyWWwyck83NmpHTzZSZzF4bzFnNFAwOUVWanRQZE9uWm4yeGlUVVZ1UW1jV0dnZ0RucFM3TnhRdkF3S2hjd1BqaTlzRnd0ejlzU3VBMG5Tdjd6RmpFTktPQ1hxazJpZ0JLS2VMU2w3em9reFpPeDZNQQ?oc=5",
+          "source": "The Globe and Mail",
+          "category": "主動元件",
+          "body_excerpt": "Ciena vs. Lumentum: Which Optical Networking Stock Is the Better Buy? The Globe and Mail"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>每日光通訊新聞｜Optical Interconnect Daily</title>
+<meta name="theme-color" content="#0f2b5b" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<style>
+  :root {
+    --navy-deep: #0b2147;
+    --navy: #12336b;
+    --blue-accent: #1c5db8;
+    --blue-soft: #e9f1fc;
+    --blue-border: #c9dbf5;
+    --bg: #eef3fa;
+    --card: #ffffff;
+    --text: #152238;
+    --muted: #5a6b85;
+    --green: #0f8a5f;
+    --green-bg: #e7f7f0;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: clip;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 65%, #1a4d96 100%);
+    color: #fff; padding: 12px 16px;
+    box-shadow: 0 4px 16px rgba(11, 33, 71, 0.25);
+  }
+  .topbar-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+  .brand-logo {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28);
+    display: grid; place-items: center;
+  }
+  .brand-title { font-weight: 800; font-size: 16px; }
+  .brand-sub { font-size: 11px; color: #b7d3ff; display: block; margin-top: -2px; }
+  .nav-tabs { display: flex; gap: 6px; }
+  .nav-tab {
+    color: #d6e6ff; text-decoration: none; font-size: 13.5px; font-weight: 600;
+    padding: 7px 14px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .nav-tab.active { background: #fff; color: var(--navy-deep); }
+  .basket-pill {
+    background: #ef4444; color: #fff; font-size: 11px; font-weight: 800;
+    padding: 1px 6px; border-radius: 999px;
+  }
+  .btn {
+    border: none; cursor: pointer; font-family: inherit; font-weight: 700;
+    border-radius: 10px; padding: 8px 13px; font-size: 13px;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-refresh { background: #38bdf8; color: #08203e; }
+  .btn-refresh:disabled { opacity: 0.6; cursor: wait; }
+  .btn-soft { background: var(--blue-soft); color: var(--navy); border: 1px solid var(--blue-border); }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 14px 14px 92px; }
+
+  .status-strip {
+    background: var(--card); border: 1px solid var(--blue-border); border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 12.5px;
+  }
+  .slot-list { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .slot-chip {
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+    background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0;
+  }
+  .slot-chip.done { background: var(--green-bg); color: var(--green); border-color: #a7f3d0; }
+
+  .filter-card {
+    background: var(--card); border: 1px solid var(--blue-border); border-radius: 14px;
+    padding: 14px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .cat-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .cat-pill {
+    border: 1px solid var(--blue-border); background: #f8fbff; color: var(--navy);
+    font-family: inherit; font-size: 12.5px; font-weight: 700;
+    padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  }
+  .cat-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .search-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .search-input {
+    flex: 1; min-width: 200px; padding: 9px 13px; border-radius: 10px;
+    border: 1px solid #cbd5e1; font-size: 14px; font-family: inherit;
+  }
+  .range-select {
+    padding: 9px 12px; border-radius: 10px; border: 1px solid #cbd5e1;
+    font-size: 13px; font-weight: 600; background: #fff; font-family: inherit;
+  }
+
+  .date-group-head {
+    margin: 18px 0 8px; padding-left: 10px; border-left: 4px solid var(--blue-accent);
+    font-size: 14px; font-weight: 800; color: var(--navy-deep);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .news-grid { display: flex; flex-direction: column; gap: 9px; }
+  .news-card {
+    background: #fff; border: 1px solid #dce6f5; border-radius: 13px;
+    padding: 12px 14px; display: flex; align-items: flex-start; gap: 11px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .news-card.selected { background: #eaf3ff; border-color: #60a5fa; }
+  .news-chk { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--blue-accent); cursor: pointer; flex-shrink: 0; }
+  .news-body { min-width: 0; flex: 1; }
+  .news-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-bottom: 4px; }
+  .cat-tag {
+    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+    background: var(--navy); color: #fff;
+  }
+  .src-meta { font-size: 11.5px; color: var(--muted); }
+  .news-title {
+    display: block; font-size: 15px; font-weight: 700; color: #0f2442;
+    text-decoration: none; line-height: 1.42;
+  }
+  .news-title:hover { color: var(--blue-accent); text-decoration: underline; }
+  .news-snippet { margin: 5px 0 0; font-size: 12.5px; color: #475569; line-height: 1.5; }
+  .tag-row { margin-top: 6px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .spec-tag { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #e8f1ff; color: #1d4ed8; }
+  .ent-tag { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #f1f5f9; color: #334155; }
+
+  .basket-bar {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: 72px; z-index: 60;
+    background: var(--navy-deep); color: #fff;
+    padding: 10px 16px; border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(11, 33, 71, 0.35);
+    display: none; align-items: center; gap: 12px; max-width: calc(100vw - 24px);
+  }
+  .basket-bar.show { display: flex; }
+  .basket-bar .go-btn {
+    background: #38bdf8; color: #08203e; border-radius: 999px;
+    padding: 7px 14px; font-size: 13px; font-weight: 800; text-decoration: none; white-space: nowrap;
+  }
+  .basket-bar .clr-btn {
+    background: rgba(255,255,255,0.16); color: #fff; border: none; border-radius: 999px;
+    padding: 6px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+
+  .mobile-nav {
+    display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+    background: rgba(255,255,255,0.97); border-top: 1px solid #d5e2f5;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); justify-content: space-around;
+  }
+  .m-tab {
+    flex: 1; text-align: center; text-decoration: none; color: #64748b;
+    font-size: 11.5px; font-weight: 700; padding: 5px 4px; border-radius: 10px;
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .m-tab.active { color: var(--blue-accent); background: #eef5ff; }
+  .m-tab-ico { font-size: 18px; line-height: 1.1; }
+  .toast {
+    position: fixed; top: 76px; right: 16px; z-index: 80;
+    background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 11px;
+    font-size: 13px; font-weight: 600; display: none; max-width: 340px;
+  }
+  .toast.show { display: block; }
+  @media (max-width: 720px) {
+    .nav-tabs { display: none; }
+    .mobile-nav { display: flex; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/index.html">
+      <div class="brand-logo">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round">
+          <path d="M2 12c3-5 6-5 10 0s7 5 10 0"/><circle cx="12" cy="12" r="2.2" fill="#fff" stroke="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">每日光通訊新聞庫</div>
+        <span class="brand-sub">每日 08:00 / 12:00 / 18:00 / 22:00 自動更新</span>
+      </div>
+    </a>
+    <nav class="nav-tabs">
+      <a class="nav-tab" href="/index.html">📊 週報摘要</a>
+      <a class="nav-tab active" href="/daily.html">📰 每日新聞</a>
+      <a class="nav-tab" href="/research.html">🔬 影響研究 <span class="basket-pill" id="navBasketCount" style="display:none">0</span></a>
+    </nav>
+    <button class="btn btn-refresh" id="btnRefresh" onclick="triggerManualRefresh()">🔄 立即手動更新</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="status-strip">
+    <div>最後更新：<strong id="lastUpdatedAt">載入中…</strong> <span id="countMeta" style="color:var(--muted)"></span></div>
+    <div class="slot-list" id="slotChips"></div>
+  </section>
+
+  <section class="filter-card">
+    <div class="cat-pills" id="catPills"></div>
+    <div class="search-row">
+      <input class="search-input" id="searchInput" type="search" placeholder="搜尋廠商或技術（如：聯亞、光聖、上詮、天孚、CPO、FAU、CW Laser、1.6T…）" oninput="renderList()" />
+      <select class="range-select" id="rangeSelect" onchange="renderList()">
+        <option value="7">近 7 天</option>
+        <option value="1">僅看今日</option>
+        <option value="3">近 3 天</option>
+        <option value="30">近 30 天</option>
+        <option value="999">全部保留（60 天）</option>
+      </select>
+      <button class="btn btn-soft" onclick="selectVisibleTop()">☑️ 勾選前 5 則研究</button>
+    </div>
+  </section>
+
+  <section id="newsContainer">
+    <div style="padding:36px;text-align:center;color:var(--muted)">正在載入每日光通訊新聞…</div>
+  </section>
+</main>
+
+<div class="basket-bar" id="basketBar">
+  <span style="font-size:13px;font-weight:700">已勾選 <strong id="basketBarCount">0</strong> 則新聞</span>
+  <a class="go-btn" href="/research.html">🔬 產出前景研究報告 →</a>
+  <button class="clr-btn" onclick="clearBasket()">清空</button>
+</div>
+
+<nav class="mobile-nav">
+  <a class="m-tab" href="/index.html"><span class="m-tab-ico">📊</span><span>週報摘要</span></a>
+  <a class="m-tab active" href="/daily.html"><span class="m-tab-ico">📰</span><span>每日新聞</span></a>
+  <a class="m-tab" href="/research.html"><span class="m-tab-ico">🔬</span><span>影響研究 <span id="mBasketCount"></span></span></a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const BASKET_KEY = 'optical_research_basket_v1';
+let APP_DATA = null;
+let ACTIVE_CAT = 'all';
+let LAST_FILTERED = [];
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function showToast(msg, ms = 3200) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => el.classList.remove('show'), ms);
+}
+function getBasket() {
+  try { return JSON.parse(localStorage.getItem(BASKET_KEY) || '{}') || {}; } catch { return {}; }
+}
+function saveBasket(map) {
+  localStorage.setItem(BASKET_KEY, JSON.stringify(map));
+  updateBasketUI();
+}
+function updateBasketUI() {
+  const cnt = Object.keys(getBasket()).length;
+  const nav = document.getElementById('navBasketCount');
+  const m = document.getElementById('mBasketCount');
+  const bar = document.getElementById('basketBar');
+  document.getElementById('basketBarCount').textContent = cnt;
+  nav.style.display = cnt ? 'inline-block' : 'none';
+  nav.textContent = cnt;
+  m.textContent = cnt ? `(${cnt})` : '';
+  bar.classList.toggle('show', cnt > 0);
+}
+function toggleItem(it) {
+  const b = getBasket();
+  if (b[it.id]) delete b[it.id]; else b[it.id] = it;
+  saveBasket(b);
+  renderList();
+}
+function clearBasket() { saveBasket({}); renderList(); }
+function selectVisibleTop() {
+  const b = getBasket();
+  LAST_FILTERED.slice(0, 5).forEach(it => { b[it.id] = it; });
+  saveBasket(b);
+  renderList();
+  showToast('已將篩選結果前 5 則新聞加入研究籃');
+}
+
+function renderHeaderAndCats() {
+  const daily = APP_DATA.daily || {};
+  const st = APP_DATA.status || {};
+  document.getElementById('lastUpdatedAt').textContent = daily.updated_at || '-';
+  document.getElementById('countMeta').textContent = `｜共 ${daily.total_count || 0} 則（今日 ${daily.today_count || 0} 則）`;
+
+  const slots = APP_DATA.schedule_slots || ['08:00', '12:00', '18:00', '22:00'];
+  const doneMap = (st.today_slots && st.today_slots.slots) || {};
+  document.getElementById('slotChips').innerHTML = slots.map(sl => {
+    const ok = Boolean(doneMap[sl]);
+    return `<span class="slot-chip ${ok ? 'done' : ''}">${ok ? '✓ ' : ''}${sl}</span>`;
+  }).join('');
+
+  const counts = daily.category_counts || {};
+  const cats = APP_DATA.categories || [];
+  document.getElementById('catPills').innerHTML =
+    `<button class="cat-pill ${ACTIVE_CAT==='all'?'active':''}" onclick="setCat('all')">全部 (${daily.total_count || 0})</button>` +
+    cats.map(c => `<button class="cat-pill ${ACTIVE_CAT===c.id?'active':''}" onclick="setCat('${esc(c.id)}')">${esc(c.name)} (${counts[c.id] || 0})</button>`).join('');
+}
+
+function setCat(cid) {
+  ACTIVE_CAT = cid;
+  renderHeaderAndCats();
+  renderList();
+}
+
+function renderList() {
+  if (!APP_DATA) return;
+  const items = (APP_DATA.daily && APP_DATA.daily.items) || [];
+  const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+  const days = parseInt(document.getElementById('rangeSelect').value || '7', 10);
+  const cutoffDate = new Date(Date.now() - (days - 1) * 86400000);
+  const cutoffStr = days >= 999 ? '' : cutoffDate.toISOString().slice(0, 10);
+
+  const filtered = items.filter(it => {
+    if (ACTIVE_CAT !== 'all' && it.category !== ACTIVE_CAT) return false;
+    if (cutoffStr && (it.published_date || '') < cutoffStr) return false;
+    if (q) {
+      const hay = `${it.title||''} ${it.bullet||''} ${it.snippet||''} ${(it.entities||[]).join(' ')} ${(it.tech_tags||[]).join(' ')} ${it.source||''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  LAST_FILTERED = filtered;
+
+  if (!filtered.length) {
+    document.getElementById('newsContainer').innerHTML = `<div style="padding:36px;text-align:center;color:var(--muted)">目前篩選條件無符合新聞，可放寬日期範圍或點擊右上角「立即手動更新」。</div>`;
+    return;
+  }
+
+  const byDate = {};
+  filtered.forEach(it => {
+    const d = it.published_date || '未知日期';
+    if (!byDate[d]) byDate[d] = [];
+    byDate[d].push(it);
+  });
+  const dates = Object.keys(byDate).sort().reverse();
+  const basket = getBasket();
+
+  document.getElementById('newsContainer').innerHTML = dates.map(d => `
+    <div class="date-group-head">
+      <span>📅 ${esc(d)}</span>
+      <span style="font-size:12px;color:var(--muted)">${byDate[d].length} 則</span>
+    </div>
+    <div class="news-grid">
+      ${byDate[d].map(it => {
+        const checked = Boolean(basket[it.id]);
+        const safeJson = esc(JSON.stringify({
+          id: it.id, title: it.title, bullet: it.bullet, link: it.link,
+          source: it.source, published_date: it.published_date,
+          category: it.category, category_name: it.category_name,
+          snippet: it.snippet || '', entities: it.entities || [], tech_tags: it.tech_tags || []
+        }));
+        return `
+          <div class="news-card ${checked ? 'selected' : ''}">
+            <input type="checkbox" class="news-chk" ${checked ? 'checked' : ''} onchange='toggleItem(${safeJson})' />
+            <div class="news-body">
+              <div class="news-top">
+                <span class="cat-tag">${esc(it.category_name || '')}</span>
+                <span class="src-meta">${esc(it.source || '')} · ${esc((it.published_at || '').slice(11, 16) || it.published_date || '')}</span>
+              </div>
+              <a class="news-title" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">${esc(it.bullet || it.title)}</a>
+              ${it.snippet ? `<p class="news-snippet">${esc(it.snippet.slice(0, 150))}${it.snippet.length > 150 ? '…' : ''}</p>` : ''}
+              <div class="tag-row">
+                ${(it.tech_tags || []).map(t => `<span class="spec-tag">${esc(t)}</span>`).join('')}
+                ${(it.entities || []).slice(0, 4).map(e => `<span class="ent-tag">${esc(e)}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  `).join('');
+}
+
+async function loadData() {
+  const resp = await fetch('/api/data', { cache: 'no-store' });
+  APP_DATA = await resp.json();
+  renderHeaderAndCats();
+  renderList();
+  updateBasketUI();
+}
+
+async function triggerManualRefresh() {
+  const btn = document.getElementById('btnRefresh');
+  btn.disabled = true; btn.textContent = '⏳ 即時更新中…';
+  try {
+    const resp = await fetch('/api/refresh', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+    const data = await resp.json();
+    if (!data.ok) throw new Error(data.error || '更新失敗');
+    APP_DATA = data;
+    renderHeaderAndCats();
+    renderList();
+    showToast(`✅ 更新完成！新增 ${(data.daily && data.daily.new_added_count) || 0} 則新聞`, 3800);
+  } catch (e) {
+    showToast('❌ 更新失敗：' + e.message, 4500);
+  } finally {
+    btn.disabled = false; btn.textContent = '🔄 立即手動更新';
+  }
+}
+
+loadData();
+</script>
+</body>
+</html>

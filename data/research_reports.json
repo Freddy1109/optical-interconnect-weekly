@@ -1,0 +1,376 @@
+{
+  "ok": true,
+  "updated_at": "2026-12-26 10:06:12",
+  "reports": [
+    {
+      "id": "opt_rpt_20261226-100612_058436",
+      "created_at": "2026-12-26 10:06:12",
+      "updated_at": "2026-12-26 10:06:12",
+      "focus_question": "評估本週輝達 CPO 與台廠矽光子／檢測供應鏈對 2027 年光通訊產業前景的影響",
+      "notes_preview": "重點關注 CW Laser、FAU 與 200G/lane 封裝前測試的量產時程與良率瓶頸。",
+      "source_count": 4,
+      "url_count": 0,
+      "collected_count": 4,
+      "queue_status": "queued_for_upgrade",
+      "antigravity_prompt": "請幫我針對光通訊產業研究任務（ID: opt_rpt_20261226-100612_058436）撰寫一份更深度的《光通訊產業前景影響性研究報告》，並更新發布到 optical-interconnect-weekly 網頁：\n- 分析焦點：評估本週輝達 CPO 與台廠矽光子／檢測供應鏈對 2027 年光通訊產業前景的影響\n- 補充筆記：重點關注 CW Laser、FAU 與 200G/lane 封裝前測試的量產時程與良率瓶頸。\n- 指定分析新聞與連結：\n  1. [光引擎與光模組] China’s First 8-Inch Silicon Photonics Fab Trails TSMC and GlobalFoundries’ 12-Inch Lines, But Its 90nm Process Needs No EUV Scanners to Scale AI (Wccftech, 2026-12-26) - https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNGhFR202dzBRRmRBdWY2ZU9rZ2E0MS0tdEJNZ2g5UTV4a29mYm4wOGZkaUU5UVpLR2RnZHowcEgyb2ZQWk5sVU9VVU5zb2pENzIxRXR3c1REUW1yNEtuZGJsODMwVTFCdWVHNGVKUWNMMkd4MVVPTm82TVd6ak1BV1llNUVkZVNlNEtn0gGQAUFVX3lxTE1heE1NUEpmdGFQUTZ1TE83bm52ODFPOFJPb2R4T3ZJUXZoUkdXZWl0aEUwdm9ZVnE0ZGRzcVpQQ1NLaXdTcHRTb2RtTDJhQkVKVUpseUJKNjMzd2w3b283NHJZMmx6Z2xBWDc5M0dqbUl2TFR4d3RMMjZERVREcWhDMFlDSURla1VPdDJQN1JTdw?oc=5\n  2. [光引擎與光模組] 华工科技800G和1.6T光模块已批量交付 客户覆盖头部厂商 (观点网, 2026-12-25) - https://news.google.com/rss/articles/CBMiYkFVX3lxTE5NVF9WaEhWVUhjWEE0SGpieGp4TFBRT3NCM0tYdjZlTkRSOUtPbkhvaTFtM3ZZcmtwTVFZQWk1Nl9KbWJ2dEZMbU1DS2FvaVAzWkZuS3ZBSmRTdTMwd0Q5VkNB?oc=5\n  3. [光引擎與光模組] 〈熱門股〉神準搶攻地端AI訂單看到2027年底 谷底反彈周漲21.2% (鉅亨網, 2026-12-25) - https://news.cnyes.com/news/id/6704488\n  4. [主動元件] Ciena vs. Lumentum: Which Optical Networking Stock Is the Better Buy? (The Globe and Mail, 2026-12-25) - https://news.google.com/rss/articles/CBMi5gFBVV95cUxNYkZEcmdmSHphZ1RRQngwR0dHbWp3bDlqbzEyTnU4NjFtX1J5YTRqVk05SkEtZXo4MnJkNU1wT2tKM1FkNHpuNTNvdk4tbUpjQmFoaDU3N0ZNa2QtRGg5N0E4RDF2eUlERi1qTEc4b0NQb3VkNDUyWWwyck83NmpHTzZSZzF4bzFnNFAwOUVWanRQZE9uWm4yeGlUVVZ1UW1jV0dnZ0RucFM3TnhRdkF3S2hjd1BqaTlzRnd0ejlzU3VBMG5Tdjd6RmpFTktPQ1hxazJpZ0JLS2VMU2w3em9reFpPeDZNQQ?oc=5",
+      "sources": [
+        {
+          "id": "opt_13a8a2848a89",
+          "input_type": "collected",
+          "title": "China’s First 8-Inch Silicon Photonics Fab Trails TSMC and GlobalFoundries’ 12-Inch Lines, But Its 90nm Process Needs No EUV Scanners to Scale AI",
+          "bullet": "China’s First 8-Inch Silicon Photonics Fab Trails TSMC and GlobalFoundries’ 12-Inch Lines, B…",
+          "snippet": "China’s First 8-Inch Silicon Photonics Fab Trails TSMC and GlobalFoundries’ 12-Inch Lines, But Its 90nm Process Needs No EUV Scanners to Scale AI Wccftech",
+          "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPNGhFR202dzBRRmRBdWY2ZU9rZ2E0MS0tdEJNZ2g5UTV4a29mYm4wOGZkaUU5UVpLR2RnZHowcEgyb2ZQWk5sVU9VVU5zb2pENzIxRXR3c1REUW1yNEtuZGJsODMwVTFCdWVHNGVKUWNMMkd4MVVPTm82TVd6ak1BV1llNUVkZVNlNEtn0gGQAUFVX3lxTE1heE1NUEpmdGFQUTZ1TE83bm52ODFPOFJPb2R4T3ZJUXZoUkdXZWl0aEUwdm9ZVnE0ZGRzcVpQQ1NLaXdTcHRTb2RtTDJhQkVKVUpseUJKNjMzd2w3b283NHJZMmx6Z2xBWDc5M0dqbUl2TFR4d3RMMjZERVREcWhDMFlDSURla1VPdDJQN1JTdw?oc=5",
+          "source": "Wccftech",
+          "published_date": "2026-12-26",
+          "category": "module",
+          "category_name": "光引擎與光模組",
+          "entities": [
+            "台積電 TSMC"
+          ],
+          "tech_tags": [
+            "SiPh/PIC"
+          ],
+          "metrics": [],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        },
+        {
+          "id": "opt_1efc2cab4ec4",
+          "input_type": "collected",
+          "title": "华工科技800G和1.6T光模块已批量交付 客户覆盖头部厂商",
+          "bullet": "华工科技800G和1.6T光模块已批量交付 客户覆盖头部厂商。",
+          "snippet": "华工科技800G和1.6T光模块已批量交付 客户覆盖头部厂商 观点网",
+          "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5NVF9WaEhWVUhjWEE0SGpieGp4TFBRT3NCM0tYdjZlTkRSOUtPbkhvaTFtM3ZZcmtwTVFZQWk1Nl9KbWJ2dEZMbU1DS2FvaVAzWkZuS3ZBSmRTdTMwd0Q5VkNB?oc=5",
+          "source": "观点网",
+          "published_date": "2026-12-25",
+          "category": "module",
+          "category_name": "光引擎與光模組",
+          "entities": [],
+          "tech_tags": [
+            "800G",
+            "1.6T"
+          ],
+          "metrics": [],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        },
+        {
+          "id": "opt_a4edfb927857",
+          "input_type": "collected",
+          "title": "〈熱門股〉神準搶攻地端AI訂單看到2027年底 谷底反彈周漲21.2%",
+          "bullet": "〈熱門股〉神準搶攻地端AI訂單看到2027年底 谷底反彈周漲21.2%。",
+          "snippet": "神準跨足AI伺服器電源，客戶訂單已接至2027年底，周漲約21%至131.5元 總經理林伯彰稱將把AI運算由雲端延伸至地端，結合AI伺服器、AI代理軟體與雲端管理平台 Raxol地端AI平台可串接內部資料庫與LLM，並布局100G/400G/800G交換器、北美外拓日本及東南亞",
+          "link": "https://news.cnyes.com/news/id/6704488",
+          "source": "鉅亨網",
+          "published_date": "2026-12-25",
+          "category": "module",
+          "category_name": "光引擎與光模組",
+          "entities": [],
+          "tech_tags": [
+            "800G"
+          ],
+          "metrics": [
+            "2027年",
+            "21.2%",
+            "21%"
+          ],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        },
+        {
+          "id": "opt_f9a0261cbdc9",
+          "input_type": "collected",
+          "title": "Ciena vs. Lumentum: Which Optical Networking Stock Is the Better Buy?",
+          "bullet": "Ciena vs. Lumentum: Which Optical Networking Stock Is the Better Buy?",
+          "snippet": "Ciena vs. Lumentum: Which Optical Networking Stock Is the Better Buy? The Globe and Mail",
+          "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNYkZEcmdmSHphZ1RRQngwR0dHbWp3bDlqbzEyTnU4NjFtX1J5YTRqVk05SkEtZXo4MnJkNU1wT2tKM1FkNHpuNTNvdk4tbUpjQmFoaDU3N0ZNa2QtRGg5N0E4RDF2eUlERi1qTEc4b0NQb3VkNDUyWWwyck83NmpHTzZSZzF4bzFnNFAwOUVWanRQZE9uWm4yeGlUVVZ1UW1jV0dnZ0RucFM3TnhRdkF3S2hjd1BqaTlzRnd0ejlzU3VBMG5Tdjd6RmpFTktPQ1hxazJpZ0JLS2VMU2w3em9reFpPeDZNQQ?oc=5",
+          "source": "The Globe and Mail",
+          "published_date": "2026-12-25",
+          "category": "active",
+          "category_name": "主動元件",
+          "entities": [
+            "Lumentum"
+          ],
+          "tech_tags": [],
+          "metrics": [],
+          "fetch_status": "ok",
+          "fetch_note": ""
+        }
+      ],
+      "report_title": "光通訊產業前景影響評估：評估本週輝達 CPO 與台廠矽光子／檢測供應鏈對 2027 年光通訊產業",
+      "subtitle": "基於 4 則指定光通訊新聞之產業前景與供應鏈影響深度評估",
+      "engine": "optical-domain-analyzer",
+      "rating": "偏多催化（附帶驗證門檻）",
+      "rating_tone": "positive",
+      "one_liner": "綜合 4 則新聞與供應鏈交叉檢核，本次事件對光通訊產業前景呈「偏多催化（附帶驗證門檻）」影響：正面動能（命中 4 項催化指標）與潛在限制（命中 2 項風險指標）交織，核心驗證落在量產時程與良率爬坡。",
+      "horizon": {
+        "short_term": "短期（3–6 個月）：本次納入分析之 4 則新聞主要牽動「主動元件、光引擎與光模組」，關鍵量化訊號包含 2027年、2027 年、21.2%、21%；市場焦點將落在 CSP 訂單能見度、高功率光源與高速光模組交期變化，以及法說會對毛利率與產能利用率的最新口徑。",
+        "mid_term": "中期（6–18 個月）：技術演進集中於 CPO / 800G / 1.6T / SiPh/PIC，決定勝負的核心不再只是單顆元件規格，而是「高功率雷射供給穩定度 + 多通道 FAU/光學精密度 + 封裝前光電測試良率」的系統整合能力。",
+        "long_term": "長期（18 個月以上）：隨 AI 資料中心從 Scale-Out 走向 Scale-Up 光互連，銅退光進為不可逆結構趨勢；美中科技管制與非中供應鏈多元配置，將持續重塑台灣、美國、日本與中國光通訊廠的市佔分配。"
+      },
+      "six_layer_impact": [
+        {
+          "id": "end_customer",
+          "name": "終端客戶",
+          "subtitle": "雷射供應與AI雲端需求",
+          "direct_count": 0,
+          "direction": "正向連動",
+          "intensity": "低至中（間接連動）",
+          "transmission": "本批新聞未直接點名此環節，但透過上下游規格與拉貨傳導：CSP 採購規格與 AI 叢集資本支出節奏將直接決定光通訊整體 TAM 上限，並加速向上游關鍵光源鎖料。",
+          "timeline": "2026 H2 – 2027"
+        },
+        {
+          "id": "active",
+          "name": "主動元件",
+          "subtitle": "高功率光源與VCSEL",
+          "direct_count": 1,
+          "direction": "雙面影響（分化）",
+          "intensity": "中高（直接相關）",
+          "transmission": "直接對應素材：Ciena vs. Lumentum: Which Optical Networking Stock Is the Better Buy?。高功率 CW Laser、EML、VCSEL 與 InP 磷化銦磊晶產能仍是全產業最硬瓶頸，需求上修具備最強價格與訂單外溢效應。",
+          "timeline": "2026 Q4 – 2027 Q2"
+        },
+        {
+          "id": "passive",
+          "name": "被動元件",
+          "subtitle": "FAU 與高精度光學件",
+          "direct_count": 0,
+          "direction": "正向連動",
+          "intensity": "中（二階連動）",
+          "transmission": "本批新聞未直接點名此環節，但透過上下游規格與拉貨傳導：隨通道數倍增與 CPO/NPO 導入，高精度 FAU、V-Groove、MPO 與空芯光纖單機價值量提升，客製化送樣與認證進度為關鍵。",
+          "timeline": "2027 Q1 – 2027 H2"
+        },
+        {
+          "id": "module",
+          "name": "光引擎與光模組",
+          "subtitle": "3.2T / 6.4T 進展",
+          "direct_count": 3,
+          "direction": "正向受惠",
+          "intensity": "高（直接事件衝擊）",
+          "transmission": "直接對應素材：China’s First 8-Inch Silicon Photonics Fab Trails TSMC and GlobalFoundries’ 12-Inch Lines, B…；华工科技800G和1.6T光模块已批量交付 客户覆盖头部厂商。。800G 穩健放量、1.6T 加速爬坡，3.2T/6.4T 光引擎與 PIC/EIC 異質整合正重劃傳統可插拔模組與先進封裝廠的價值鏈分工。",
+          "timeline": "2026 H2 – 2028"
+        },
+        {
+          "id": "testing",
+          "name": "製造與檢測",
+          "subtitle": "高功測試與晶粒測試",
+          "direct_count": 0,
+          "direction": "正向連動",
+          "intensity": "低至中（間接連動）",
+          "transmission": "本批新聞未直接點名此環節，但透過上下游規格與拉貨傳導：200G/lane 高速量測、自動化光耦合與封裝前 Die-Level 光電測試需求提前爆發，屬於量產前即率先受惠的「賣水人」環節。",
+          "timeline": "2026 Q4 – 2027"
+        },
+        {
+          "id": "market",
+          "name": "市場與技術",
+          "subtitle": "需求預測與供應鏈布局",
+          "direct_count": 0,
+          "direction": "正向連動",
+          "intensity": "低至中（間接連動）",
+          "transmission": "本批新聞未直接點名此環節，但透過上下游規格與拉貨傳導：市調機構出貨預估上修與美中科技管制／關稅政策，正驅動歐美 CSP 加速佈局非中供應鏈，台廠與東南亞／美系產能溢價浮現。",
+          "timeline": "持續發酵中"
+        }
+      ],
+      "four_dimensions": [
+        {
+          "id": "demand",
+          "label": "需求面",
+          "headline": "AI 基礎設施光互連密度持續拉升",
+          "analysis": "本批分析涵蓋 0 則終端客戶／市場需求線索（關鍵字：2027年、2027 年、21.2%）。AI 訓練與推論叢集規模擴大，持續拉動 800G→1.6T→3.2T 單機櫃光通道倍增，CSP 亦更積極直簽上游雷射與光元件長約。"
+        },
+        {
+          "id": "product",
+          "label": "產品面",
+          "headline": "技術焦點集中 CPO / 800G / 1.6T",
+          "analysis": "產品架構正處於「可插拔 800G/1.6T 主力出貨」與「NPO/CPO 異質整合認證」雙軌並行期；高功率外置光源（ELS/CW Laser）、多通道 FAU 與 3D PIC/EIC 封裝成為下世代規格分化核心。"
+        },
+        {
+          "id": "manufacturing",
+          "label": "製造面",
+          "headline": "光耦合效率與封裝前良率檢測成為量產瓶頸",
+          "analysis": "隨高速率推進至 200G/lane 以上（直接檢測素材 0 則），傳統人工耦合難以負荷數千萬顆級 OE 需求，自動化主動對準、先進封裝與 Die-Level 測試將成為毛利率分水嶺。"
+        },
+        {
+          "id": "supply_chain",
+          "label": "供應鏈",
+          "headline": "美中科技管制加速非中供應鏈重塑",
+          "analysis": "在地緣政治與關稅變數下，美系 CSP 對台灣、美國、日本及東南亞產能的備援要求提高；已通過大廠認證且具備非中產能布局的雷射磊晶、FAU 被動元件與矽光檢測台廠，享有較高估值溢價與轉單彈性。"
+        }
+      ],
+      "tech_maturity_check": [
+        {
+          "tech": "CPO",
+          "maturity": "認證中 / 早期試產",
+          "stage_code": "cert",
+          "note": "本次輸入新聞直接提及，建議持續對照客戶認證與量產時程是否如期兌現。"
+        },
+        {
+          "tech": "800G",
+          "maturity": "已量產（主力出貨）",
+          "stage_code": "mass",
+          "note": "本次輸入新聞直接提及，建議持續對照客戶認證與量產時程是否如期兌現。"
+        },
+        {
+          "tech": "1.6T",
+          "maturity": "量產爬坡（2026 主軸）",
+          "stage_code": "mass",
+          "note": "本次輸入新聞直接提及，建議持續對照客戶認證與量產時程是否如期兌現。"
+        },
+        {
+          "tech": "SiPh/PIC",
+          "maturity": "量產擴張 / 3D 整合中",
+          "stage_code": "mass",
+          "note": "本次輸入新聞直接提及，建議持續對照客戶認證與量產時程是否如期兌現。"
+        },
+        {
+          "tech": "CW Laser",
+          "maturity": "已量產（供需吃緊）",
+          "stage_code": "mass",
+          "note": "本次輸入新聞直接提及，建議持續對照客戶認證與量產時程是否如期兌現。"
+        },
+        {
+          "tech": "FAU/V-Groove",
+          "maturity": "認證中 / 客製化擴產",
+          "stage_code": "cert",
+          "note": "本次輸入新聞直接提及，建議持續對照客戶認證與量產時程是否如期兌現。"
+        }
+      ],
+      "company_impact_matrix": [
+        {
+          "name": "NVIDIA 輝達",
+          "ticker": "NVDA (US)",
+          "region": "US",
+          "category": "終端客戶",
+          "relation": "新聞直接提及",
+          "impact": "直接受惠／焦點追蹤",
+          "reason": "AI 算力與 CPO 交換器架構定義者"
+        },
+        {
+          "name": "Lumentum",
+          "ticker": "LITE (US)",
+          "region": "US",
+          "category": "主動元件",
+          "relation": "新聞直接提及",
+          "impact": "直接受惠／焦點追蹤",
+          "reason": "全球 EML / 高功率 CW 雷射晶片龍頭"
+        },
+        {
+          "name": "台積電 TSMC",
+          "ticker": "2330.TW / TSM",
+          "region": "TW",
+          "category": "光引擎與光模組",
+          "relation": "新聞直接提及",
+          "impact": "直接受惠／焦點追蹤",
+          "reason": "COUPE 矽光製程與 CoWoS-CPO 異質整合核心"
+        },
+        {
+          "name": "聯亞",
+          "ticker": "3081.TW",
+          "region": "TW",
+          "category": "主動元件",
+          "relation": "同環節連動追蹤",
+          "impact": "二階受惠觀察",
+          "reason": "台灣 InP 矽光雷射磊晶片核心廠"
+        },
+        {
+          "name": "光環",
+          "ticker": "3234.TW",
+          "region": "TW",
+          "category": "主動元件",
+          "relation": "同環節連動追蹤",
+          "impact": "二階受惠觀察",
+          "reason": "CW Laser / VCSEL / PCSEL 光源廠"
+        },
+        {
+          "name": "全新",
+          "ticker": "2455.TW",
+          "region": "TW",
+          "category": "主動元件",
+          "relation": "同環節連動追蹤",
+          "impact": "二階受惠觀察",
+          "reason": "InP / GaAs 光電子磊晶片供應商"
+        },
+        {
+          "name": "環宇-KY",
+          "ticker": "4991.TW",
+          "region": "TW",
+          "category": "主動元件",
+          "relation": "同環節連動追蹤",
+          "impact": "二階受惠觀察",
+          "reason": "高速 PD / 光電化合物代工"
+        },
+        {
+          "name": "華星光",
+          "ticker": "4979.TW",
+          "region": "TW",
+          "category": "主動元件",
+          "relation": "同環節連動追蹤",
+          "impact": "二階受惠觀察",
+          "reason": "CW Laser 封裝與 800G 光引擎代工"
+        },
+        {
+          "name": "Coherent",
+          "ticker": "COHR (US)",
+          "region": "US",
+          "category": "主動元件",
+          "relation": "同環節連動追蹤",
+          "impact": "二階受惠觀察",
+          "reason": "InP 雷射與高速光收發器垂直巨頭"
+        },
+        {
+          "name": "AXT",
+          "ticker": "AXTI (US)",
+          "region": "US",
+          "category": "主動元件",
+          "relation": "同環節連動追蹤",
+          "impact": "二階受惠觀察",
+          "reason": "上游 InP 磷化銦基板供應商"
+        },
+        {
+          "name": "住友電工",
+          "ticker": "5802.T",
+          "region": "JP",
+          "category": "主動元件",
+          "relation": "同環節連動追蹤",
+          "impact": "二階受惠觀察",
+          "reason": "日本 InP 基板、EML 與光纖巨頭"
+        },
+        {
+          "name": "古河電工",
+          "ticker": "5801.T",
+          "region": "JP",
+          "category": "主動元件",
+          "relation": "同環節連動追蹤",
+          "impact": "二階受惠觀察",
+          "reason": "日本高功率泵浦與 CW 雷射主力"
+        }
+      ],
+      "bull_points": [
+        "AI 叢集規模擴大推升單顆 GPU 對應之高速光通道比，800G/1.6T 需求具備高能見度。",
+        "高功率 CW Laser、InP 磊晶與高精度 FAU 具技術與擴產門檻，領先廠享有較佳議價能力。",
+        "非中供應鏈重組與美系 CSP 產能分散要求，有利台灣與美日合規光通訊廠爭取新專案份額。",
+        "量產前光電檢測與矽光耦合設備需求先於模組放量，提供早期資本支出驗證訊號。"
+      ],
+      "bear_points": [
+        "CPO / 3.2T / 6.4T 商業化時程普遍落在 2027–2028 年，若熱管理、良率或維護成本卡關，短期營收貢獻易低於市場過度樂觀預期。",
+        "傳統可插拔 1.6T/3.2T 與 LPO 技術持續演進，可能拉長過渡期並壓縮純 CPO 題材之短期兌現速度。",
+        "InP 磷化銦基板與雷射晶片若發生產能瓶頸或出口管制反制，可能造成下游模組交期遞延。",
+        "光通訊族群股價常提前反應 1–2 年後遠期藍圖，須嚴格區分「已量產貢獻營收」與「僅送樣／概念階段」標的。"
+      ],
+      "verification_milestones": [
+        {
+          "window": "未來 1–3 個月",
+          "metric": "台股光通訊代表廠月營收 YoY / MoM 與法說會對 1.6T／CW Laser 訂單能見度口徑"
+        },
+        {
+          "window": "2026 Q4 – 2027 Q1",
+          "metric": "美系 CSP 資本支出指引、800G→1.6T 切換比例與 FAU / V-Groove 試產認證進度"
+        },
+        {
+          "window": "2027 Q2 – 2027 H2",
+          "metric": "NPO / CPO 光引擎量產良率、200G/lane 封裝前測試滲透率與非中供應鏈實際份額移轉"
+        }
+      ]
+    }
+  ]
+}

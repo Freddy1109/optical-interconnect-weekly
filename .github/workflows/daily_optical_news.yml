@@ -1,0 +1,108 @@
+name: Optical Interconnect News & Weekly Rollup (08:00 / 12:00 / 18:00 / 22:00 TPE)
+
+on:
+  schedule:
+    # 每日 台灣時間 08:00（UTC 00:00 — 含每週一 08:00 自動彙整上週重點週報！）
+    - cron: '0 0 * * *'
+    # 每日 台灣時間 12:00（UTC 04:00）
+    - cron: '0 4 * * *'
+    # 每日 台灣時間 18:00（UTC 10:00）
+    - cron: '0 10 * * *'
+    # 每日 台灣時間 22:00（UTC 14:00）
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+    inputs:
+      force_weekly_rollup:
+        description: '強制重新彙整上週週報 (true/false)'
+        required: false
+        default: 'false'
+
+concurrency:
+  group: optical-interconnect-daily-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update-optical-news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set Timezone to Asia/Taipei
+        run: sudo timedatectl set-timezone Asia/Taipei
+
+      - name: Crawl Daily Optical News & Sync Monday Weekly Rollup (3x Retry)
+        env:
+          UPDATE_TRIGGER: github-actions
+          FORCE_WEEKLY_ROLLUP: ${{ github.event.inputs.force_weekly_rollup || 'false' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
+          UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
+        run: |
+          for attempt in 1 2 3; do
+            echo "=== Optical news crawl attempt $attempt ==="
+            if python3 run_scheduled_update.py; then
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "Crawl failed after 3 attempts"
+              exit 1
+            fi
+            sleep 15
+          done
+
+      - name: Validate JSON Data Integrity
+        run: |
+          python3 -c "
+          import json
+          d = json.load(open('data/daily_news.json', encoding='utf-8'))
+          w = json.load(open('data/weekly_archive.json', encoding='utf-8'))
+          s = json.load(open('data/update_status.json', encoding='utf-8'))
+          assert d.get('ok') and d.get('updated_at'), 'daily_news invalid'
+          assert w.get('ok') and w.get('updated_at'), 'weekly_archive invalid'
+          assert s.get('updated_at'), 'update_status invalid'
+          print('Validated OK:', d['updated_at'], '| total_news=', d['total_count'], '| issues=', len(w.get('issues') or []))
+          "
+
+      - name: Commit & Push Updated News + Weekly Archive (5x Rebase-Safe Retry)
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/optical_bak
+          cp data/daily_news.json data/weekly_archive.json data/update_status.json /tmp/optical_bak/
+          for i in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            mkdir -p data
+            cp /tmp/optical_bak/daily_news.json data/daily_news.json
+            cp /tmp/optical_bak/weekly_archive.json data/weekly_archive.json
+            cp /tmp/optical_bak/update_status.json data/update_status.json
+            git add data/daily_news.json data/weekly_archive.json data/update_status.json
+            if git diff --cached --quiet; then
+              echo "No changes to commit."
+              exit 0
+            fi
+            TS=$(python3 -c "import json; print(json.load(open('data/update_status.json'))['updated_at'])")
+            SLOT=$(python3 -c "import json; print(json.load(open('data/update_status.json'))['last_slot'])")
+            git commit -m "chore: optical news update [${SLOT}] (${TS} TPE)"
+            if git push origin HEAD:main; then
+              echo "Pushed optical update [${SLOT}] at ${TS} TPE"
+              exit 0
+            fi
+            echo "Push conflict on attempt $i, retrying..."
+            sleep 3
+          done
+          exit 1
