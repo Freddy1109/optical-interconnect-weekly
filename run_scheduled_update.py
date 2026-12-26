@@ -19,15 +19,20 @@ from weekly_rollup_engine import sync_weekly_archive
 def main():
     args = set(sys.argv[1:])
     force_weekly = ("--force-weekly" in args) or (os.environ.get("FORCE_WEEKLY_ROLLUP", "").lower() == "true")
+    force_daily = ("--force-daily" in args) or (os.environ.get("FORCE_DAILY_DIGEST", "").lower() == "true")
     trigger = os.environ.get("UPDATE_TRIGGER") or "scheduled"
 
     now = now_taipei()
     slot = infer_schedule_slot(trigger)
-    # 週一 08:00（或任何週一時段尚未封存上週）自動啟動正式週報彙整
+    # 每日 08:00 固定更新前一日新聞摘要；每週一 08:00 自動啟動正式週報彙整
+    is_morning_08 = (slot == "08:00") or (7 <= now.hour < 10)
     is_monday_morning = (now.weekday() == 0 and now.hour < 11)
 
     print(f"=== Optical Interconnect Scheduled Update ({now.strftime('%Y-%m-%d %H:%M:%S')} TPE) ===")
-    print(f"Trigger={trigger} | Slot={slot} | IsMondayMorning={is_monday_morning} | ForceWeekly={force_weekly}")
+    print(
+        f"Trigger={trigger} | Slot={slot} | IsMorning08={is_morning_08} | "
+        f"IsMondayMorning={is_monday_morning} | ForceDaily={force_daily} | ForceWeekly={force_weekly}"
+    )
 
     res = crawl_and_merge_daily_news(trigger=slot)
     daily = res["daily"]
@@ -39,9 +44,17 @@ def main():
     archive = sync_weekly_archive(
         force_finalize_last_week=(force_weekly or is_monday_morning),
         daily_items=daily.get("items") or [],
+        use_ai_obs=True,
+        force_daily_digest=(force_daily or is_morning_08),
     )
     latest = (archive.get("issues") or [None])[0]
     curr = archive.get("current_week_preview") or {}
+    digests = archive.get("daily_digests") or []
+    latest_dg = digests[0] if digests else None
+    print(
+        f"[DailyDigest] count={len(digests)} | "
+        f"latest={latest_dg['date_id'] if latest_dg else 'None'} ({latest_dg['total_news_count'] if latest_dg else 0} items, engine={latest_dg.get('observation_engine') if latest_dg else '-'})"
+    )
     print(
         f"[Weekly] finalized_issues={len(archive.get('issues') or [])} | "
         f"latest={latest['week_id'] if latest else 'None'} ({latest['date_range'] if latest else ''}, {latest['total_news_count'] if latest else 0} items) | "

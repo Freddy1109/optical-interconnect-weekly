@@ -58,10 +58,17 @@ def last_week_bounds(ref_date: Optional[datetime.date] = None) -> Tuple[datetime
     return week_bounds_for_date(prev_mon)
 
 
+WEEKDAY_ZH = ["一", "二", "三", "四", "五", "六", "日"]
+
+
 def format_date_range(start_d: datetime.date, end_d: datetime.date) -> str:
     if start_d.year == end_d.year:
         return f"{start_d.strftime('%Y/%m/%d')} – {end_d.strftime('%m/%d')}"
     return f"{start_d.strftime('%Y/%m/%d')} – {end_d.strftime('%Y/%m/%d')}"
+
+
+def format_single_day(d: datetime.date) -> str:
+    return f"{d.strftime('%Y/%m/%d')} ({WEEKDAY_ZH[d.weekday()]})"
 
 
 SUBSTANCE_WORDS = [
@@ -99,8 +106,9 @@ def _score_weekly_item(item: Dict[str, Any]) -> float:
 def _build_rule_observations(
     by_category: Dict[str, List[Dict[str, Any]]],
     all_items: List[Dict[str, Any]],
+    period_label: str = "本週",
 ) -> List[Dict[str, str]]:
-    """依據該週真實蒐集之新聞、技術標籤與實體動態，自動合成四大維度《本週產業觀察》"""
+    """依據該期間真實蒐集之新聞、技術標籤與實體動態，自動合成四大維度產業觀察"""
     def _top_names(cat_ids: List[str], limit: int = 3) -> List[str]:
         freq: Dict[str, int] = {}
         for cid in cat_ids:
@@ -117,10 +125,19 @@ def _build_rule_observations(
                     freq[t] = freq.get(t, 0) + 1
         return [k for k, _ in sorted(freq.items(), key=lambda x: x[1], reverse=True)[:limit]]
 
+    if not all_items:
+        empty_msg = f"{period_label}暫無新增光通訊產業重點新聞（可能為週末或海外休市期間），可切換日期回顧或檢視每週總結。"
+        return [
+            {"id": "demand", "label": "需求面", "headline": "暫無新增終端動態", "body": empty_msg, "icon": "trend"},
+            {"id": "product", "label": "產品面", "headline": "暫無新增規格進展", "body": empty_msg, "icon": "layers"},
+            {"id": "manufacturing", "label": "製造面", "headline": "暫無新增量測動態", "body": empty_msg, "icon": "factory"},
+            {"id": "supply_chain", "label": "供應鏈", "headline": "持續追蹤跨市場動向", "body": empty_msg, "icon": "globe"},
+        ]
+
     demand_ents = _top_names(["end_customer", "active", "market"], 3)
     demand_cnt = len(by_category.get("end_customer") or []) + len(by_category.get("active") or [])
     demand_text = (
-        f"本週追蹤 {demand_cnt} 則終端與光源動態"
+        f"{period_label}追蹤 {demand_cnt} 則終端與光源動態"
         + (f"（焦點：{'、'.join(demand_ents)}）" if demand_ents else "")
         + "，CSP 持續擴大 AI 資料中心資本支出並向上游高功率雷射與關鍵光電元件延伸綁定，以確保長期供應穩定性。"
     )
@@ -136,7 +153,7 @@ def _build_rule_observations(
     mfg_ents = _top_names(["testing", "module"], 3)
     mfg_cnt = len(by_category.get("testing") or [])
     mfg_text = (
-        f"隨 OE 與高速模組規模擴大（本週 {mfg_cnt} 則製造檢測進展"
+        f"隨 OE 與高速模組規模擴大（{period_label} {mfg_cnt} 則製造檢測進展"
         + (f"，含 {'、'.join(mfg_ents)}" if mfg_ents else "")
         + "），高效率光耦合、自動化組裝、200G/lane 高速量測與封裝前 Die-Level 光電測試成為良率勝負關鍵。"
     )
@@ -144,7 +161,7 @@ def _build_rule_observations(
     sc_ents = _top_names(["market", "passive", "active"], 3)
     sc_cnt = len(by_category.get("market") or [])
     sc_text = (
-        f"結合本週 {sc_cnt} 則市場與供應鏈動態"
+        f"結合{period_label} {sc_cnt} 則市場與供應鏈動態"
         + (f"（{'、'.join(sc_ents)}）" if sc_ents else "")
         + "，美中科技管制與 CSP 去中化採購趨勢持續推進非中供應鏈多元化，台灣光學零組件、磊晶、封裝與檢測業者迎來結構性切入契機。"
     )
@@ -157,22 +174,37 @@ def _build_rule_observations(
     ]
 
 
+def _extract_gemini_text(res: Dict[str, Any]) -> str:
+    cands = res.get("candidates") or []
+    if not cands:
+        return ""
+    parts = ((cands[0].get("content") or {}).get("parts") or [])
+    non_thought = [p.get("text", "") for p in parts if isinstance(p, dict) and p.get("text") and not p.get("thought")]
+    if non_thought:
+        return "".join(non_thought).strip()
+    return "".join(p.get("text", "") for p in parts if isinstance(p, dict) and p.get("text")).strip()
+
+
 def _gemini_synthesize_observations(
     date_range: str,
     sections: List[Dict[str, Any]],
+    period_label: str = "本週",
 ) -> Optional[List[Dict[str, str]]]:
-    """若環境變數設有 GEMINI_API_KEY，依該週六大類別重點生成高精準度的《本週產業觀察》四維度洞察"""
+    """若環境變數設有 GEMINI_API_KEY，依六大類別重點生成高精準度的四維度產業觀察"""
     api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if not api_key:
+        return None
+    total_bullets = sum(len(s.get("highlights") or []) for s in sections)
+    if total_bullets == 0:
         return None
     digest = [
         {"category": s["name"], "bullets": [b["bullet"] for b in s["highlights"][:4]]}
         for s in sections
     ]
     prompt = (
-        f"你是資深光通訊產業分析師。以下是 {date_range} 期間蒐集整理的六大類別光通訊新聞重點：\n"
+        f"你是資深光通訊產業分析師。以下是 {date_range}（{period_label}）蒐集整理的六大類別光通訊新聞重點：\n"
         f"{json.dumps(digest, ensure_ascii=False)}\n\n"
-        "請產出《本週產業觀察》四個維度的繁體中文專業觀察，風格精煉如高階管理層 Executive Summary：\n"
+        f"請產出《{period_label}產業觀察》四個維度的繁體中文專業觀察，風格精煉如高階管理層 Executive Summary：\n"
         "1. id='demand', label='需求面'\n"
         "2. id='product', label='產品面'\n"
         "3. id='manufacturing', label='製造面'\n"
@@ -182,16 +214,24 @@ def _gemini_synthesize_observations(
     )
     body = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.25, "responseMimeType": "application/json"},
+        "generationConfig": {"temperature": 0.25, "maxOutputTokens": 4096, "responseMimeType": "application/json"},
     }).encode("utf-8")
-    for model_name in ("gemini-flash-latest", "gemini-3-flash-preview", "gemini-3.1-flash-lite"):
+    custom_model = (os.environ.get("GEMINI_MODEL") or "").strip()
+    models: List[str] = [custom_model] if custom_model else []
+    for m in ("gemini-flash-latest", "gemini-3-flash-preview", "gemini-3.1-flash-lite"):
+        if m not in models:
+            models.append(m)
+    for model_name in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
         try:
             req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=18, context=SSL_CTX) as resp:
                 res = json.loads(resp.read().decode("utf-8"))
-            text = res["candidates"][0]["content"]["parts"][0]["text"]
+            text = _extract_gemini_text(res)
             text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+            m_arr = re.search(r"\[.*\]", text, re.DOTALL)
+            if m_arr:
+                text = m_arr.group(0)
             arr = json.loads(text)
             icon_map = {"demand": "trend", "product": "layers", "manufacturing": "factory", "supply_chain": "globe"}
             if isinstance(arr, list) and len(arr) == 4:
@@ -209,6 +249,62 @@ def _gemini_synthesize_observations(
         except Exception:
             continue
     return None
+
+
+def build_daily_digest(
+    all_daily_items: List[Dict[str, Any]],
+    target_date: datetime.date,
+    use_ai_obs: bool = True,
+) -> Dict[str, Any]:
+    """針對單一日期（通常為昨日）彙整固定每日 08:00 版《前一日光通訊新聞摘要》"""
+    d_str = target_date.strftime("%Y-%m-%d")
+    day_items = [it for it in all_daily_items if (it.get("published_date") or "") == d_str]
+
+    by_cat: Dict[str, List[Dict[str, Any]]] = {cid: [] for cid in CATEGORY_ORDER}
+    for it in day_items:
+        cid = it.get("category") if it.get("category") in CATEGORY_MAP else "module"
+        by_cat[cid].append(it)
+
+    sections: List[Dict[str, Any]] = []
+    for cat in CATEGORIES:
+        cid = cat["id"]
+        c_items = sorted(by_cat[cid], key=_score_weekly_item, reverse=True)
+        highlights = c_items[:3]
+        sections.append({
+            "id": cid,
+            "name": cat["name"],
+            "subtitle": cat["subtitle"],
+            "icon": cat["icon"],
+            "total_count": len(c_items),
+            "highlights": highlights,
+            "all_items": c_items[:20],
+        })
+
+    date_label = format_single_day(target_date)
+    ai_obs = _gemini_synthesize_observations(date_label, sections, period_label="前一日") if use_ai_obs else None
+    if ai_obs:
+        observations = ai_obs
+        obs_engine = "gemini"
+    else:
+        observations = _build_rule_observations(by_cat, day_items, period_label="前一日")
+        obs_engine = "rule-synthesizer"
+
+    return {
+        "date_id": d_str,
+        "week_id": d_str,
+        "title": "Optical Interconnect Daily | Previous Day Summary",
+        "zh_title": "前一日光通訊新聞摘要",
+        "date_range": date_label,
+        "start_date": d_str,
+        "end_date": d_str,
+        "status": "daily_finalized",
+        "scheduled_slot": "08:00",
+        "generated_at": now_str(),
+        "total_news_count": len(day_items),
+        "sections": sections,
+        "observations": observations,
+        "observation_engine": obs_engine,
+    }
 
 
 def build_weekly_issue(
@@ -291,26 +387,52 @@ def sync_weekly_archive(
     force_finalize_last_week: bool = False,
     daily_items: Optional[List[Dict[str, Any]]] = None,
     use_ai_obs: bool = True,
+    force_daily_digest: bool = False,
 ) -> Dict[str, Any]:
     """
-    更新每週一彙整週報檔案庫：
-    1. 檢查「上週（Mon–Sun）」是否已正式封存；若是週一（或 force_finalize_last_week=True，或上週尚未封存且已過週日），自動產出並封存！
-    2. 永遠同步更新「本週即時累積預覽（in_progress）」，讓使用者在週二～週日也能隨時預覽本週 Executive Summary 格局。
+    更新週報與前一日摘要檔案庫：
+    1. 每日上午 08:00 固定彙整並封存「前一日（昨日）」新聞摘要（含漏跑補齊，12/18/22 不覆蓋當日已封存版本）。
+    2. 每週一 08:00 自動彙整並封存「上週（Mon–Sun）」週報（含漏跑補齊）。
+    3. 同步更新「本週即時累積預覽（in_progress）」。
     """
     if daily_items is None:
         daily_doc = load_store("daily_news.json", REDIS_KEY_DAILY, default={"items": []})
         daily_items = list(daily_doc.get("items") or [])
 
-    archive_doc = load_store("weekly_archive.json", REDIS_KEY_ARCHIVE, default={"issues": []})
+    archive_doc = load_store("weekly_archive.json", REDIS_KEY_ARCHIVE, default={"issues": [], "daily_digests": []})
     issues_by_id: Dict[str, Dict[str, Any]] = {
         iss["week_id"]: iss
         for iss in (archive_doc.get("issues") or [])
         if isinstance(iss, dict) and iss.get("week_id")
     }
+    digests_by_date: Dict[str, Dict[str, Any]] = {
+        dg["date_id"]: dg
+        for dg in (archive_doc.get("daily_digests") or [])
+        if isinstance(dg, dict) and dg.get("date_id")
+    }
 
-    today = now_taipei().date()
+    now = now_taipei()
+    today = now.date()
+    yesterday = today - datetime.timedelta(days=1)
+    yesterday_str = yesterday.strftime("%Y-%m-%d")
     prev_mon, prev_sun, prev_wid = last_week_bounds(today)
     curr_mon, curr_sun, curr_wid = week_bounds_for_date(today)
+
+    # 0. 每日 08:00 固定更新「前一日新聞摘要」（若今日 08:00 後尚未建立昨日摘要則自動補齊，已建立則保留 08:00 定版不覆蓋）
+    need_yesterday = force_daily_digest or (now.hour >= 8 and yesterday_str not in digests_by_date)
+    if need_yesterday:
+        digests_by_date[yesterday_str] = build_daily_digest(
+            daily_items,
+            yesterday,
+            use_ai_obs=use_ai_obs,
+        )
+    # 首次啟用時，順手補建前兩日摘要（若新聞庫已有資料）方便使用者直接檢視歷史切換
+    if len(digests_by_date) <= 1:
+        for delta in (2, 3):
+            past_d = today - datetime.timedelta(days=delta)
+            past_str = past_d.strftime("%Y-%m-%d")
+            if past_str not in digests_by_date and any((it.get("published_date") or "") == past_str for it in daily_items):
+                digests_by_date[past_str] = build_daily_digest(daily_items, past_d, use_ai_obs=False)
 
     # 1. 檢查上週是否需要正式彙整封存（每週一 08:00 或漏跑補齊或手動要求）
     need_last_week = (
@@ -332,6 +454,7 @@ def sync_weekly_archive(
                 prev_wid,
                 status="finalized",
                 fallback_recent_if_empty=(prev_window_cnt == 0),
+                use_ai_obs=use_ai_obs,
             )
             issues_by_id[prev_wid] = prev_issue
 
@@ -350,11 +473,14 @@ def sync_weekly_archive(
     )
 
     sorted_issues = sorted(issues_by_id.values(), key=lambda x: x.get("start_date", ""), reverse=True)[:52]
+    sorted_digests = sorted(digests_by_date.values(), key=lambda x: x.get("date_id", ""), reverse=True)[:14]
 
     archive_payload = {
         "ok": True,
         "updated_at": now_str(),
-        "schedule_note": "每週一 08:00 (台北時間) 自動彙整上週一至上週日重點",
+        "schedule_note": "每日 08:00 固定更新前一日新聞摘要・每週一 08:00 自動彙整上週重點",
+        "latest_daily_digest_date": sorted_digests[0]["date_id"] if sorted_digests else None,
+        "daily_digests": sorted_digests,
         "current_week_preview": curr_issue,
         "latest_finalized_week_id": sorted_issues[0]["week_id"] if sorted_issues else None,
         "issues": sorted_issues,

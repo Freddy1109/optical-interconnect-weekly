@@ -161,6 +161,12 @@
     background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0;
   }
   .exec-status-tag.live { background: var(--amber-bg); color: var(--amber); border-color: #fde68a; }
+  .exec-status-tag.daily08 { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .worth-mini {
+    font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+  }
+  .worth-must { background: #fee2e2; color: #b91c1c; }
+  .worth-good { background: #dcfce7; color: #15803d; }
   .exec-meta-right { text-align: right; font-size: 12px; color: var(--muted); }
 
   /* 2-Column Slide Body */
@@ -399,12 +405,13 @@
   <!-- Mode & Issue Selector -->
   <section class="controls-bar">
     <div class="mode-switch">
+      <button class="mode-btn" id="modeYesterday" onclick="switchViewMode('yesterday')">☀️ 前一日摘要</button>
       <button class="mode-btn active" id="modeFinalized" onclick="switchViewMode('finalized')">📑 每週一正式週報</button>
       <button class="mode-btn" id="modeCurrent" onclick="switchViewMode('current')">⚡ 本週即時累積</button>
     </div>
     <div class="week-select-wrap">
       <select class="week-select" id="weekSelect" onchange="renderSelectedIssue()"></select>
-      <button class="btn btn-soft" id="btnRollup" onclick="triggerWeeklyRollup()">🗓️ 手動彙整上週</button>
+      <button class="btn btn-soft" id="btnRollup" onclick="triggerActiveRollup()">🗓️ 手動彙整上週</button>
     </div>
   </section>
 
@@ -412,15 +419,15 @@
   <article class="exec-sheet" id="execSheet">
     <div class="exec-header">
       <div>
-        <h1 class="exec-en-title">Optical Interconnect Weekly | Executive Summary</h1>
+        <h1 class="exec-en-title" id="execEnTitle">Optical Interconnect Weekly | Executive Summary</h1>
         <div class="exec-zh-bar">
-          <span>光通訊產業週報</span>
+          <span id="execZhTitle">光通訊產業週報</span>
           <span class="exec-date-pill" id="issueDateRange">載入中…</span>
           <span class="exec-status-tag" id="issueStatusTag">正式彙整</span>
         </div>
       </div>
       <div class="exec-meta-right">
-        <div>本週納入新聞：<strong id="issueNewsCount">-</strong> 則</div>
+        <div><span id="issueNewsCountLabel">本週納入新聞</span>：<strong id="issueNewsCount">-</strong> 則</div>
         <div id="issueGeneratedAt">彙整時間：-</div>
         <div style="margin-top:3px;color:var(--blue-accent);font-weight:700">勾選左側新聞可一鍵產出前景研究報告</div>
       </div>
@@ -433,7 +440,7 @@
 
       <aside class="obs-panel">
         <div class="obs-head">
-          <span>本週產業觀察</span>
+          <span id="obsHeadTitle">本週產業觀察</span>
           <span class="obs-engine-tag" id="obsEngineTag">Executive Insights</span>
         </div>
         <div class="obs-list" id="obsList">
@@ -463,7 +470,7 @@
 <script>
 const BASKET_KEY = 'optical_research_basket_v1';
 let APP_DATA = null;
-let VIEW_MODE = 'finalized'; // 'finalized' or 'current'
+let VIEW_MODE = 'yesterday'; // 'yesterday' | 'finalized' | 'current'
 
 const CAT_ICONS = {
   server: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><rect x="6" y="13" width="12" height="6" rx="1.5" fill="rgba(255,255,255,0.18)"/></svg>`,
@@ -548,14 +555,40 @@ function renderStatus(data) {
   const chipsHtml = slots.map(sl => {
     const ok = Boolean(doneMap[sl]);
     return `<span class="slot-chip ${ok ? 'done' : ''}" title="${ok ? '已於 ' + esc(doneMap[sl].executed_at) + ' 執行' : '今日排程時段'}">${ok ? '✓ ' : ''}${sl}</span>`;
-  }).join('') + `<span class="monday-badge">每週一 08:00 彙整上週</span>`;
+  }).join('') + `<span class="monday-badge">每日 08:00 前一日摘要</span><span class="monday-badge">每週一 08:00 週報彙整</span>`;
   document.getElementById('slotChips').innerHTML = chipsHtml;
 }
 
 function populateWeekSelect() {
   const arch = (APP_DATA && APP_DATA.archive) || {};
-  const issues = arch.issues || [];
   const sel = document.getElementById('weekSelect');
+  const btn = document.getElementById('btnRollup');
+  const yBtn = document.getElementById('modeYesterday');
+  const digests = arch.daily_digests || [];
+  if (digests.length) {
+    const shortD = (digests[0].date_id || '').slice(5).replace('-', '/');
+    yBtn.textContent = shortD ? `☀️ 前一日摘要 (${shortD})` : '☀️ 前一日摘要';
+  } else {
+    yBtn.textContent = '☀️ 前一日摘要';
+  }
+
+  if (VIEW_MODE === 'yesterday') {
+    sel.style.display = 'inline-block';
+    btn.textContent = '☀️ 重新彙整昨日';
+    if (!digests.length) {
+      sel.innerHTML = `<option value="">尚無前一日摘要（每日 08:00 更新）</option>`;
+      return;
+    }
+    const prevVal = sel.value;
+    sel.innerHTML = digests.map(dg =>
+      `<option value="${esc(dg.date_id)}">${esc(dg.date_range || dg.date_id)}（${dg.total_news_count || 0} 則）</option>`
+    ).join('');
+    if (prevVal && digests.some(d => d.date_id === prevVal)) sel.value = prevVal;
+    return;
+  }
+
+  btn.textContent = '🗓️ 手動彙整上週';
+  const issues = arch.issues || [];
   if (VIEW_MODE === 'current') {
     sel.style.display = 'none';
     return;
@@ -574,6 +607,7 @@ function populateWeekSelect() {
 
 function switchViewMode(mode) {
   VIEW_MODE = mode;
+  document.getElementById('modeYesterday').classList.toggle('active', mode === 'yesterday');
   document.getElementById('modeFinalized').classList.toggle('active', mode === 'finalized');
   document.getElementById('modeCurrent').classList.toggle('active', mode === 'current');
   populateWeekSelect();
@@ -583,11 +617,19 @@ function switchViewMode(mode) {
 function renderBulletRow(it, basket) {
   const checked = Boolean(basket[it.id]);
   const tags = (it.tech_tags || []).slice(0, 3).map(t => `<span class="tag-pill">${esc(t)}</span>`).join('');
+  const br = String(it.brief || '');
+  let worthMini = '';
+  const wm = br.match(/閱讀建議[：:]\s*【?\s*(必看|值得看)/) || br.match(/【\s*(必看|值得看)/);
+  if (wm) {
+    worthMini = wm[1] === '必看'
+      ? '<span class="worth-mini worth-must">🔥 必看</span>'
+      : '<span class="worth-mini worth-good">👍 值得看</span>';
+  }
   const safeJson = esc(JSON.stringify({
     id: it.id, title: it.title, bullet: it.bullet, link: it.link,
     source: it.source, published_date: it.published_date,
     category: it.category, category_name: it.category_name,
-    snippet: it.snippet || '', entities: it.entities || [], tech_tags: it.tech_tags || []
+    snippet: it.brief || it.snippet || '', entities: it.entities || [], tech_tags: it.tech_tags || []
   }));
   return `
     <div class="bullet-item ${checked ? 'selected' : ''}">
@@ -597,6 +639,7 @@ function renderBulletRow(it, basket) {
         <div class="bullet-meta">
           <span>${esc(it.source || '')}</span>
           <span>· ${esc(it.published_date || '')}</span>
+          ${worthMini}
           ${tags}
         </div>
       </div>
@@ -608,21 +651,49 @@ function renderSelectedIssue() {
   if (!APP_DATA) return;
   const arch = APP_DATA.archive || {};
   let issue = null;
-  if (VIEW_MODE === 'current') {
+  const isDailyMode = (VIEW_MODE === 'yesterday');
+  if (isDailyMode) {
+    const did = document.getElementById('weekSelect').value;
+    issue = (arch.daily_digests || []).find(d => d.date_id === did) || (arch.daily_digests || [])[0] || null;
+  } else if (VIEW_MODE === 'current') {
     issue = arch.current_week_preview;
   } else {
     const wid = document.getElementById('weekSelect').value;
     issue = (arch.issues || []).find(i => i.week_id === wid) || (arch.issues || [])[0] || arch.current_week_preview;
   }
 
+  document.getElementById('execEnTitle').textContent = isDailyMode
+    ? 'Optical Interconnect Daily | Previous Day Summary'
+    : 'Optical Interconnect Weekly | Executive Summary';
+  document.getElementById('execZhTitle').textContent = isDailyMode
+    ? '前一日光通訊新聞摘要'
+    : '光通訊產業週報';
+  document.getElementById('issueNewsCountLabel').textContent = isDailyMode
+    ? '前一日納入新聞'
+    : '本週納入新聞';
+  document.getElementById('obsHeadTitle').textContent = isDailyMode
+    ? '前一日產業觀察'
+    : '本週產業觀察';
+
   if (!issue) {
-    document.getElementById('catStack').innerHTML = `<div style="padding:36px;text-align:center;color:var(--muted)">尚無週報資料，請點擊右上角「立即手動更新」抓取最新光通訊新聞。</div>`;
+    document.getElementById('issueDateRange').textContent = isDailyMode ? '待 08:00 彙整' : '尚無資料';
+    document.getElementById('issueStatusTag').textContent = isDailyMode ? '每日 08:00 固定更新' : '待建立';
+    document.getElementById('issueStatusTag').className = isDailyMode ? 'exec-status-tag daily08' : 'exec-status-tag';
+    document.getElementById('issueNewsCount').textContent = '0';
+    document.getElementById('issueGeneratedAt').textContent = '彙整時間：-';
+    document.getElementById('catStack').innerHTML = isDailyMode
+      ? `<div style="padding:36px;text-align:center;color:var(--muted)">尚未建立前一日新聞摘要，系統將於每日上午 08:00 自動更新，或可點擊上方「☀️ 重新彙整昨日」立即產出。</div>`
+      : `<div style="padding:36px;text-align:center;color:var(--muted)">尚無週報資料，請點擊右上角「立即手動更新」抓取最新光通訊新聞。</div>`;
+    document.getElementById('obsList').innerHTML = `<div style="padding:20px;color:var(--muted)">待彙整後顯示四維產業觀察</div>`;
     return;
   }
 
-  document.getElementById('issueDateRange').textContent = issue.date_range || issue.week_id;
+  document.getElementById('issueDateRange').textContent = issue.date_range || issue.date_id || issue.week_id;
   const statusEl = document.getElementById('issueStatusTag');
-  if (issue.status === 'in_progress') {
+  if (isDailyMode || issue.status === 'daily_finalized') {
+    statusEl.textContent = '每日 08:00 固定更新';
+    statusEl.className = 'exec-status-tag daily08';
+  } else if (issue.status === 'in_progress') {
     statusEl.textContent = '本週即時累積中（週一 08:00 正式封存）';
     statusEl.className = 'exec-status-tag live';
   } else {
@@ -634,13 +705,14 @@ function renderSelectedIssue() {
 
   const basket = getBasket();
   const sections = issue.sections || [];
+  const periodWord = isDailyMode ? '前一日' : '本週';
   document.getElementById('catStack').innerHTML = sections.map(sec => {
     const highlights = sec.highlights || [];
     const allItems = sec.all_items || [];
     const extraItems = allItems.slice(highlights.length);
     const bodyHtml = highlights.length
       ? highlights.map(it => renderBulletRow(it, basket)).join('')
-      : `<div class="empty-cat">本週此類別尚無新增重點新聞，可點擊右上角手動更新或檢視每日新聞庫。</div>`;
+      : `<div class="empty-cat">${periodWord}此類別無新增重點新聞，可切換其他日期或檢視每日新聞庫。</div>`;
     const extraHtml = extraItems.length
       ? `
         <button class="expand-btn" onclick="toggleMore('${esc(sec.id)}', this)">展開其餘 ${extraItems.length} 則新聞 ▾</button>
@@ -690,13 +762,18 @@ async function loadData() {
     const resp = await fetch('/api/data', { cache: 'no-store' });
     APP_DATA = await resp.json();
     renderStatus(APP_DATA);
-    // 若正式週報尚空而本週已有即時新聞，自動切至本週即時累積顯示
     const arch = APP_DATA.archive || {};
-    if (!(arch.issues || []).length && arch.current_week_preview) {
+    // 預設顯示「☀️ 前一日摘要」（若尚未有前一日摘要再退回正式週報／本週累積）
+    if ((arch.daily_digests || []).length) {
+      VIEW_MODE = 'yesterday';
+    } else if ((arch.issues || []).length) {
+      VIEW_MODE = 'finalized';
+    } else {
       VIEW_MODE = 'current';
-      document.getElementById('modeFinalized').classList.remove('active');
-      document.getElementById('modeCurrent').classList.add('active');
     }
+    document.getElementById('modeYesterday').classList.toggle('active', VIEW_MODE === 'yesterday');
+    document.getElementById('modeFinalized').classList.toggle('active', VIEW_MODE === 'finalized');
+    document.getElementById('modeCurrent').classList.toggle('active', VIEW_MODE === 'current');
     populateWeekSelect();
     renderSelectedIssue();
     updateBasketUI();
@@ -715,8 +792,13 @@ async function triggerManualRefresh() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ force_weekly: false })
     });
-    const data = await resp.json();
-    if (!data.ok) throw new Error(data.error || '更新失敗');
+    const rawText = await resp.text();
+    let data = null;
+    try { data = JSON.parse(rawText); } catch {}
+    if (!resp.ok || !data || !data.ok) {
+      await loadData();
+      throw new Error((data && data.error) || `伺服器回應逾時 (HTTP ${resp.status})，已為您重整最新資料`);
+    }
     APP_DATA = data;
     renderStatus(APP_DATA);
     populateWeekSelect();
@@ -725,10 +807,37 @@ async function triggerManualRefresh() {
     const total = (data.daily && data.daily.total_count) || 0;
     showToast(`✅ 更新完成！本次抓取新增 ${added} 則（總庫 ${total} 則）`, 4000);
   } catch (e) {
-    showToast('❌ 手動更新失敗：' + e.message, 4500);
+    showToast('⚠️ ' + e.message, 4500);
   } finally {
     btn.disabled = false;
     btn.textContent = '🔄 立即手動更新';
+  }
+}
+
+async function triggerActiveRollup() {
+  if (VIEW_MODE === 'yesterday') {
+    await triggerDailyDigestRollup();
+  } else {
+    await triggerWeeklyRollup();
+  }
+}
+
+async function triggerDailyDigestRollup() {
+  const btn = document.getElementById('btnRollup');
+  btn.disabled = true;
+  btn.textContent = '⏳ 彙整昨日中…';
+  try {
+    const resp = await fetch('/api/daily-digest', { method: 'POST' });
+    const data = await resp.json();
+    if (!data.ok) throw new Error(data.error || '彙整失敗');
+    APP_DATA.archive = data.archive;
+    switchViewMode('yesterday');
+    showToast('✅ 已更新前一日光通訊新聞摘要與四維觀察！', 3800);
+  } catch (e) {
+    showToast('❌ 前一日摘要彙整失敗：' + e.message, 4500);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = VIEW_MODE === 'yesterday' ? '☀️ 重新彙整昨日' : '🗓️ 手動彙整上週';
   }
 }
 
@@ -747,7 +856,7 @@ async function triggerWeeklyRollup() {
     showToast('❌ 彙整失敗：' + e.message, 4500);
   } finally {
     btn.disabled = false;
-    btn.textContent = '🗓️ 手動彙整上週';
+    btn.textContent = VIEW_MODE === 'yesterday' ? '☀️ 重新彙整昨日' : '🗓️ 手動彙整上週';
   }
 }
 

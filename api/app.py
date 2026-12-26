@@ -227,7 +227,23 @@ def app(environ, start_response):
         try:
             bundle = _load_bundle()
             items = (bundle.get("daily") or {}).get("items") or []
-            archive = sync_weekly_archive(force_finalize_last_week=True, daily_items=items)
+            archive = sync_weekly_archive(force_finalize_last_week=True, daily_items=items, use_ai_obs=True)
+            _MEM_CACHE["archive"] = archive
+            return _json_response(start_response, {"ok": True, "archive": archive, "server_time": now_str()})
+        except Exception as e:
+            return _json_response(start_response, {"ok": False, "error": str(e)}, status="500 Internal Server Error")
+
+    # 4a. Manual Previous-Day Digest Rollup (手動即時重建「前一日新聞摘要」含 AI 四維觀察)
+    if path in ("/api/daily-digest", "/api/daily-digest/") and method == "POST":
+        try:
+            bundle = _load_bundle()
+            items = (bundle.get("daily") or {}).get("items") or []
+            archive = sync_weekly_archive(
+                force_finalize_last_week=False,
+                daily_items=items,
+                use_ai_obs=True,
+                force_daily_digest=True,
+            )
             _MEM_CACHE["archive"] = archive
             return _json_response(start_response, {"ok": True, "archive": archive, "server_time": now_str()})
         except Exception as e:

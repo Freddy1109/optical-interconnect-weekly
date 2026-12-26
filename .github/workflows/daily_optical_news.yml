@@ -16,6 +16,10 @@ on:
         description: '強制重新彙整上週週報 (true/false)'
         required: false
         default: 'false'
+      force_daily_digest:
+        description: '強制重新彙整前一日摘要 (true/false)'
+        required: false
+        default: 'false'
 
 concurrency:
   group: optical-interconnect-daily-update
@@ -48,6 +52,7 @@ jobs:
         env:
           UPDATE_TRIGGER: github-actions
           FORCE_WEEKLY_ROLLUP: ${{ github.event.inputs.force_weekly_rollup || 'false' }}
+          FORCE_DAILY_DIGEST: ${{ github.event.inputs.force_daily_digest || 'false' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           UPSTASH_REDIS_REST_URL: ${{ secrets.UPSTASH_REDIS_REST_URL }}
           UPSTASH_REDIS_REST_TOKEN: ${{ secrets.UPSTASH_REDIS_REST_TOKEN }}
@@ -74,7 +79,7 @@ jobs:
           assert d.get('ok') and d.get('updated_at'), 'daily_news invalid'
           assert w.get('ok') and w.get('updated_at'), 'weekly_archive invalid'
           assert s.get('updated_at'), 'update_status invalid'
-          print('Validated OK:', d['updated_at'], '| total_news=', d['total_count'], '| issues=', len(w.get('issues') or []))
+          print('Validated OK:', d['updated_at'], '| total_news=', d['total_count'], '| issues=', len(w.get('issues') or []), '| daily_digests=', len(w.get('daily_digests') or []))
           "
 
       - name: Commit & Push Updated News + Weekly Archive (5x Rebase-Safe Retry)
