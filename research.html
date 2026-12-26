@@ -139,21 +139,49 @@
     color: #fff; box-shadow: 0 6px 18px rgba(28, 93, 184, 0.3);
   }
   .btn-primary:hover { filter: brightness(1.08); }
-  .btn-primary:disabled { opacity: 0.65; cursor: wait; }
+  .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; filter: grayscale(0.2); }
   .btn-soft { background: var(--blue-soft); color: var(--navy); border: 1px solid var(--blue-border); font-size: 13px; padding: 7px 12px; }
   .btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid #fecaca; font-size: 12.5px; padding: 7px 11px; }
 
-  /* Saved Reports Shelf */
-  .shelf-bar {
-    display: flex; align-items: center; gap: 8px; overflow-x: auto; padding: 4px 0 12px;
+  .file-row {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px;
   }
-  .rpt-tab {
-    flex-shrink: 0; background: #fff; border: 1px solid var(--blue-border); border-radius: 11px;
-    padding: 8px 13px; cursor: pointer; text-align: left; max-width: 280px; font-family: inherit;
+  .file-chip {
+    font-size: 12px; background: #eff6ff; color: var(--navy); border: 1px solid var(--blue-border);
+    padding: 4px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px;
   }
-  .rpt-tab.active { background: var(--navy-deep); color: #fff; border-color: var(--navy-deep); }
-  .rpt-tab-title { font-size: 12.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rpt-tab-meta { font-size: 11px; opacity: 0.78; margin-top: 2px; }
+  .file-chip button {
+    border: none; background: none; color: #ef4444; font-weight: 900; cursor: pointer; padding: 0;
+  }
+
+  /* Saved Reports Summary Cards (Click to Expand Full Report) */
+  .summary-list {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 12px; margin: 10px 0 18px;
+  }
+  .summary-card {
+    background: #fff; border: 1px solid #cfe0f6; border-radius: 14px;
+    padding: 14px 16px; cursor: pointer; transition: all 0.18s;
+    box-shadow: 0 4px 14px rgba(13, 35, 72, 0.05);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .summary-card:hover { border-color: var(--blue-accent); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(13, 35, 72, 0.1); }
+  .summary-card.active { border: 2px solid var(--blue-accent); background: #f5f9ff; }
+  .summary-card.just-created { border: 2px solid #10b981; background: #f2fdf8; }
+  .sum-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .sum-rating { font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+  .sum-new-tag { font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: #10b981; color: #fff; }
+  .sum-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--navy-deep); line-height: 1.35; }
+  .sum-meta { font-size: 11.5px; color: var(--muted); }
+  .sum-excerpt {
+    margin: 0; font-size: 12.8px; color: #334155; line-height: 1.5;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .sum-footer {
+    margin-top: auto; padding-top: 8px; border-top: 1px dashed #dce7f7;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .sum-open-hint { font-size: 12.5px; font-weight: 800; color: var(--blue-accent); }
 
   /* Magazine Report Viewer */
   .report-doc {
@@ -260,7 +288,7 @@
     .rpt-cover { padding: 18px 16px; }
   }
   @media print {
-    .topbar, .builder-grid, .shelf-bar, .rpt-toolbar, .ag-box, .mobile-nav { display: none !important; }
+    .topbar, .builder-grid, .summary-section, .rpt-toolbar, .ag-box, .mobile-nav { display: none !important; }
     body { background: #fff; }
     .container { padding: 0; max-width: 100%; }
     .report-doc { box-shadow: none; border: none; }
@@ -301,7 +329,7 @@
       </h2>
 
       <label class="field-lbl" for="urlsInput">🔗 外部新聞連結（可貼上 1 個或多個網址，每行一個）</label>
-      <textarea id="urlsInput" rows="4" placeholder="https://news.example.com/optical-cpo-article-1&#10;https://news.example.com/cw-laser-order-2"></textarea>
+      <textarea id="urlsInput" rows="4" oninput="updateGenerateState()" placeholder="https://news.example.com/optical-cpo-article-1&#10;https://news.example.com/cw-laser-order-2"></textarea>
 
       <label class="field-lbl">☑️ 已勾選的蒐集新聞（<span id="selectedCount">0</span> 則）</label>
       <div class="selected-box" id="selectedBox">
@@ -317,15 +345,22 @@
         <button class="preset-chip" type="button" onclick="setFocus('美中科技管制與非中供應鏈多元化的轉單機會與風險')">非中供應鏈轉單</button>
       </div>
 
-      <label class="field-lbl" for="notesInput">📝 補充內文或筆記（選填，若連結有付費牆可直接貼重點）</label>
-      <textarea id="notesInput" rows="3" placeholder="可貼上關鍵段落、法說摘要或數據…"></textarea>
+      <label class="field-lbl" for="notesInput">📝 補充內文、筆記或上傳文字檔（選填，產出後自動清空）</label>
+      <textarea id="notesInput" rows="3" oninput="updateGenerateState()" placeholder="可貼上關鍵段落、法說摘要或數據…"></textarea>
+      <div class="file-row">
+        <label class="btn btn-soft" style="padding:5px 10px;font-size:12px;cursor:pointer">
+          📎 附加文字檔案（.txt / .md / .csv）
+          <input type="file" id="fileInput" accept=".txt,.md,.csv,.json,text/plain" multiple onchange="handleFileSelect(event)" style="display:none" />
+        </label>
+        <div id="fileChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+      </div>
 
       <div class="cta-row">
         <label style="font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer">
           <input type="checkbox" id="queueChk" checked style="width:16px;height:16px;accent-color:var(--blue-accent)" />
           同步寫入 Antigravity 深度精修佇列
         </label>
-        <button class="btn btn-primary" id="btnGenerate" onclick="generateReport()">🚀 產出光通訊前景研究報告</button>
+        <button class="btn btn-primary" id="btnGenerate" onclick="generateReport()" disabled>🚀 產出光通訊前景研究報告</button>
       </div>
     </div>
 
@@ -343,20 +378,17 @@
     </div>
   </section>
 
-  <!-- Saved Reports Shelf -->
-  <section>
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
-      <h3 style="margin:0;font-size:15px;color:var(--navy-deep)">📚 已產出之光通訊影響研究報告（<span id="reportCount">0</span> 份）</h3>
+  <!-- Saved Reports Summary Cards -->
+  <section class="summary-section" id="summarySection">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:4px">
+      <h3 style="margin:0;font-size:15.5px;color:var(--navy-deep)">📚 已產出之光通訊影響研究報告（<span id="reportCount">0</span> 份）</h3>
+      <span style="font-size:12px;color:var(--muted)">點選下方任一報告摘要卡片，即可展開查看全部完整內容</span>
     </div>
-    <div class="shelf-bar" id="reportShelf"></div>
+    <div class="summary-list" id="reportShelf"></div>
   </section>
 
-  <!-- Active Report Viewer -->
-  <section id="reportViewer">
-    <div class="panel" style="text-align:center;padding:36px;color:var(--muted)">
-      尚未選擇或產出研究報告。請在上方貼上一個或多個新聞連結，或勾選蒐集的光通訊新聞後點擊「產出光通訊前景研究報告」。
-    </div>
-  </section>
+  <!-- Active Full Report Viewer (Hidden until user clicks a summary card) -->
+  <section id="reportViewer" style="display:none"></section>
 </main>
 
 <nav class="mobile-nav">
@@ -373,7 +405,10 @@ let DAILY_ITEMS = [];
 let CATEGORIES = [];
 let REPORTS = [];
 let ACTIVE_REPORT_ID = null;
+let JUST_CREATED_ID = null;
 let PICKER_CAT = 'all';
+let UPLOADED_FILES = [];
+let IS_GENERATING = false;
 
 function esc(s) {
   return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -391,6 +426,7 @@ function saveBasket(map) {
   localStorage.setItem(BASKET_KEY, JSON.stringify(map));
   renderSelectedBox();
   renderPicker();
+  updateGenerateState();
 }
 function removeFromBasket(id) {
   const b = getBasket(); delete b[id]; saveBasket(b);
@@ -402,6 +438,64 @@ function togglePick(item) {
   saveBasket(b);
 }
 function setFocus(txt) { document.getElementById('focusInput').value = txt; }
+
+function hasAnyInput() {
+  const urls = (document.getElementById('urlsInput').value || '').trim();
+  const notes = (document.getElementById('notesInput').value || '').trim();
+  const basketCnt = Object.keys(getBasket()).length;
+  return Boolean(urls || notes || basketCnt > 0 || UPLOADED_FILES.length > 0);
+}
+
+function updateGenerateState() {
+  const btn = document.getElementById('btnGenerate');
+  if (!btn || IS_GENERATING) return;
+  btn.disabled = !hasAnyInput();
+}
+
+function handleFileSelect(ev) {
+  const files = Array.from((ev.target && ev.target.files) || []);
+  if (!files.length) return;
+  files.slice(0, 5).forEach(f => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const content = String(reader.result || '').slice(0, 4000);
+      UPLOADED_FILES.push({ name: f.name, content });
+      renderFileChips();
+      updateGenerateState();
+    };
+    reader.readAsText(f);
+  });
+  ev.target.value = '';
+}
+
+function removeUploadedFile(idx) {
+  UPLOADED_FILES.splice(idx, 1);
+  renderFileChips();
+  updateGenerateState();
+}
+
+function renderFileChips() {
+  const box = document.getElementById('fileChips');
+  if (!box) return;
+  box.innerHTML = UPLOADED_FILES.map((f, idx) => `
+    <span class="file-chip">
+      📄 ${esc(f.name)}
+      <button type="button" onclick="removeUploadedFile(${idx})" title="移除">×</button>
+    </span>
+  `).join('');
+}
+
+function resetBuilderInputs() {
+  document.getElementById('urlsInput').value = '';
+  document.getElementById('focusInput').value = '';
+  document.getElementById('notesInput').value = '';
+  const fi = document.getElementById('fileInput');
+  if (fi) fi.value = '';
+  UPLOADED_FILES = [];
+  renderFileChips();
+  saveBasket({});
+  updateGenerateState();
+}
 
 function renderSelectedBox() {
   const b = getBasket();
@@ -468,15 +562,48 @@ function renderShelf() {
   document.getElementById('reportCount').textContent = REPORTS.length;
   const shelf = document.getElementById('reportShelf');
   if (!REPORTS.length) {
-    shelf.innerHTML = `<span style="font-size:12.5px;color:var(--muted)">尚無已保存的研究報告</span>`;
+    shelf.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px">尚無已產出的研究報告。請在上方輸入網址或勾選新聞後產出。</div>`;
     return;
   }
-  shelf.innerHTML = REPORTS.map(r => `
-    <button type="button" class="rpt-tab ${r.id === ACTIVE_REPORT_ID ? 'active' : ''}" onclick="openReport('${esc(r.id)}')">
-      <div class="rpt-tab-title">${esc(r.report_title || '未命名報告')}</div>
-      <div class="rpt-tab-meta">${esc((r.created_at || '').slice(0, 16))} · ${r.source_count || 0} 則素材 · ${esc(r.rating || '')}</div>
-    </button>
-  `).join('');
+  shelf.innerHTML = REPORTS.map(r => {
+    const isOpen = r.id === ACTIVE_REPORT_ID;
+    const isNew = r.id === JUST_CREATED_ID;
+    const toneClass = 'tone-' + (r.rating_tone || 'neutral');
+    return `
+      <div class="summary-card ${isOpen ? 'active' : ''} ${isNew ? 'just-created' : ''}" onclick="toggleReport('${esc(r.id)}')">
+        <div class="sum-top">
+          <span class="sum-rating ${toneClass}">${esc(r.rating || '中性觀察')}</span>
+          <div style="display:flex;align-items:center;gap:6px">
+            ${isNew ? `<span class="sum-new-tag">✨ NEW</span>` : ''}
+            <span class="sum-meta">${esc((r.created_at || '').slice(0, 16))}</span>
+          </div>
+        </div>
+        <h4 class="sum-title">${esc(r.report_title || '未命名報告')}</h4>
+        <div class="sum-meta">📰 ${r.source_count || 0} 則素材（外部連結 ${r.url_count || 0} ／ 蒐集新聞 ${r.collected_count || 0}）</div>
+        <p class="sum-excerpt">${esc(r.one_liner || r.subtitle || '')}</p>
+        <div class="sum-footer">
+          <span class="sum-open-hint">${isOpen ? '▲ 收合完整內容' : '📖 點擊展開完整報告 →'}</span>
+          <button type="button" class="btn btn-danger" style="padding:4px 9px;font-size:11.5px" onclick="event.stopPropagation(); deleteReport('${esc(r.id)}')">🗑️ 刪除</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function toggleReport(rid) {
+  if (ACTIVE_REPORT_ID === rid) {
+    closeReport();
+  } else {
+    openReport(rid);
+  }
+}
+
+function closeReport() {
+  ACTIVE_REPORT_ID = null;
+  const viewer = document.getElementById('reportViewer');
+  viewer.style.display = 'none';
+  viewer.innerHTML = '';
+  renderShelf();
 }
 
 function dirPillClass(dir) {
@@ -493,13 +620,16 @@ function stagePillClass(code) {
 
 function openReport(rid) {
   ACTIVE_REPORT_ID = rid;
+  if (JUST_CREATED_ID === rid) JUST_CREATED_ID = null;
   renderShelf();
   const r = REPORTS.find(x => x.id === rid);
   if (!r) return;
 
   const h = r.horizon || {};
   const toneClass = 'tone-' + (r.rating_tone || 'neutral');
-  document.getElementById('reportViewer').innerHTML = `
+  const viewer = document.getElementById('reportViewer');
+  viewer.style.display = 'block';
+  viewer.innerHTML = `
     <article class="report-doc">
       <div class="rpt-cover">
         <div class="rpt-kicker">OPTICAL INTERCONNECT PROSPECT IMPACT REPORT</div>
@@ -516,6 +646,7 @@ function openReport(rid) {
       <div class="rpt-toolbar">
         <div style="font-size:12.5px;color:var(--muted)">報告編號：<code>${esc(r.id)}</code></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-soft" onclick="closeReport()">✕ 收合完整報告</button>
           <button class="btn btn-soft" onclick="copyAgPrompt('${esc(r.id)}')">📋 複製給 Antigravity 深度精修</button>
           <button class="btn btn-soft" onclick="window.print()">🖨️ 列印 / 存 A4 PDF</button>
           <button class="btn btn-danger" onclick="deleteReport('${esc(r.id)}')">🗑️ 刪除</button>
@@ -676,11 +807,15 @@ function openReport(rid) {
             <div style="font-weight:800;font-size:14px;color:#7dd3fc">🤖 想要結合公開財報與更深入的券商分歧擴寫？</div>
             <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px">本任務已保留結構化素材紀錄，可一鍵複製指令給 Antigravity 進行進階雜誌級深度擴寫。</div>
           </div>
-          <button class="btn btn-soft" onclick="copyAgPrompt('${esc(r.id)}')">📋 複製 Antigravity 精修指令</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-soft" onclick="copyAgPrompt('${esc(r.id)}')">📋 複製 Antigravity 精修指令</button>
+            <button class="btn btn-soft" onclick="closeReport()">✕ 收合報告</button>
+          </div>
         </div>
       </div>
     </article>
   `;
+  viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 async function copyAgPrompt(rid) {
@@ -697,18 +832,21 @@ async function copyAgPrompt(rid) {
 async function generateReport() {
   const urls = document.getElementById('urlsInput').value.trim();
   const focus = document.getElementById('focusInput').value.trim();
-  const notes = document.getElementById('notesInput').value.trim();
+  const rawNotes = document.getElementById('notesInput').value.trim();
+  const fileNotes = UPLOADED_FILES.map(f => `【附加檔案：${f.name}】\n${f.content}`).join('\n\n');
+  const notes = [rawNotes, fileNotes].filter(Boolean).join('\n\n');
   const queueFlag = document.getElementById('queueChk').checked;
   const basketObj = getBasket();
   const selectedItems = Object.values(basketObj);
   const selectedIds = selectedItems.map(x => x.id);
 
   if (!urls && !selectedIds.length && !notes) {
-    showToast('⚠️ 請至少輸入一個新聞連結、勾選蒐集新聞，或填寫補充內容！');
+    showToast('⚠️ 請先重新勾選新聞、貼上網址或附加檔案，再產出研究報告！');
     return;
   }
 
   const btn = document.getElementById('btnGenerate');
+  IS_GENERATING = true;
   btn.disabled = true;
   btn.textContent = '⏳ 正在解析連結並產出研究報告…';
   try {
@@ -726,15 +864,27 @@ async function generateReport() {
     });
     const data = await resp.json();
     if (!data.ok) throw new Error(data.error || '產生失敗');
+
     REPORTS = [data.report, ...REPORTS.filter(x => x.id !== data.report.id)];
-    openReport(data.report.id);
-    showToast('✅ 光通訊前景影響研究報告已產出！', 4000);
-    document.getElementById('reportViewer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    JUST_CREATED_ID = data.report.id;
+    // 預設以摘要卡片呈現，需額外點選卡片才展開全文
+    ACTIVE_REPORT_ID = null;
+    const viewer = document.getElementById('reportViewer');
+    viewer.style.display = 'none';
+    viewer.innerHTML = '';
+
+    // 產出後自動 reset 所有已勾選新聞、網址、焦點、筆記與檔案
+    resetBuilderInputs();
+    renderShelf();
+
+    showToast('✅ 報告已產出並清空輸入欄位！請點選下方報告摘要卡片查看全文。', 4500);
+    document.getElementById('summarySection').scrollIntoView({ behavior: 'smooth', block: 'start' });
   } catch (e) {
     showToast('❌ ' + e.message, 4500);
   } finally {
-    btn.disabled = false;
+    IS_GENERATING = false;
     btn.textContent = '🚀 產出光通訊前景研究報告';
+    updateGenerateState();
   }
 }
 
@@ -749,10 +899,8 @@ async function deleteReport(rid) {
     const data = await resp.json();
     if (!data.ok) throw new Error(data.error || '刪除失敗');
     REPORTS = REPORTS.filter(x => x.id !== rid);
-    ACTIVE_REPORT_ID = REPORTS.length ? REPORTS[0].id : null;
-    renderShelf();
-    if (ACTIVE_REPORT_ID) openReport(ACTIVE_REPORT_ID);
-    else document.getElementById('reportViewer').innerHTML = `<div class="panel" style="text-align:center;padding:36px;color:var(--muted)">已刪除報告。</div>`;
+    if (ACTIVE_REPORT_ID === rid) closeReport();
+    else renderShelf();
     showToast('已刪除研究報告');
   } catch (e) {
     showToast('❌ 刪除失敗：' + e.message);
@@ -774,7 +922,7 @@ async function init() {
   renderSelectedBox();
   renderPicker();
   renderShelf();
-  if (REPORTS.length) openReport(REPORTS[0].id);
+  updateGenerateState();
 }
 
 init();
