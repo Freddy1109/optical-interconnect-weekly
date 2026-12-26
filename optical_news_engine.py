@@ -42,6 +42,7 @@ from optical_taxonomy import (
     CATEGORIES,
     CATEGORY_MAP,
     CATEGORY_ORDER,
+    build_fallback_brief,
     classify_category,
     clean_headline_title,
     extract_entities,
@@ -49,6 +50,7 @@ from optical_taxonomy import (
     extract_tech_tags,
     format_executive_bullet,
     is_optical_relevant,
+    is_redundant_snippet,
 )
 
 HEADERS = {
@@ -152,11 +154,11 @@ def _fetch_google_news_rss(qcfg: Dict[str, str], timeout: int = 10) -> List[Dict
             nums = extract_numbers_and_timelines(f"{clean_t} {desc}")
             bullet = format_executive_bullet(clean_t, desc, ents)
 
-            items.append({
+            item_obj: Dict[str, Any] = {
                 "id": _make_item_id(clean_t, link),
                 "title": clean_t,
                 "bullet": bullet,
-                "snippet": desc[:260],
+                "snippet": desc[:420],
                 "link": link,
                 "source": source,
                 "lang": lang,
@@ -170,7 +172,9 @@ def _fetch_google_news_rss(qcfg: Dict[str, str], timeout: int = 10) -> List[Dict
                 "tech_tags": tags,
                 "metrics": nums,
                 "relevance": rel_score,
-            })
+            }
+            item_obj["brief"] = build_fallback_brief(item_obj)
+            items.append(item_obj)
     except Exception:
         pass
     return items
@@ -192,10 +196,12 @@ def _fetch_cnyes_optical(timeout: int = 8) -> List[Dict[str, Any]]:
             for row in rows:
                 title = _strip_html(row.get("title") or "")
                 summary = _strip_html(row.get("summary") or "")
+                content_txt = _strip_html(row.get("content") or "")
+                rich_snippet = summary if len(summary) >= 80 else (content_txt or summary)
                 nid = row.get("newsId")
                 if not title or not nid:
                     continue
-                ok, rel_score = is_optical_relevant(title, summary)
+                ok, rel_score = is_optical_relevant(title, rich_snippet)
                 if not ok:
                     continue
                 link = f"https://news.cnyes.com/news/id/{nid}"
@@ -204,15 +210,15 @@ def _fetch_cnyes_optical(timeout: int = 8) -> List[Dict[str, Any]]:
                     pub_dt = datetime.datetime.fromtimestamp(int(pub_ts), tz=TZ_TAIPEI)
                 else:
                     pub_dt = now_taipei()
-                cat_id = classify_category(title, summary)
-                ents = extract_entities(f"{title} {summary}")
-                tags = extract_tech_tags(f"{title} {summary}")
-                nums = extract_numbers_and_timelines(f"{title} {summary}")
-                out.append({
+                cat_id = classify_category(title, rich_snippet)
+                ents = extract_entities(f"{title} {rich_snippet}")
+                tags = extract_tech_tags(f"{title} {rich_snippet}")
+                nums = extract_numbers_and_timelines(f"{title} {rich_snippet}")
+                item_obj = {
                     "id": _make_item_id(title, link),
                     "title": title,
-                    "bullet": format_executive_bullet(title, summary, ents),
-                    "snippet": summary[:260],
+                    "bullet": format_executive_bullet(title, rich_snippet, ents),
+                    "snippet": rich_snippet[:550],
                     "link": link,
                     "source": "鉅亨網",
                     "lang": "zh-TW",
@@ -226,7 +232,9 @@ def _fetch_cnyes_optical(timeout: int = 8) -> List[Dict[str, Any]]:
                     "tech_tags": tags,
                     "metrics": nums,
                     "relevance": rel_score + 2,
-                })
+                }
+                item_obj["brief"] = build_fallback_brief(item_obj)
+                out.append(item_obj)
         except Exception:
             continue
     return out
@@ -257,52 +265,117 @@ def _is_duplicate(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
     return (inter / max(1, union)) >= 0.62
 
 
-def _gemini_polish_bullets(items: List[Dict[str, Any]]) -> None:
-    """若環境變數設有 GEMINI_API_KEY，將英文與冗長新聞批次精煉為繁體中文 Executive Summary 一句話重點"""
+def _extract_gemini_text(res: Dict[str, Any]) -> str:
+    """從 Gemini 回傳結構安全提取非思考（non-thought）文字內容"""
+    cands = res.get("candidates") or []
+    if not cands:
+        return ""
+    parts = ((cands[0].get("content") or {}).get("parts") or [])
+    non_thought = [p.get("text", "") for p in parts if isinstance(p, dict) and p.get("text") and not p.get("thought")]
+    if non_thought:
+        return "".join(non_thought).strip()
+    return "".join(p.get("text", "") for p in parts if isinstance(p, dict) and p.get("text")).strip()
+
+
+def _gemini_polish_bullets(items: List[Dict[str, Any]], max_batches: int = 1, batch_size: int = 24) -> None:
+    """若環境變數設有 GEMINI_API_KEY，批次生成繁體中文『一句話重點 (bullet)』＋『3~4 行多行導讀簡述 (brief)』"""
     api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if not api_key or not items:
         return
-    # 針對近期尚未經 Gemini 精煉的新聞（特別是英文新聞或較長標題）取最多 24 則精煉
-    candidates = [it for it in items if not it.get("ai_polished")][:24]
-    if not candidates:
+
+    # 優先處理尚未具備 AI 多行簡述（brief_ai）的最新新聞
+    pending = [it for it in items if not it.get("brief_ai")]
+    if not pending:
         return
-    prompt_rows = [
-        {"id": it["id"], "cat": it["category_name"], "title": it["title"], "snippet": it.get("snippet", "")[:140]}
-        for it in candidates
-    ]
-    prompt = (
-        "你是光通訊產業研究分析師。請將以下新聞精煉成台灣繁體中文《Optical Interconnect Weekly》風格的一句話重點摘要：\n"
-        "格式範例：\n"
-        "- AWS 與 ST 深化高功率雷射供應及光互連合作。\n"
-        "- 源杰科技再獲 RMB 1.78 億元高功率雷射晶片訂單。\n"
-        "- 聯光通與工研院開發客製化 FAU，預計 2027 Q1 試產、Q2 推進客製化。\n"
-        "- TrendForce：預估 2028 年 CPO / NPO OE 需求達 6,290 萬顆。\n"
-        "規則：每則 18~42 字、保留關鍵公司名／產品規格／金額／時間點、去除新聞媒體冗詞、嚴禁捏造數字。\n"
-        "請只輸出純 JSON 物件 {\"<id>\": \"精煉繁中摘要\", ...}，不要加 markdown 標記。\n"
-        f"新聞清單：{json.dumps(prompt_rows, ensure_ascii=False)}"
-    )
-    body = json.dumps({
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
-    }).encode("utf-8")
-    for model_name in ("gemini-flash-latest", "gemini-3-flash-preview", "gemini-3.1-flash-lite"):
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
-        try:
-            req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=18, context=SSL_CTX) as resp:
-                res = json.loads(resp.read().decode("utf-8"))
-            text = res["candidates"][0]["content"]["parts"][0]["text"]
-            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
-            mapping = json.loads(text)
-            if isinstance(mapping, dict):
-                by_id = {it["id"]: it for it in candidates}
-                for k, v in mapping.items():
-                    if k in by_id and isinstance(v, str) and len(v.strip()) >= 8:
-                        by_id[k]["bullet"] = v.strip()
-                        by_id[k]["ai_polished"] = True
-                return
-        except Exception:
-            continue
+
+    custom_model = (os.environ.get("GEMINI_MODEL") or "").strip()
+    models: List[str] = []
+    if custom_model:
+        models.append(custom_model)
+    for m in ("gemini-flash-latest", "gemini-3-flash-preview", "gemini-3.1-flash-lite"):
+        if m not in models:
+            models.append(m)
+
+    for b_idx in range(max_batches):
+        candidates = pending[b_idx * batch_size : (b_idx + 1) * batch_size]
+        if not candidates:
+            break
+        prompt_rows = []
+        for it in candidates:
+            raw_snip = it.get("snippet", "")
+            clean_snip = "" if is_redundant_snippet(it.get("title", ""), raw_snip, it.get("source", "")) else raw_snip[:320]
+            prompt_rows.append({
+                "id": it["id"],
+                "cat": it.get("category_name", ""),
+                "source": it.get("source", ""),
+                "lang": it.get("lang", ""),
+                "title": it.get("title", ""),
+                "snippet": clean_snip,
+                "entities": it.get("entities", [])[:4],
+                "tech_tags": it.get("tech_tags", [])[:4],
+            })
+
+        prompt = (
+            "你是資深光通訊與矽光子產業研究分析師。請針對以下每則新聞，以台灣繁體中文輸出兩個欄位：\n"
+            "1. bullet：18~42 字的一句話精煉標題（供每週一 Executive Summary 簡報使用，保留關鍵廠商／規格／金額／時程，去除媒體冗詞）。\n"
+            "2. brief：115~185 字的 3~4 句內容簡述（供使用者在每日新聞清單快速判斷『這篇值不值得點進去讀』）。\n"
+            "   brief 撰寫要求：\n"
+            "   - 第一～二句：清楚說明這則新聞或文章的核心主題、事件脈絡、涉及的關鍵廠商與光通訊技術規格（若是英文或簡體來源，請自然轉寫成流暢繁中，並可註明文章類型如『外電報導』、『估值評論』、『技術專文』、『法說／盤面消息』）。\n"
+            "   - 第三～四句：點出這則內容對光通訊供應鏈（如 AI 資料中心需求、CW Laser／InP、FAU、800G／1.6T／CPO 演進或台美中競爭格局）的觀察重點，以及適合哪類關注點點閱。\n"
+            "   - 嚴格誠實：絕不捏造標題與摘要中沒有的具體金額、股價、營收數字或未經證實之訂單；若資訊僅來自標題，清楚拆解文章主旨與產業脈絡即可。\n"
+            "請只輸出純 JSON 物件，格式嚴格為：\n"
+            '{"<id>": {"bullet": "...", "brief": "..."}}\n'
+            "不要加任何 markdown 標記或額外說明。\n"
+            f"新聞清單：{json.dumps(prompt_rows, ensure_ascii=False)}"
+        )
+        body = json.dumps({
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "temperature": 0.25,
+                "maxOutputTokens": 8192,
+                "responseMimeType": "application/json",
+            },
+        }).encode("utf-8")
+
+        batch_ok = False
+        for model_name in models:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
+            try:
+                req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
+                with urllib.request.urlopen(req, timeout=22, context=SSL_CTX) as resp:
+                    res = json.loads(resp.read().decode("utf-8"))
+                text = _extract_gemini_text(res)
+                text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+                m_obj = re.search(r"\{.*\}", text, re.DOTALL)
+                if m_obj:
+                    text = m_obj.group(0)
+                mapping = json.loads(text)
+                if isinstance(mapping, dict):
+                    by_id = {it["id"]: it for it in candidates}
+                    updated_cnt = 0
+                    for k, v in mapping.items():
+                        if k not in by_id:
+                            continue
+                        if isinstance(v, dict):
+                            b_txt = str(v.get("bullet") or "").strip()
+                            br_txt = str(v.get("brief") or "").strip()
+                            if len(b_txt) >= 8:
+                                by_id[k]["bullet"] = b_txt
+                                by_id[k]["ai_polished"] = True
+                            if len(br_txt) >= 35:
+                                by_id[k]["brief"] = br_txt
+                                by_id[k]["brief_ai"] = True
+                                updated_cnt += 1
+                        elif isinstance(v, str) and len(v.strip()) >= 8:
+                            by_id[k]["bullet"] = v.strip()
+                            by_id[k]["ai_polished"] = True
+                    if updated_cnt > 0:
+                        batch_ok = True
+                        break
+            except Exception:
+                continue
+        if not batch_ok:
+            break
 
 
 def infer_schedule_slot(trigger: str = "manual") -> str:
@@ -357,10 +430,11 @@ def crawl_and_merge_daily_news(
 
     # 先放既存條目（保留已被 AI 精煉過的 bullet），若有更新資訊則不重複
     pool = existing_items + fetched
-    # 為了讓已精煉或繁中版本優先，依 (ai_polished, published_at, zh-TW priority, relevance) 排序
+    # 為了讓已生成 AI 多行簡述／精煉標題或繁中版本優先，依 (published_at, brief_ai, ai_polished, lang, relevance) 排序
     pool.sort(
         key=lambda x: (
             x.get("published_at", ""),
+            1 if x.get("brief_ai") else 0,
             1 if x.get("ai_polished") else 0,
             2 if x.get("lang") == "zh-TW" else (1 if x.get("lang") == "zh-CN" else 0),
             x.get("relevance", 0),
@@ -374,6 +448,8 @@ def crawl_and_merge_daily_news(
             continue
         if any(_is_duplicate(it, kept) for kept in merged):
             continue
+        if not it.get("brief"):
+            it["brief"] = build_fallback_brief(it)
         if it.get("id") not in existing_ids:
             new_count += 1
         merged.append(it)
@@ -382,7 +458,9 @@ def crawl_and_merge_daily_news(
     merged = merged[:600]
 
     if polish_with_ai:
-        _gemini_polish_bullets(merged)
+        # 手動更新（Vercel 60s 限制）跑 1 批 24 則保持秒回；排程／CLI 跑 2 批共 48 則加速補齊歷史簡述
+        batches = 1 if trigger == "manual" else 2
+        _gemini_polish_bullets(merged, max_batches=batches, batch_size=24)
 
     # 統計各類別篇數
     by_cat_counts = {cid: 0 for cid in CATEGORY_ORDER}

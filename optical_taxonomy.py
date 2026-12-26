@@ -357,3 +357,79 @@ def format_executive_bullet(title: str, snippet: str = "", entities: List[Dict[s
     if has_cjk and not clean_t.endswith(("。", "！", "？", "…")):
         clean_t += "。"
     return clean_t
+
+
+def _norm_compare(text: str) -> str:
+    return re.sub(r"[\s\W_]+", "", (text or "").lower())
+
+
+def is_redundant_snippet(title: str, snippet: str, source: str = "") -> bool:
+    """判斷 RSS snippet 是否僅為『標題 + 來源媒體』的重複字串（常見於 Google News RSS）"""
+    s = (snippet or "").strip()
+    if not s:
+        return True
+    ns = _norm_compare(s)
+    nt = _norm_compare(title)
+    nsrc = _norm_compare(source)
+    if not ns:
+        return True
+    if ns == nt or (nsrc and ns == nt + nsrc) or (nsrc and ns == nsrc + nt):
+        return True
+    # 若去除標題與來源後剩餘有效字元不足 18 字，視為沒有實質補充內容
+    rem = ns
+    if nt and nt in rem:
+        rem = rem.replace(nt, "", 1)
+    if nsrc and nsrc in rem:
+        rem = rem.replace(nsrc, "", 1)
+    return len(rem) < 18
+
+
+def build_fallback_brief(item: Dict[str, Any]) -> str:
+    """在尚未經 Gemini 生成 AI 導讀前，建立具閱讀判斷價值的多行繁中內容簡述（避免重複標題）"""
+    title = (item.get("title") or "").strip()
+    bullet = (item.get("bullet") or "").strip()
+    snippet = (item.get("snippet") or "").strip()
+    source = (item.get("source") or "").strip()
+    cat_id = item.get("category") or "module"
+    cat_info = CATEGORY_MAP.get(cat_id) or {}
+    cat_name = cat_info.get("name") or item.get("category_name") or "光通訊產業"
+    cat_sub = cat_info.get("subtitle") or ""
+
+    parts: List[str] = []
+
+    if snippet and not is_redundant_snippet(title, snippet, source):
+        parts.append(snippet[:360] + ("…" if len(snippet) > 360 else ""))
+    else:
+        lang = item.get("lang") or ""
+        lang_label = "英文報導" if lang.startswith("en") else ("簡中報導" if lang == "zh-CN" else "新聞報導")
+        if title and _norm_compare(title) != _norm_compare(bullet):
+            parts.append(f"【{source or '來源'}{lang_label}】原文聚焦「{title}」，歸類於光通訊「{cat_name}（{cat_sub}）」環節。")
+        else:
+            parts.append(f"【{source or '來源'}{lang_label}】聚焦光通訊「{cat_name}（{cat_sub}）」領域動態。")
+
+    # 補充涉及廠商與其在光通訊供應鏈的角色
+    ent_names = item.get("entities") or []
+    if ent_names:
+        ent_lookup = {e["name"]: e for e in SUPPLY_CHAIN_ENTITIES}
+        ent_descs = []
+        for name in ent_names[:3]:
+            info = ent_lookup.get(name)
+            if info:
+                ent_descs.append(f"{name}（{info['role']}）")
+            else:
+                ent_descs.append(name)
+        parts.append("涉及關鍵廠商：" + "、".join(ent_descs) + "。")
+
+    # 補充技術規格與商業成熟度
+    tech_tags = item.get("tech_tags") or []
+    if tech_tags:
+        spec_lookup = {s["tag"]: s["maturity"] for s in TECH_SPECS}
+        spec_descs = [f"{t}（{spec_lookup[t]}）" if t in spec_lookup else t for t in tech_tags[:3]]
+        parts.append("相關技術與進度：" + "、".join(spec_descs) + "。")
+
+    # 補充關鍵數字／時程
+    metrics = item.get("metrics") or []
+    if metrics:
+        parts.append("文內關鍵數據／時程：" + "、".join(metrics[:4]) + "。")
+
+    return "\n".join(parts)

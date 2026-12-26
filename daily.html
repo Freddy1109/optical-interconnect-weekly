@@ -123,12 +123,43 @@
   }
   .src-meta { font-size: 11.5px; color: var(--muted); }
   .news-title {
-    display: block; font-size: 15px; font-weight: 700; color: #0f2442;
-    text-decoration: none; line-height: 1.42;
+    display: block; font-size: 15.5px; font-weight: 700; color: #0f2442;
+    text-decoration: none; line-height: 1.44;
   }
   .news-title:hover { color: var(--blue-accent); text-decoration: underline; }
-  .news-snippet { margin: 5px 0 0; font-size: 12.5px; color: #475569; line-height: 1.5; }
-  .tag-row { margin-top: 6px; display: flex; gap: 5px; flex-wrap: wrap; }
+  .news-brief-box {
+    margin: 8px 0 0; padding: 9px 12px;
+    background: #f8fafd; border-left: 3px solid #93c5fd; border-radius: 0 9px 9px 0;
+  }
+  .news-orig-title {
+    font-size: 11.5px; color: #64748b; margin: 0 0 5px; line-height: 1.4;
+    word-break: break-word;
+  }
+  .news-snippet {
+    margin: 0; font-size: 13px; color: #334155; line-height: 1.68;
+    white-space: pre-line; word-break: break-word;
+  }
+  .news-snippet.clamped {
+    display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .brief-foot {
+    margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+  .brief-badge {
+    font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+    background: #e0f2fe; color: #0369a1;
+  }
+  .brief-badge.rule { background: #f1f5f9; color: #475569; }
+  .brief-actions { display: flex; align-items: center; gap: 10px; }
+  .brief-toggle {
+    background: none; border: none; padding: 0; cursor: pointer;
+    font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--blue-accent);
+  }
+  .read-more-link {
+    font-size: 11.5px; font-weight: 700; color: var(--navy); text-decoration: none;
+  }
+  .read-more-link:hover { color: var(--blue-accent); text-decoration: underline; }
+  .tag-row { margin-top: 8px; display: flex; gap: 5px; flex-wrap: wrap; }
   .spec-tag { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #e8f1ff; color: #1d4ed8; }
   .ent-tag { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #f1f5f9; color: #334155; }
 
@@ -311,6 +342,54 @@ function setCat(cid) {
   renderList();
 }
 
+function normCmp(s) {
+  return String(s || '').toLowerCase().replace(/[\s\W_]+/g, '');
+}
+function isRedundantSnippet(it) {
+  const sn = (it.snippet || '').trim();
+  if (!sn) return true;
+  const ns = normCmp(sn), nt = normCmp(it.title || ''), nsrc = normCmp(it.source || '');
+  if (!ns || ns === nt || (nsrc && (ns === nt + nsrc || ns === nsrc + nt))) return true;
+  let rem = ns;
+  if (nt && rem.includes(nt)) rem = rem.replace(nt, '');
+  if (nsrc && rem.includes(nsrc)) rem = rem.replace(nsrc, '');
+  return rem.length < 18;
+}
+function buildDisplayBrief(it) {
+  const brief = (it.brief || '').trim();
+  if (brief) return brief;
+  const parts = [];
+  if (!isRedundantSnippet(it)) {
+    const sn = (it.snippet || '').trim();
+    parts.push(sn.length > 360 ? sn.slice(0, 360) + '…' : sn);
+  } else {
+    const langTag = (it.lang || '').startsWith('en') ? '英文報導' : ((it.lang || '') === 'zh-CN' ? '簡中報導' : '新聞報導');
+    parts.push(`【${it.source || '來源'}${langTag}】聚焦光通訊「${it.category_name || '產業'}」動態，原文標題為「${it.title || ''}」。`);
+  }
+  if ((it.entities || []).length) {
+    parts.push(`涉及關鍵廠商：${it.entities.slice(0, 4).join('、')}。`);
+  }
+  if ((it.tech_tags || []).length) {
+    parts.push(`相關技術規格：${it.tech_tags.slice(0, 4).join('、')}。`);
+  }
+  if ((it.metrics || []).length) {
+    parts.push(`文內關鍵數據／時程：${it.metrics.slice(0, 4).join('、')}。`);
+  }
+  return parts.join('\n');
+}
+function toggleBriefExpand(btn, id) {
+  const p = document.getElementById('brief_' + id);
+  if (!p) return;
+  const expanded = !p.classList.contains('clamped');
+  if (expanded) {
+    p.classList.add('clamped');
+    btn.textContent = '展開完整簡述 ▾';
+  } else {
+    p.classList.remove('clamped');
+    btn.textContent = '收合簡述 ▴';
+  }
+}
+
 function renderList() {
   if (!APP_DATA) return;
   const items = (APP_DATA.daily && APP_DATA.daily.items) || [];
@@ -323,7 +402,7 @@ function renderList() {
     if (ACTIVE_CAT !== 'all' && it.category !== ACTIVE_CAT) return false;
     if (cutoffStr && (it.published_date || '') < cutoffStr) return false;
     if (q) {
-      const hay = `${it.title||''} ${it.bullet||''} ${it.snippet||''} ${(it.entities||[]).join(' ')} ${(it.tech_tags||[]).join(' ')} ${it.source||''}`.toLowerCase();
+      const hay = `${it.title||''} ${it.bullet||''} ${it.brief||''} ${it.snippet||''} ${(it.entities||[]).join(' ')} ${(it.tech_tags||[]).join(' ')} ${it.source||''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -352,11 +431,15 @@ function renderList() {
     <div class="news-grid">
       ${byDate[d].map(it => {
         const checked = Boolean(basket[it.id]);
+        const displayBrief = buildDisplayBrief(it);
+        const headline = it.bullet || it.title || '';
+        const showOrigTitle = it.title && normCmp(it.title) !== normCmp(headline) && !displayBrief.includes(it.title);
+        const needClamp = displayBrief.length > 260;
         const safeJson = esc(JSON.stringify({
           id: it.id, title: it.title, bullet: it.bullet, link: it.link,
           source: it.source, published_date: it.published_date,
           category: it.category, category_name: it.category_name,
-          snippet: it.snippet || '', entities: it.entities || [], tech_tags: it.tech_tags || []
+          snippet: it.brief || it.snippet || '', entities: it.entities || [], tech_tags: it.tech_tags || []
         }));
         return `
           <div class="news-card ${checked ? 'selected' : ''}">
@@ -366,8 +449,18 @@ function renderList() {
                 <span class="cat-tag">${esc(it.category_name || '')}</span>
                 <span class="src-meta">${esc(it.source || '')} · ${esc((it.published_at || '').slice(11, 16) || it.published_date || '')}</span>
               </div>
-              <a class="news-title" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">${esc(it.bullet || it.title)}</a>
-              ${it.snippet ? `<p class="news-snippet">${esc(it.snippet.slice(0, 150))}${it.snippet.length > 150 ? '…' : ''}</p>` : ''}
+              <a class="news-title" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">${esc(headline)}</a>
+              <div class="news-brief-box">
+                ${showOrigTitle ? `<div class="news-orig-title">原文：${esc(it.title)}</div>` : ''}
+                <p class="news-snippet ${needClamp ? 'clamped' : ''}" id="brief_${esc(it.id)}">${esc(displayBrief)}</p>
+                <div class="brief-foot">
+                  <span class="brief-badge ${it.brief_ai ? '' : 'rule'}">${it.brief_ai ? '✨ AI 多行導讀' : '📝 內容簡述'}</span>
+                  <div class="brief-actions">
+                    ${needClamp ? `<button type="button" class="brief-toggle" onclick="toggleBriefExpand(this, '${esc(it.id)}')">展開完整簡述 ▾</button>` : ''}
+                    <a class="read-more-link" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">閱讀原文 ↗</a>
+                  </div>
+                </div>
+              </div>
               <div class="tag-row">
                 ${(it.tech_tags || []).map(t => `<span class="spec-tag">${esc(t)}</span>`).join('')}
                 ${(it.entities || []).slice(0, 4).map(e => `<span class="ent-tag">${esc(e)}</span>`).join('')}
