@@ -33,7 +33,7 @@ from impact_research_engine import (
     generate_impact_research_report,
     list_research_reports,
 )
-from optical_news_engine import SCHEDULE_SLOTS, crawl_and_merge_daily_news
+from optical_news_engine import SCHEDULE_SLOTS, crawl_and_merge_daily_news, enrich_single_news_deep_brief
 from optical_taxonomy import CATEGORIES
 from weekly_rollup_engine import sync_weekly_archive
 
@@ -201,6 +201,7 @@ def app(environ, start_response):
             archive = sync_weekly_archive(
                 force_finalize_last_week=force_weekly,
                 daily_items=daily.get("items") or [],
+                use_ai_obs=force_weekly,
             )
             _MEM_CACHE["daily"] = daily
             _MEM_CACHE["status"] = status
@@ -229,6 +230,23 @@ def app(environ, start_response):
             archive = sync_weekly_archive(force_finalize_last_week=True, daily_items=items)
             _MEM_CACHE["archive"] = archive
             return _json_response(start_response, {"ok": True, "archive": archive, "server_time": now_str()})
+        except Exception as e:
+            return _json_response(start_response, {"ok": False, "error": str(e)}, status="500 Internal Server Error")
+
+    # 4b. On-demand Single News Deep Brief (AI Google Search 查詢單則新聞全文重點)
+    if path in ("/api/news/deep-brief", "/api/news/deep-brief/") and method == "POST":
+        body = _read_json_body(environ)
+        nid = str(body.get("id") or "").strip()
+        try:
+            res = enrich_single_news_deep_brief(nid)
+            if res.get("ok") and res.get("item"):
+                cached_daily = _MEM_CACHE.get("daily")
+                if isinstance(cached_daily, dict) and isinstance(cached_daily.get("items"), list):
+                    for idx, it in enumerate(cached_daily["items"]):
+                        if it.get("id") == nid:
+                            cached_daily["items"][idx] = res["item"]
+                            break
+            return _json_response(start_response, res, status="200 OK" if res.get("ok") else "400 Bad Request")
         except Exception as e:
             return _json_response(start_response, {"ok": False, "error": str(e)}, status="500 Internal Server Error")
 

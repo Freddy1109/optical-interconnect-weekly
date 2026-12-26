@@ -218,6 +218,8 @@ def build_weekly_issue(
     week_id: str,
     status: str = "finalized",
     fallback_recent_if_empty: bool = False,
+    use_ai_obs: bool = True,
+    reuse_observations: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """針對指定週期 (start_d ~ end_d) 彙整出 Executive Summary 週報物件"""
     s_str = start_d.strftime("%Y-%m-%d")
@@ -257,8 +259,16 @@ def build_weekly_issue(
         })
 
     date_range = format_date_range(start_d, end_d)
-    ai_obs = _gemini_synthesize_observations(date_range, sections)
-    observations = ai_obs if ai_obs else _build_rule_observations(by_cat, window_items)
+    ai_obs = _gemini_synthesize_observations(date_range, sections) if use_ai_obs else None
+    if ai_obs:
+        observations = ai_obs
+        obs_engine = "gemini"
+    elif reuse_observations and len(reuse_observations) == 4:
+        observations = reuse_observations
+        obs_engine = "gemini-cached"
+    else:
+        observations = _build_rule_observations(by_cat, window_items)
+        obs_engine = "rule-synthesizer"
 
     return {
         "week_id": week_id,
@@ -273,13 +283,14 @@ def build_weekly_issue(
         "total_news_count": len(window_items),
         "sections": sections,
         "observations": observations,
-        "observation_engine": "gemini" if ai_obs else "rule-synthesizer",
+        "observation_engine": obs_engine,
     }
 
 
 def sync_weekly_archive(
     force_finalize_last_week: bool = False,
     daily_items: Optional[List[Dict[str, Any]]] = None,
+    use_ai_obs: bool = True,
 ) -> Dict[str, Any]:
     """
     更新每週一彙整週報檔案庫：
@@ -324,7 +335,9 @@ def sync_weekly_archive(
             )
             issues_by_id[prev_wid] = prev_issue
 
-    # 2. 即時更新本週進行中預覽
+    # 2. 即時更新本週進行中預覽（手動快刷時保留既有 AI 四維觀察，避免額外耗時逾時）
+    prev_preview = archive_doc.get("current_week_preview") or {}
+    reused_obs = prev_preview.get("observations") if prev_preview.get("week_id") == curr_wid else None
     curr_issue = build_weekly_issue(
         daily_items,
         curr_mon,
@@ -332,6 +345,8 @@ def sync_weekly_archive(
         curr_wid,
         status="in_progress",
         fallback_recent_if_empty=False,
+        use_ai_obs=use_ai_obs,
+        reuse_observations=reused_obs,
     )
 
     sorted_issues = sorted(issues_by_id.values(), key=lambda x: x.get("start_date", ""), reverse=True)[:52]

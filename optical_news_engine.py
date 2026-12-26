@@ -197,7 +197,10 @@ def _fetch_cnyes_optical(timeout: int = 8) -> List[Dict[str, Any]]:
                 title = _strip_html(row.get("title") or "")
                 summary = _strip_html(row.get("summary") or "")
                 content_txt = _strip_html(row.get("content") or "")
-                rich_snippet = summary if len(summary) >= 80 else (content_txt or summary)
+                if content_txt and len(content_txt) > len(summary) + 60:
+                    rich_snippet = f"{summary}\n{content_txt}" if summary and summary[:25] not in content_txt[:120] else content_txt
+                else:
+                    rich_snippet = summary or content_txt
                 nid = row.get("newsId")
                 if not title or not nid:
                     continue
@@ -218,7 +221,7 @@ def _fetch_cnyes_optical(timeout: int = 8) -> List[Dict[str, Any]]:
                     "id": _make_item_id(title, link),
                     "title": title,
                     "bullet": format_executive_bullet(title, rich_snippet, ents),
-                    "snippet": rich_snippet[:550],
+                    "snippet": rich_snippet[:900],
                     "link": link,
                     "source": "鉅亨網",
                     "lang": "zh-TW",
@@ -277,17 +280,7 @@ def _extract_gemini_text(res: Dict[str, Any]) -> str:
     return "".join(p.get("text", "") for p in parts if isinstance(p, dict) and p.get("text")).strip()
 
 
-def _gemini_polish_bullets(items: List[Dict[str, Any]], max_batches: int = 1, batch_size: int = 24) -> None:
-    """若環境變數設有 GEMINI_API_KEY，批次生成繁體中文『一句話重點 (bullet)』＋『3~4 行多行導讀簡述 (brief)』"""
-    api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
-    if not api_key or not items:
-        return
-
-    # 優先處理尚未具備 AI 多行簡述（brief_ai）的最新新聞
-    pending = [it for it in items if not it.get("brief_ai")]
-    if not pending:
-        return
-
+def _gemini_models_priority() -> List[str]:
     custom_model = (os.environ.get("GEMINI_MODEL") or "").strip()
     models: List[str] = []
     if custom_model:
@@ -295,87 +288,235 @@ def _gemini_polish_bullets(items: List[Dict[str, Any]], max_batches: int = 1, ba
     for m in ("gemini-flash-latest", "gemini-3-flash-preview", "gemini-3.1-flash-lite"):
         if m not in models:
             models.append(m)
+    return models
+
+
+def _call_gemini_batch_briefs(
+    api_key: str,
+    candidates: List[Dict[str, Any]],
+    use_search: bool = False,
+    timeout: int = 20,
+) -> int:
+    """呼叫 Gemini 3 批次生成結構化三段式多行導讀（內容重點 / 產業鏈影響 / 閱讀建議）"""
+    if not candidates:
+        return 0
+    prompt_rows = []
+    for it in candidates:
+        raw_snip = it.get("snippet", "")
+        clean_snip = "" if is_redundant_snippet(it.get("title", ""), raw_snip, it.get("source", "")) else raw_snip[:600]
+        prompt_rows.append({
+            "id": it["id"],
+            "cat": it.get("category_name", ""),
+            "source": it.get("source", ""),
+            "lang": it.get("lang", ""),
+            "date": it.get("published_date", ""),
+            "title": it.get("title", ""),
+            "snippet": clean_snip,
+            "entities": it.get("entities", [])[:5],
+            "tech_tags": it.get("tech_tags", [])[:5],
+        })
+
+    search_instruction = (
+        "你可以使用 Google Search 查詢這些新聞標題的實際報導細節（公司、產能、製程、金額、時程、關鍵引述），讓摘要具備具體事實與數據。\n"
+        if use_search
+        else ""
+    )
+
+    prompt = (
+        "你是資深光通訊與矽光子產業買方分析師。使用者希望在每日新聞清單一眼就看懂每則新聞的實質內容與閱讀價值，再決定要不要點進原文。\n"
+        f"{search_instruction}"
+        "請針對以下每則新聞，以台灣繁體中文輸出 JSON 物件，每個 id 對應兩個欄位：\n"
+        "1. bullet：18~42 字的一句話精煉標題（供每週一週報簡報使用）。\n"
+        "2. brief：約 210~310 字、固定分成『三個段落（用換行符號 \\n 分隔）』的高資訊密度導讀，格式嚴格如下：\n"
+        "📌 內容重點：（2~3 句，約 90~135 字。講清楚核心事件、背景脈絡、具體廠商與技術規格，若有內文摘要或查到的細節請保留關鍵數據與論點；同時點出文章屬性，例如外電實訊／技術專文／財報法說／美股估值評論／社群觀點。）\n"
+        "🔍 產業鏈影響：（1~2 句，約 65~95 字。具體點出這則動態對光通訊上中下游或台美中供應鏈的連動意涵，例如 AI 資料中心光互連、CW Laser／InP、FAU、800G／1.6T／3.2T、CPO／NPO 競爭格局，禁止寫空泛套話。）\n"
+        "⭐ 閱讀建議：【必看｜或 值得看｜或 參考｜或 略過｜】（1 句，約 35~65 字。直白告訴讀者值不值得點進原文、點進去能多看到什麼實質資訊；若只是估值評論或老生常談也請誠實標示『參考』或『略過』。）\n"
+        "嚴格規範：\n"
+        "- 禁止出現『適合關注...的投資人閱讀』這類空泛廢話。\n"
+        "- 絕不捏造未出現的具體財務數字、股價或未證實訂單。\n"
+        '- 請只輸出純 JSON 物件：{"<id>": {"bullet": "...", "brief": "..."}}\n'
+        "不要加 markdown 標記或額外說明。\n"
+        f"新聞清單：{json.dumps(prompt_rows, ensure_ascii=False)}"
+    )
+
+    gen_cfg: Dict[str, Any] = {
+        "temperature": 0.25,
+        "maxOutputTokens": 8192,
+    }
+    if not use_search:
+        gen_cfg["responseMimeType"] = "application/json"
+
+    req_payload: Dict[str, Any] = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": gen_cfg,
+    }
+    if use_search:
+        req_payload["tools"] = [{"google_search": {}}]
+
+    body = json.dumps(req_payload, ensure_ascii=False).encode("utf-8")
+    models = _gemini_models_priority()
+
+    for model_name in models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
+        try:
+            req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+                res = json.loads(resp.read().decode("utf-8"))
+            text = _extract_gemini_text(res)
+            text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+            m_obj = re.search(r"\{.*\}", text, re.DOTALL)
+            if m_obj:
+                text = m_obj.group(0)
+            mapping = json.loads(text)
+            if isinstance(mapping, dict):
+                by_id = {it["id"]: it for it in candidates}
+                updated_cnt = 0
+                for k, v in mapping.items():
+                    if k not in by_id:
+                        continue
+                    if isinstance(v, dict):
+                        b_txt = str(v.get("bullet") or "").strip()
+                        br_txt = str(v.get("brief") or "").strip()
+                        if len(b_txt) >= 8:
+                            by_id[k]["bullet"] = b_txt
+                            by_id[k]["ai_polished"] = True
+                        if len(br_txt) >= 60:
+                            by_id[k]["brief"] = br_txt
+                            by_id[k]["brief_ai"] = True
+                            by_id[k]["brief_version"] = 3 if use_search else 2
+                            if use_search:
+                                by_id[k]["brief_deep"] = True
+                            updated_cnt += 1
+                    elif isinstance(v, str) and len(v.strip()) >= 8:
+                        by_id[k]["bullet"] = v.strip()
+                        by_id[k]["ai_polished"] = True
+                if updated_cnt > 0:
+                    return updated_cnt
+        except Exception:
+            continue
+    return 0
+
+
+def _gemini_polish_bullets(
+    items: List[Dict[str, Any]],
+    max_batches: int = 1,
+    batch_size: int = 12,
+    grounded_top_n: int = 0,
+) -> None:
+    """批次生成結構化多行 AI 導讀（支援排程時對最新焦點啟用 Google Search 查證原文細節）"""
+    api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
+    if not api_key or not items:
+        return
+
+    # 1. 排程模式：先對最新未深度查證的焦點新聞進行 Google Search 實訊查證（每批 4 則）
+    if grounded_top_n > 0:
+        need_grounded = [it for it in items if int(it.get("brief_version") or 0) < 3][:grounded_top_n]
+        for idx in range(0, len(need_grounded), 4):
+            chunk = need_grounded[idx : idx + 4]
+            if not chunk:
+                break
+            _call_gemini_batch_briefs(api_key, chunk, use_search=True, timeout=28)
+
+    # 2. 其餘尚未升級至 v2 結構化三段式導讀的新聞，批次高速升級
+    pending = [it for it in items if int(it.get("brief_version") or 0) < 2]
+    if not pending:
+        return
 
     for b_idx in range(max_batches):
         candidates = pending[b_idx * batch_size : (b_idx + 1) * batch_size]
         if not candidates:
             break
-        prompt_rows = []
-        for it in candidates:
-            raw_snip = it.get("snippet", "")
-            clean_snip = "" if is_redundant_snippet(it.get("title", ""), raw_snip, it.get("source", "")) else raw_snip[:320]
-            prompt_rows.append({
-                "id": it["id"],
-                "cat": it.get("category_name", ""),
-                "source": it.get("source", ""),
-                "lang": it.get("lang", ""),
-                "title": it.get("title", ""),
-                "snippet": clean_snip,
-                "entities": it.get("entities", [])[:4],
-                "tech_tags": it.get("tech_tags", [])[:4],
-            })
-
-        prompt = (
-            "你是資深光通訊與矽光子產業研究分析師。請針對以下每則新聞，以台灣繁體中文輸出兩個欄位：\n"
-            "1. bullet：18~42 字的一句話精煉標題（供每週一 Executive Summary 簡報使用，保留關鍵廠商／規格／金額／時程，去除媒體冗詞）。\n"
-            "2. brief：115~185 字的 3~4 句內容簡述（供使用者在每日新聞清單快速判斷『這篇值不值得點進去讀』）。\n"
-            "   brief 撰寫要求：\n"
-            "   - 第一～二句：清楚說明這則新聞或文章的核心主題、事件脈絡、涉及的關鍵廠商與光通訊技術規格（若是英文或簡體來源，請自然轉寫成流暢繁中，並可註明文章類型如『外電報導』、『估值評論』、『技術專文』、『法說／盤面消息』）。\n"
-            "   - 第三～四句：點出這則內容對光通訊供應鏈（如 AI 資料中心需求、CW Laser／InP、FAU、800G／1.6T／CPO 演進或台美中競爭格局）的觀察重點，以及適合哪類關注點點閱。\n"
-            "   - 嚴格誠實：絕不捏造標題與摘要中沒有的具體金額、股價、營收數字或未經證實之訂單；若資訊僅來自標題，清楚拆解文章主旨與產業脈絡即可。\n"
-            "請只輸出純 JSON 物件，格式嚴格為：\n"
-            '{"<id>": {"bullet": "...", "brief": "..."}}\n'
-            "不要加任何 markdown 標記或額外說明。\n"
-            f"新聞清單：{json.dumps(prompt_rows, ensure_ascii=False)}"
-        )
-        body = json.dumps({
-            "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {
-                "temperature": 0.25,
-                "maxOutputTokens": 8192,
-                "responseMimeType": "application/json",
-            },
-        }).encode("utf-8")
-
-        batch_ok = False
-        for model_name in models:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
-            try:
-                req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
-                with urllib.request.urlopen(req, timeout=22, context=SSL_CTX) as resp:
-                    res = json.loads(resp.read().decode("utf-8"))
-                text = _extract_gemini_text(res)
-                text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
-                m_obj = re.search(r"\{.*\}", text, re.DOTALL)
-                if m_obj:
-                    text = m_obj.group(0)
-                mapping = json.loads(text)
-                if isinstance(mapping, dict):
-                    by_id = {it["id"]: it for it in candidates}
-                    updated_cnt = 0
-                    for k, v in mapping.items():
-                        if k not in by_id:
-                            continue
-                        if isinstance(v, dict):
-                            b_txt = str(v.get("bullet") or "").strip()
-                            br_txt = str(v.get("brief") or "").strip()
-                            if len(b_txt) >= 8:
-                                by_id[k]["bullet"] = b_txt
-                                by_id[k]["ai_polished"] = True
-                            if len(br_txt) >= 35:
-                                by_id[k]["brief"] = br_txt
-                                by_id[k]["brief_ai"] = True
-                                updated_cnt += 1
-                        elif isinstance(v, str) and len(v.strip()) >= 8:
-                            by_id[k]["bullet"] = v.strip()
-                            by_id[k]["ai_polished"] = True
-                    if updated_cnt > 0:
-                        batch_ok = True
-                        break
-            except Exception:
-                continue
-        if not batch_ok:
+        ok_cnt = _call_gemini_batch_briefs(api_key, candidates, use_search=False, timeout=18)
+        if ok_cnt <= 0:
             break
+
+
+def enrich_single_news_deep_brief(news_id: str) -> Dict[str, Any]:
+    """針對單一新聞即時透過原文抓取＋Gemini Google Search 產出深度全文導讀並寫回雲端庫"""
+    api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
+    if not api_key:
+        return {"ok": False, "error": "雲端尚未設定 GEMINI_API_KEY，無法執行 AI 全文查證"}
+    if not news_id:
+        return {"ok": False, "error": "缺少新聞 ID"}
+
+    daily_doc = load_store("daily_news.json", REDIS_KEY_DAILY, default={"items": []})
+    items: List[Dict[str, Any]] = list(daily_doc.get("items") or [])
+    target: Optional[Dict[str, Any]] = None
+    for it in items:
+        if it.get("id") == news_id:
+            target = it
+            break
+    if not target:
+        return {"ok": False, "error": "找不到指定新聞"}
+
+    # 若非 Google News 加密連結，順便即時嘗試抓原文段落補充給 Gemini
+    article_excerpt = ""
+    link = str(target.get("link") or "")
+    if link.startswith("http") and "news.google.com" not in link:
+        try:
+            from impact_research_engine import fetch_article_from_url
+            art = fetch_article_from_url(link, timeout=7)
+            article_excerpt = (art.get("body_excerpt") or art.get("snippet") or "")[:1800]
+        except Exception:
+            pass
+
+    raw_snip = target.get("snippet") or ""
+    clean_snip = "" if is_redundant_snippet(target.get("title", ""), raw_snip, target.get("source", "")) else raw_snip[:800]
+
+    prompt = (
+        "你是資深光通訊與矽光子產業買方研究員。請使用 Google Search 查證這篇新聞的實際報導內容（公司動作、具體數據、規格、時程、原話重點），"
+        "並用台灣繁體中文寫出約 280~420 字的『深度閱讀前導摘要』，讓讀者不點開原文也能掌握 80% 實質資訊，並明確判斷值不值得點進原文。\n"
+        f"- 新聞標題：{target.get('title', '')}\n"
+        f"- 媒體來源：{target.get('source', '')}\n"
+        f"- 發布日期：{target.get('published_date', '')}\n"
+        f"- 產業類別：{target.get('category_name', '')}\n"
+        f"- 既有摘要：{clean_snip or '（RSS 僅提供標題，請主動搜尋查證原文重點）'}\n"
+        f"- 原文擷取：{article_excerpt or '（無，請以搜尋結果為主）'}\n\n"
+        "請嚴格依照以下 4 個段落格式輸出純文字（不要加 markdown 標題符號或程式碼區塊，每段換行）：\n"
+        "📌 報導核心與數據：（3~4 句，列出這篇報導實際提到的具體數據、廠商動作、技術規格、產品時程或核心論點；若為評論文章請直白列出作者的主要論據）\n"
+        "🧩 背景與技術脈絡：（1~2 句，補充這件事為何重要，對應 800G／1.6T／3.2T、CPO／NPO、CW Laser、FAU 或晶圓製程的哪個關鍵節點）\n"
+        "🔍 供應鏈影響對象：（1~2 句，點名受惠或承壓的台廠／美廠／中廠供應鏈環節，例如聯亞、光聖、上詮、波若威、華星光、Lumentum、Coherent、天孚、中際旭創等）\n"
+        "⭐ 閱讀建議：【必看｜或 值得看｜或 參考｜或 略過｜】（1 句直白結論：值不值得點原文，原文還多了哪些圖表／細節）\n"
+        "規則：絕不捏造查無實據的數字；若搜尋不到原文全文，請誠實標註『依公開標題與產業背景整理』。"
+    )
+
+    req_payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "tools": [{"google_search": {}}],
+        "generationConfig": {"temperature": 0.2, "maxOutputTokens": 2048},
+    }
+    body = json.dumps(req_payload, ensure_ascii=False).encode("utf-8")
+
+    deep_text = ""
+    used_model = ""
+    for model_name in _gemini_models_priority():
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
+        try:
+            req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=24, context=SSL_CTX) as resp:
+                res = json.loads(resp.read().decode("utf-8"))
+            txt = _extract_gemini_text(res)
+            txt = re.sub(r"^```[a-zA-Z]*\s*|\s*```$", "", txt.strip()).strip()
+            if len(txt) >= 80:
+                deep_text = txt
+                used_model = model_name
+                break
+        except Exception:
+            continue
+
+    if not deep_text:
+        return {"ok": False, "error": "AI 查詢全文逾時或暫時無法取得結果，請稍後再試"}
+
+    target["brief"] = deep_text
+    target["brief_ai"] = True
+    target["brief_deep"] = True
+    target["brief_version"] = 3
+    target["brief_model"] = used_model
+    target["brief_updated_at"] = now_str()
+
+    daily_doc["items"] = items
+    save_store("daily_news.json", REDIS_KEY_DAILY, daily_doc)
+    return {"ok": True, "item": target, "model": used_model}
 
 
 def infer_schedule_slot(trigger: str = "manual") -> str:
@@ -404,9 +545,10 @@ def crawl_and_merge_daily_news(
     existing_items: List[Dict[str, Any]] = list(existing_doc.get("items") or [])
 
     fetched: List[Dict[str, Any]] = []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
-        futs = [ex.submit(_fetch_google_news_rss, qcfg) for qcfg in RSS_QUERIES]
-        futs.append(ex.submit(_fetch_cnyes_optical))
+    req_timeout = 6 if trigger == "manual" else 10
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+        futs = [ex.submit(_fetch_google_news_rss, qcfg, req_timeout) for qcfg in RSS_QUERIES]
+        futs.append(ex.submit(_fetch_cnyes_optical, req_timeout))
         for f in concurrent.futures.as_completed(futs):
             try:
                 fetched.extend(f.result() or [])
@@ -430,11 +572,11 @@ def crawl_and_merge_daily_news(
 
     # 先放既存條目（保留已被 AI 精煉過的 bullet），若有更新資訊則不重複
     pool = existing_items + fetched
-    # 為了讓已生成 AI 多行簡述／精煉標題或繁中版本優先，依 (published_at, brief_ai, ai_polished, lang, relevance) 排序
+    # 為了讓已升級深度導讀／v2 多行導讀／精煉標題或繁中版本優先保留
     pool.sort(
         key=lambda x: (
             x.get("published_at", ""),
-            1 if x.get("brief_ai") else 0,
+            int(x.get("brief_version") or (1 if x.get("brief_ai") else 0)),
             1 if x.get("ai_polished") else 0,
             2 if x.get("lang") == "zh-TW" else (1 if x.get("lang") == "zh-CN" else 0),
             x.get("relevance", 0),
@@ -458,9 +600,12 @@ def crawl_and_merge_daily_news(
     merged = merged[:600]
 
     if polish_with_ai:
-        # 手動更新（Vercel 60s 限制）跑 1 批 24 則保持秒回；排程／CLI 跑 2 批共 48 則加速補齊歷史簡述
-        batches = 1 if trigger == "manual" else 2
-        _gemini_polish_bullets(merged, max_batches=batches, batch_size=24)
+        if trigger == "manual":
+            # 手動更新（Vercel 60s 限制）跑 1 批 12 則三段式結構化導讀，確保 15 秒內穩健完成不逾時
+            _gemini_polish_bullets(merged, max_batches=1, batch_size=12, grounded_top_n=0)
+        else:
+            # 排程／CLI（GitHub Actions 充裕時間）對最新 8 則做 Google Search 實訊查證，再批次補齊 60 則三段式導讀
+            _gemini_polish_bullets(merged, max_batches=4, batch_size=15, grounded_top_n=8)
 
     # 統計各類別篇數
     by_cat_counts = {cid: 0 for cid in CATEGORY_ORDER}

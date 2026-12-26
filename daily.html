@@ -128,33 +128,51 @@
   }
   .news-title:hover { color: var(--blue-accent); text-decoration: underline; }
   .news-brief-box {
-    margin: 8px 0 0; padding: 9px 12px;
-    background: #f8fafd; border-left: 3px solid #93c5fd; border-radius: 0 9px 9px 0;
+    margin: 9px 0 0; padding: 10px 13px;
+    background: #f8fafd; border-left: 3.5px solid #60a5fa; border-radius: 0 10px 10px 0;
   }
+  .news-brief-box.deep { background: #f2f8ff; border-left-color: #1d4ed8; }
   .news-orig-title {
-    font-size: 11.5px; color: #64748b; margin: 0 0 5px; line-height: 1.4;
+    font-size: 11.5px; color: #64748b; margin: 0 0 7px; line-height: 1.42;
+    word-break: break-word; padding-bottom: 5px; border-bottom: 1px dashed #dbe5f4;
+  }
+  .brief-lines { display: flex; flex-direction: column; gap: 6px; }
+  .brief-line {
+    margin: 0; font-size: 13.2px; color: #273449; line-height: 1.66;
     word-break: break-word;
   }
-  .news-snippet {
-    margin: 0; font-size: 13px; color: #334155; line-height: 1.68;
-    white-space: pre-line; word-break: break-word;
-  }
-  .news-snippet.clamped {
-    display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
-  }
+  .brief-line strong.bl-lbl { color: #0f2b5b; font-weight: 800; }
+  .brief-lines.clamped .brief-line:nth-child(n+4) { display: none; }
   .brief-foot {
-    margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    margin-top: 8px; padding-top: 6px; border-top: 1px solid #e6eef9;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
   }
+  .brief-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .brief-badge {
-    font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
     background: #e0f2fe; color: #0369a1;
   }
+  .brief-badge.deep { background: #dbeafe; color: #1d4ed8; }
   .brief-badge.rule { background: #f1f5f9; color: #475569; }
-  .brief-actions { display: flex; align-items: center; gap: 10px; }
+  .worth-pill {
+    font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  }
+  .worth-must { background: #fee2e2; color: #b91c1c; }
+  .worth-good { background: #dcfce7; color: #15803d; }
+  .worth-ref { background: #fef3c7; color: #92400e; }
+  .worth-skip { background: #f1f5f9; color: #64748b; }
+  .brief-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .brief-toggle {
     background: none; border: none; padding: 0; cursor: pointer;
     font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--blue-accent);
   }
+  .deep-btn {
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+    border-radius: 999px; padding: 3px 10px; cursor: pointer;
+    font-family: inherit; font-size: 11.5px; font-weight: 700;
+  }
+  .deep-btn:hover { background: #dbeafe; }
+  .deep-btn:disabled { opacity: 0.65; cursor: wait; }
   .read-more-link {
     font-size: 11.5px; font-weight: 700; color: var(--navy); text-decoration: none;
   }
@@ -343,7 +361,7 @@ function setCat(cid) {
 }
 
 function normCmp(s) {
-  return String(s || '').toLowerCase().replace(/[\s\W_]+/g, '');
+  return String(s || '').toLowerCase().replace(/[^\u4e00-\u9fffA-Za-z0-9]+/g, '');
 }
 function isRedundantSnippet(it) {
   const sn = (it.snippet || '').trim();
@@ -361,32 +379,73 @@ function buildDisplayBrief(it) {
   const parts = [];
   if (!isRedundantSnippet(it)) {
     const sn = (it.snippet || '').trim();
-    parts.push(sn.length > 360 ? sn.slice(0, 360) + '…' : sn);
+    parts.push('📌 內容摘要：' + (sn.length > 420 ? sn.slice(0, 420) + '…' : sn));
   } else {
     const langTag = (it.lang || '').startsWith('en') ? '英文報導' : ((it.lang || '') === 'zh-CN' ? '簡中報導' : '新聞報導');
-    parts.push(`【${it.source || '來源'}${langTag}】聚焦光通訊「${it.category_name || '產業'}」動態，原文標題為「${it.title || ''}」。`);
+    parts.push(`📌 報導脈絡：【${it.source || '來源'}${langTag}】聚焦光通訊「${it.category_name || '產業'}」環節動態，原文標題為「${it.title || ''}」。`);
   }
   if ((it.entities || []).length) {
-    parts.push(`涉及關鍵廠商：${it.entities.slice(0, 4).join('、')}。`);
+    parts.push(`🔍 涉及廠商：${it.entities.slice(0, 5).join('、')}。`);
   }
   if ((it.tech_tags || []).length) {
-    parts.push(`相關技術規格：${it.tech_tags.slice(0, 4).join('、')}。`);
+    parts.push(`🧩 相關規格：${it.tech_tags.slice(0, 5).join('、')}。`);
   }
   if ((it.metrics || []).length) {
-    parts.push(`文內關鍵數據／時程：${it.metrics.slice(0, 4).join('、')}。`);
+    parts.push(`📊 關鍵數據／時程：${it.metrics.slice(0, 5).join('、')}。`);
   }
   return parts.join('\n');
 }
+function extractWorthBadge(text) {
+  if (!text) return '';
+  if (/【\s*必看/.test(text)) return '<span class="worth-pill worth-must">🔥 必看</span>';
+  if (/【\s*值得看/.test(text)) return '<span class="worth-pill worth-good">👍 值得看</span>';
+  if (/【\s*參考/.test(text)) return '<span class="worth-pill worth-ref">📌 參考</span>';
+  if (/【\s*略過/.test(text)) return '<span class="worth-pill worth-skip">⚡ 快訊即可</span>';
+  return '';
+}
+function renderBriefLinesHtml(text) {
+  const lines = String(text || '').split(/\n+/).map(x => x.trim()).filter(Boolean);
+  return lines.map(line => {
+    const m = line.match(/^((?:📌|🔍|🧩|📊|⭐)\s*[^：:]{2,12}[：:])\s*(.*)$/);
+    if (m) {
+      return `<p class="brief-line"><strong class="bl-lbl">${esc(m[1])}</strong> ${esc(m[2])}</p>`;
+    }
+    return `<p class="brief-line">${esc(line)}</p>`;
+  }).join('');
+}
 function toggleBriefExpand(btn, id) {
-  const p = document.getElementById('brief_' + id);
-  if (!p) return;
-  const expanded = !p.classList.contains('clamped');
+  const box = document.getElementById('brief_' + id);
+  if (!box) return;
+  const expanded = !box.classList.contains('clamped');
   if (expanded) {
-    p.classList.add('clamped');
+    box.classList.add('clamped');
     btn.textContent = '展開完整簡述 ▾';
   } else {
-    p.classList.remove('clamped');
+    box.classList.remove('clamped');
     btn.textContent = '收合簡述 ▴';
+  }
+}
+async function fetchDeepBrief(btn, newsId) {
+  btn.disabled = true;
+  const origTxt = btn.textContent;
+  btn.textContent = '⏳ AI 查詢原文重點中…';
+  try {
+    const resp = await fetch('/api/news/deep-brief', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ id: newsId }),
+    });
+    const data = await resp.json();
+    if (!data.ok || !data.item) throw new Error(data.error || '查詢失敗');
+    const items = (APP_DATA && APP_DATA.daily && APP_DATA.daily.items) || [];
+    const idx = items.findIndex(x => x.id === newsId);
+    if (idx >= 0) items[idx] = data.item;
+    renderList();
+    showToast('✅ 已完成 AI 原文重點查證並同步儲存！', 3400);
+  } catch (e) {
+    btn.disabled = false;
+    btn.textContent = origTxt;
+    showToast('❌ 全文重點查詢失敗：' + e.message, 4200);
   }
 }
 
@@ -434,7 +493,12 @@ function renderList() {
         const displayBrief = buildDisplayBrief(it);
         const headline = it.bullet || it.title || '';
         const showOrigTitle = it.title && normCmp(it.title) !== normCmp(headline) && !displayBrief.includes(it.title);
-        const needClamp = displayBrief.length > 260;
+        const lineCount = displayBrief.split(/\n+/).filter(Boolean).length;
+        const needClamp = displayBrief.length > 560 && lineCount > 4;
+        const worthBadge = extractWorthBadge(displayBrief);
+        const isDeep = Boolean(it.brief_deep || (it.brief_version || 0) >= 3);
+        const badgeClass = isDeep ? 'deep' : (it.brief_ai ? '' : 'rule');
+        const badgeText = isDeep ? '🔎 AI 全文查證摘要' : (it.brief_ai ? '✨ AI 多行導讀' : '📝 內容簡述');
         const safeJson = esc(JSON.stringify({
           id: it.id, title: it.title, bullet: it.bullet, link: it.link,
           source: it.source, published_date: it.published_date,
@@ -450,13 +514,17 @@ function renderList() {
                 <span class="src-meta">${esc(it.source || '')} · ${esc((it.published_at || '').slice(11, 16) || it.published_date || '')}</span>
               </div>
               <a class="news-title" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">${esc(headline)}</a>
-              <div class="news-brief-box">
+              <div class="news-brief-box ${isDeep ? 'deep' : ''}">
                 ${showOrigTitle ? `<div class="news-orig-title">原文：${esc(it.title)}</div>` : ''}
-                <p class="news-snippet ${needClamp ? 'clamped' : ''}" id="brief_${esc(it.id)}">${esc(displayBrief)}</p>
+                <div class="brief-lines ${needClamp ? 'clamped' : ''}" id="brief_${esc(it.id)}">${renderBriefLinesHtml(displayBrief)}</div>
                 <div class="brief-foot">
-                  <span class="brief-badge ${it.brief_ai ? '' : 'rule'}">${it.brief_ai ? '✨ AI 多行導讀' : '📝 內容簡述'}</span>
+                  <div class="brief-badges">
+                    <span class="brief-badge ${badgeClass}">${badgeText}</span>
+                    ${worthBadge}
+                  </div>
                   <div class="brief-actions">
                     ${needClamp ? `<button type="button" class="brief-toggle" onclick="toggleBriefExpand(this, '${esc(it.id)}')">展開完整簡述 ▾</button>` : ''}
+                    ${!isDeep ? `<button type="button" class="deep-btn" onclick="fetchDeepBrief(this, '${esc(it.id)}')">🔎 AI 查全文重點</button>` : ''}
                     <a class="read-more-link" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">閱讀原文 ↗</a>
                   </div>
                 </div>
@@ -486,14 +554,20 @@ async function triggerManualRefresh() {
   btn.disabled = true; btn.textContent = '⏳ 即時更新中…';
   try {
     const resp = await fetch('/api/refresh', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
-    const data = await resp.json();
-    if (!data.ok) throw new Error(data.error || '更新失敗');
+    const rawText = await resp.text();
+    let data = null;
+    try { data = JSON.parse(rawText); } catch {}
+    if (!resp.ok || !data || !data.ok) {
+      // 若雲端背景已寫入但回應逾時，自動重抓一次最新資料確認
+      await loadData();
+      throw new Error((data && data.error) || `伺服器回應逾時 (HTTP ${resp.status})，已為您重整最新資料`);
+    }
     APP_DATA = data;
     renderHeaderAndCats();
     renderList();
     showToast(`✅ 更新完成！新增 ${(data.daily && data.daily.new_added_count) || 0} 則新聞`, 3800);
   } catch (e) {
-    showToast('❌ 更新失敗：' + e.message, 4500);
+    showToast('⚠️ ' + e.message, 4500);
   } finally {
     btn.disabled = false; btn.textContent = '🔄 立即手動更新';
   }
