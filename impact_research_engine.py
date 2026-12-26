@@ -24,6 +24,7 @@ import os
 import re
 import ssl
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
@@ -649,18 +650,26 @@ def _gemini_generate_report(
 }}
 company_impact_matrix 請提供 8–12 家最關鍵之台灣與國際代表廠商。"""
 
-    # 策略階梯：先嘗試 Gemini 2.5 Flash / 2.0 Flash + Google Search 即時聯網查證，失敗再降級純 JSON 模式
+    # 策略階梯：先嘗試 Gemini 2.5 Flash + Google Search 即時聯網查證，控制 thinkingBudget 與 maxOutputTokens 確保快又完整
     attempts = [
-        ("gemini-2.5-flash", True, 42),
-        ("gemini-2.0-flash", True, 34),
-        ("gemini-2.5-flash", False, 30),
-        ("gemini-2.0-flash", False, 25),
+        ("gemini-2.5-flash", True, 38, {"thinkingBudget": 1024}),
+        ("gemini-2.5-flash", False, 24, {"thinkingBudget": 512}),
+        ("gemini-2.5-flash-lite", True, 24, None),
+        ("gemini-2.0-flash", True, 24, None),
+        ("gemini-2.0-flash", False, 18, None),
     ]
-    for model_name, use_search, timeout_sec in attempts:
+    errors: List[str] = []
+    for model_name, use_search, timeout_sec, think_cfg in attempts:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
+        gen_cfg: Dict[str, Any] = {
+            "temperature": 0.25,
+            "maxOutputTokens": 8192,
+        }
+        if think_cfg is not None:
+            gen_cfg["thinkingConfig"] = think_cfg
         req_payload: Dict[str, Any] = {
             "contents": [{"parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.25},
+            "generationConfig": gen_cfg,
         }
         if use_search:
             req_payload["tools"] = [{"google_search": {}}]
@@ -673,16 +682,81 @@ company_impact_matrix 請提供 8–12 家最關鍵之台灣與國際代表廠�
             with urllib.request.urlopen(req, timeout=timeout_sec, context=SSL_CTX) as resp:
                 res = json.loads(resp.read().decode("utf-8"))
             parts = ((res.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
-            text = "\n".join(str(p.get("text") or "") for p in parts if isinstance(p, dict)).strip()
+            # 排除 thought 段落，僅取正式回覆 text
+            text = "\n".join(
+                str(p.get("text") or "")
+                for p in parts
+                if isinstance(p, dict) and not p.get("thought")
+            ).strip()
             parsed = _extract_json_object(text)
             if isinstance(parsed, dict) and parsed.get("report_title") and isinstance(parsed.get("six_layer_impact"), list) and len(parsed["six_layer_impact"]) >= 4:
                 parsed["engine"] = f"{model_name}-grounded" if use_search else model_name
                 if use_search:
                     parsed["grounded_refs"] = _extract_grounding_refs(res)
                 return parsed
-        except Exception:
-            continue
-    return None
+            errors.append(f"{model_name}(search={use_search}): invalid_json_len={len(text)}")
+        except urllib.error.HTTPError as he:
+            try:
+                err_body = he.read(300).decode("utf-8", errors="replace")
+            except Exception:
+                err_body = ""
+            errors.append(f"{model_name}(search={use_search}): HTTP {he.code} {err_body[:160]}")
+        except Exception as e:
+            errors.append(f"{model_name}(search={use_search}): {type(e).__name__}: {str(e)[:120]}")
+    return {"_gemini_errors": errors}
+
+
+def diagnose_gemini_and_store() -> Dict[str, Any]:
+    """安全診斷端點：回報可用 Gemini 模型、連通測試狀態與本機／雲端報告數（絕不暴露 API Key）"""
+    from cloud_store import DATA_DIR, load_cloud_json, load_local_json
+
+    api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
+    local_rpts = load_local_json("research_reports.json", default={}) or {}
+    cloud_rpts = load_cloud_json(REDIS_KEY_REPORTS) or {}
+    out: Dict[str, Any] = {
+        "has_gemini_key": bool(api_key),
+        "key_len": len(api_key),
+        "data_dir_exists": os.path.isdir(DATA_DIR),
+        "local_report_ids": [r.get("id") for r in (local_rpts.get("reports") or []) if isinstance(r, dict)],
+        "cloud_report_ids": [r.get("id") for r in (cloud_rpts.get("reports") or []) if isinstance(r, dict)],
+        "cloud_deleted_ids": cloud_rpts.get("deleted_ids") or [],
+        "models_sample": [],
+        "ping_result": None,
+    }
+    if not api_key:
+        return out
+    try:
+        m_url = f"https://generativelanguage.googleapis.com/v1beta/models?key={urllib.parse.quote(api_key)}"
+        with urllib.request.urlopen(urllib.request.Request(m_url), timeout=10, context=SSL_CTX) as resp:
+            mdata = json.loads(resp.read().decode("utf-8"))
+        out["models_sample"] = [
+            m.get("name", "").replace("models/", "")
+            for m in (mdata.get("models") or [])
+            if "flash" in (m.get("name") or "").lower()
+        ][:12]
+    except urllib.error.HTTPError as he:
+        out["models_error"] = f"HTTP {he.code}: {he.read(240).decode('utf-8', errors='replace')}"
+    except Exception as e:
+        out["models_error"] = f"{type(e).__name__}: {e}"
+
+    for test_model in ("gemini-2.5-flash", "gemini-2.0-flash"):
+        p_url = f"https://generativelanguage.googleapis.com/v1beta/models/{test_model}:generateContent?key={urllib.parse.quote(api_key)}"
+        payload = json.dumps({
+            "contents": [{"parts": [{"text": "Reply with OK"}]}],
+            "generationConfig": {"maxOutputTokens": 16},
+        }).encode("utf-8")
+        try:
+            req = urllib.request.Request(p_url, data=payload, method="POST", headers={"Content-Type": "application/json"})
+            with urllib.request.urlopen(req, timeout=12, context=SSL_CTX) as resp:
+                pdata = json.loads(resp.read().decode("utf-8"))
+            txt = (((pdata.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0].get("text", "")
+            out["ping_result"] = {"model": test_model, "ok": True, "reply": txt[:40]}
+            break
+        except urllib.error.HTTPError as he:
+            out["ping_result"] = {"model": test_model, "ok": False, "error": f"HTTP {he.code}: {he.read(240).decode('utf-8', errors='replace')}"}
+        except Exception as e:
+            out["ping_result"] = {"model": test_model, "ok": False, "error": f"{type(e).__name__}: {e}"}
+    return out
 
 
 def _build_antigravity_prompt(
@@ -744,7 +818,13 @@ def generate_impact_research_report(payload: Dict[str, Any]) -> Dict[str, Any]:
         return {"ok": False, "error": "無法解析輸入的新聞 ID 或連結，請確認後重試。"}
 
     ai_report = _gemini_generate_report(sources, focus_question, user_notes)
+    gemini_errors: List[str] = []
+    if isinstance(ai_report, dict) and "_gemini_errors" in ai_report:
+        gemini_errors = ai_report.get("_gemini_errors") or []
+        ai_report = None
     analysis = ai_report if ai_report else _build_rule_based_report(sources, focus_question, user_notes)
+    if gemini_errors:
+        analysis["ai_fallback_errors"] = gemini_errors[:5]
 
     ts_compact = now_taipei().strftime("%Y%m%d-%H%M%S")
     rid = f"opt_rpt_{ts_compact}_{hashlib.sha1((analysis['report_title'] + ts_compact).encode('utf-8')).hexdigest()[:6]}"

@@ -29,6 +29,7 @@ from cloud_store import (
 )
 from impact_research_engine import (
     delete_research_report,
+    diagnose_gemini_and_store,
     generate_impact_research_report,
     list_research_reports,
 )
@@ -265,8 +266,11 @@ def app(environ, start_response):
         res = delete_research_report(rid)
         return _json_response(start_response, res, status="200 OK" if res.get("ok") else "400 Bad Request")
 
-    # 6. Health check
+    # 6. Health & Safe Gemini Diagnostic
     if path in ("/api/health", "/api/health/"):
-        return _json_response(start_response, {"ok": True, "server_time": now_str(), "cloud_redis": has_cloud_redis()})
+        return _json_response(start_response, {"ok": True, "server_time": now_str(), "cloud_redis": has_cloud_redis(), "has_gemini_key": bool((os.environ.get("GEMINI_API_KEY") or "").strip())})
+
+    if path in ("/api/gemini-diag", "/api/gemini-diag/"):
+        return _json_response(start_response, diagnose_gemini_and_store())
 
     return _json_response(start_response, {"ok": False, "error": f"Unknown route: {path}"}, status="404 Not Found")
