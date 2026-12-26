@@ -1,19 +1,19 @@
 {
   "ok": true,
-  "updated_at": "2026-12-26 11:34:37",
-  "last_trigger": "12:00",
-  "last_slot": "12:00",
-  "fetched_raw_count": 171,
-  "new_added_count": 48,
-  "total_count": 136,
-  "today_count": 2,
+  "updated_at": "2026-12-26 18:51:11",
+  "last_trigger": "18:00",
+  "last_slot": "18:00",
+  "fetched_raw_count": 161,
+  "new_added_count": 9,
+  "total_count": 144,
+  "today_count": 5,
   "category_counts": {
-    "end_customer": 10,
-    "active": 29,
-    "passive": 28,
-    "module": 40,
+    "end_customer": 11,
+    "active": 30,
+    "passive": 30,
+    "module": 43,
     "testing": 19,
-    "market": 10
+    "market": 11
   },
   "categories": [
     {
@@ -357,6 +357,55 @@
   ],
   "items": [
     {
+      "id": "opt_d2944ad97220",
+      "title": "工業富聯鄭弘孟：2027年聚焦「3S」策略 強化四大核心競爭力",
+      "bullet": "工業富聯 2027 年聚焦 3S 策略，布局 AI 雲端、高速網路與光通訊核心競爭力。",
+      "snippet": "鄭弘孟稱工業富聯2027年聚焦3S策略：速度、規模與永續，強化四大核心競爭力。 公司2026年在業績、技術創新、全球布局與智能製造均有突破，AI業務帶動跨越式成長。 各事業群將布局AI雲端、高速網路、光通訊、低軌衛星及智慧製造，深化全球協同。",
+      "link": "https://news.cnyes.com/news/id/6705393",
+      "source": "鉅亨網",
+      "lang": "zh-TW",
+      "category": "end_customer",
+      "category_name": "終端客戶",
+      "published_at": "2026-12-26 14:30:05",
+      "published_date": "2026-12-26",
+      "collected_at": "2026-12-26 18:50:51",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [],
+      "metrics": [
+        "2027年",
+        "2026年"
+      ],
+      "relevance": 3,
+      "ai_polished": true
+    },
+    {
+      "id": "opt_254de51c82ce",
+      "title": "Corning Hasn't Raised Its Dividend Since 2023. Here's What I Expect in 2027.",
+      "bullet": "康寧（Corning）自 2023 年未調升股利，市場預期 2027 年股利政策將迎來變動。",
+      "snippet": "Corning Hasn't Raised Its Dividend Since 2023. Here's What I Expect in 2027. Nasdaq",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNck5wSHJVUlFXc1BpMmp1MUgtc19QellsS0VTQ28wb1pYWW5ORllTbV80Tk5mY1RzZjB1MVdNTVdnREg2X2U1UUotSnVDLW84NGdJbTdPb0x1b2R0bFNWbXhxUkdqWGNwajY4ZXRFNGNOQXJzQTFoMDNUTW9FcHNlRGJ2bjF0QTNGRXRwUWt0a0NIamx3bXZiTzhaZw?oc=5",
+      "source": "Nasdaq",
+      "lang": "en-US",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-26 12:12:00",
+      "published_date": "2026-12-26",
+      "collected_at": "2026-12-26 18:50:51",
+      "entities": [
+        "Corning 康寧"
+      ],
+      "tickers": [
+        "GLW (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "2027"
+      ],
+      "relevance": 3,
+      "ai_polished": true
+    },
+    {
       "id": "opt_3aeb6b87997b",
       "title": "Corning (GLW) Following AI Fiber Deals Looks Undervalued But Not Cheap",
       "bullet": "Corning 受惠 AI 基礎建設需求，光纖業務持續擴張。",
@@ -376,6 +425,28 @@
         "GLW (US)"
       ],
       "tech_tags": [],
+      "metrics": [],
+      "relevance": 3,
+      "ai_polished": true
+    },
+    {
+      "id": "opt_08f8bab8c897",
+      "title": "AI后道设备龙头---被低估的cpo设备龙头--ASMPT",
+      "bullet": "ASMPT 作為 AI 後段設備龍頭，其在 CPO 設備領域的領先地位與價值受市場關注。",
+      "snippet": "AI后道设备龙头---被低估的cpo设备龙头--ASMPT 雪球",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBGdmQzT0FaNUJtbm5nU1pPeWZjalpNa2xxTXBqTmFTX2ZodTcwVjFPNk5KT1JxYnE1YWlCdXJZNHNuWTJuQWVNTkJ3ZXZjU1VQd2VkVm5R?oc=5",
+      "source": "雪球",
+      "lang": "zh-CN",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-26 07:59:03",
+      "published_date": "2026-12-26",
+      "collected_at": "2026-12-26 18:50:51",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO"
+      ],
       "metrics": [],
       "relevance": 3,
       "ai_polished": true
@@ -649,6 +720,30 @@
         "750億美元"
       ],
       "relevance": 8,
+      "ai_polished": true
+    },
+    {
+      "id": "opt_2874c140be29",
+      "title": "Sivers lands $5.8M InP laser order for AI data centers ...",
+      "bullet": "Sivers 獲得 580 萬美元 InP 雷射訂單，將供應 AI 資料中心光互連需求。",
+      "snippet": "Sivers lands $5.8M InP laser order for AI data centers ... eeNews Europe",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZUI0M1FrU2hvTW84LS1DUlBzLXNsVmFsNTRtWG9TajRvbkZhc193WGZtbnBneVk4Y3pwVEh5c2E3LWk1QnpidUY5TFRtQkpyZDc2VGxjQkQyZVpyTzJCQWlrcmFuVFdDS0tpOUVnYnNOWUJYN29hWmpPdjBuM1QwbDhGSmY4RE9TVVNNWXVxQQ?oc=5",
+      "source": "eeNews Europe",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-24 20:54:27",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-26 18:50:51",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "EML/InP"
+      ],
+      "metrics": [
+        "$5.8M"
+      ],
+      "relevance": 3,
       "ai_polished": true
     },
     {
@@ -957,7 +1052,7 @@
     {
       "id": "opt_328035df8e74",
       "title": "智邦、啟碁、光聖...繼CPO、矽光子，OCS成光通訊新焦點！3檔概念股比一比",
-      "bullet": "智邦、啟碁、光聖...繼CPO、矽光子，OCS成光通訊新焦點！3檔概念股比一比。",
+      "bullet": "智邦、啟碁、光聖搶攻 OCS 光開關新焦點，成為繼 CPO 與矽光子後的光通訊重點。",
       "snippet": "智邦、啟碁、光聖...繼CPO、矽光子，OCS成光通訊新焦點！3檔概念股比一比 Smart自學網",
       "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9RNnRjeVRlV1dZV0plZTdXVkttRnV6aFRuckFkemh2X1l2dlBxWEZOTHd1aE5aTXVEOWt0OGZiSUlSYi1uejhnLWkzVlRtSl9OcXRFRkNINnNIeDRmS0pLX0N0NExOT09ZaXhfeXdlM0syWDBjYTlseTNUZF8?oc=5",
       "source": "Smart自學網",
@@ -981,12 +1076,13 @@
         "空芯光纖/OCS"
       ],
       "metrics": [],
-      "relevance": 18
+      "relevance": 18,
+      "ai_polished": true
     },
     {
       "id": "opt_b8e5248620c3",
       "title": "大立光、亞光、先進光、今國光、玉晶光…搶攻光通訊誰最強？法人點名2檔：它市占估達20％ - 上市櫃",
-      "bullet": "大立光、亞光、先進光、今國光、玉晶光…搶攻光通訊誰最強？法人點名2檔：它市占估達20％。",
+      "bullet": "大立光與亞光等鏡頭廠搶攻光通訊，法人看好特定廠商市占率有望達到 20%。",
       "snippet": "大立光、亞光、先進光、今國光、玉晶光…搶攻光通訊誰最強？法人點名2檔：它市占估達20％ - 上市櫃 旺得富理財網",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1LMnBIa0J0WkdyWW90a1lLbG5BV2dEeENfV3QzdDlZbVVnUmlLd2d6WUwxZEVzaDA5X0QwVUE2UWhaMlJEa1BXYlJ6QlMzaGxjRHpBQXd0d3ZBdW8wLV9RMmhkMEtnaC16Smc?oc=5",
       "source": "旺得富理財網",
@@ -1004,12 +1100,13 @@
       ],
       "tech_tags": [],
       "metrics": [],
-      "relevance": 3
+      "relevance": 3,
+      "ai_polished": true
     },
     {
       "id": "opt_e4451f93f6d7",
       "title": "两个月狂揽60亿订单背后，隐现源杰科技的追光“生意经”",
-      "bullet": "两个月狂揽60亿订单背后，隐现源杰科技的追光“生意经”。",
+      "bullet": "源杰科技近兩個月狂攬 60 億人民幣訂單，展現其在光通訊雷射晶片市場的競爭力。",
       "snippet": "两个月狂揽60亿订单背后，隐现源杰科技的追光“生意经” 中华网财经",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5iX0JfQVppcVE3RDZSSFZLLXNBUUU3ZWJYZndtNm42cHZuUWdsa1VycUJ3WWpKNkxLZXJGRmlHR3hfNDRyYWVzcDNrMENLamVidFdqVHVxcTJScHVqaG0ySXVsNWljQ1drbWVraUtB?oc=5",
       "source": "中华网财经",
@@ -1027,12 +1124,13 @@
       ],
       "tech_tags": [],
       "metrics": [],
-      "relevance": 3
+      "relevance": 3,
+      "ai_polished": true
     },
     {
       "id": "opt_04313e2d79f1",
       "title": "光通訊下一個爆紅題材是它？Google力推OCS，智邦、啟碁、光聖搶攻百億美元商機-股市最錢線-台股",
-      "bullet": "光通訊下一個爆紅題材是它？Google力推OCS，智邦、啟碁、光聖搶攻百億美元商機-股市最錢線-台股。",
+      "bullet": "Google 力推 OCS 技術，智邦、啟碁、光聖積極布局以搶佔百億美元光通訊商機。",
       "snippet": "光通訊下一個爆紅題材是它？Google力推OCS，智邦、啟碁、光聖搶攻百億美元商機-股市最錢線-台股 商周財富網",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1oVVZGMmZnVUpENkVlV3kxODRWQzl0ekFka3NPTWdFM2FIeDNZMFFTdXZsNHVhZU1ONTV6QkFrN3VvQWI0c0xlOFc3X2RYeXVOenZPb01Gc3NDMXZmX1FqY3FVYndjd3N5eDJVT2FKUTFZb0x1UkE?oc=5",
       "source": "商周財富網",
@@ -1056,12 +1154,13 @@
         "空芯光纖/OCS"
       ],
       "metrics": [],
-      "relevance": 9
+      "relevance": 9,
+      "ai_polished": true
     },
     {
       "id": "opt_806536f890e1",
       "title": "外网雄文! ficonTEC：构建硅光产业背后的工厂体系",
-      "bullet": "外网雄文! ficonTEC：构建硅光产业背后的工厂体系。",
+      "bullet": "ficonTEC 致力於構建矽光產業生產體系，強化光子晶片封裝與檢測的自動化能力。",
       "snippet": "外网雄文! ficonTEC：构建硅光产业背后的工厂体系 雪球",
       "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBqNWVvY1VnMVJpUFVkZnlIY2dyamE0NVktc2FYSmRiLTB0SzhWeUJ4ak91cElseDRYellOaFB4VVVDWFdRQ0VrZl9oRFBNQ2dpRnVDVWF3?oc=5",
       "source": "雪球",
@@ -1079,12 +1178,13 @@
       ],
       "tech_tags": [],
       "metrics": [],
-      "relevance": 3
+      "relevance": 3,
+      "ai_polished": true
     },
     {
       "id": "opt_2d6353e6a39e",
       "title": "光進銅退劍指輝達供應鏈！台鋼組「光通訊五虎將」拚 2028 年放量",
-      "bullet": "光進銅退劍指輝達供應鏈！台鋼組「光通訊五虎將」拚 2028 年放量。",
+      "bullet": "台鋼集團組建「光通訊五虎將」進軍輝達供應鏈，預計 2028 年實現產品放量。",
       "snippet": "光進銅退劍指輝達供應鏈！台鋼組「光通訊五虎將」拚 2028 年放量 財訊",
       "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5hT25HZG1FNVBUZzU2NHlvWEs4YWhybGp2NTNfejlLMF9fNUNvNEd6dnc4X0NUWGNnOGpteTJJcWMxdU9wZUhUdXRHbU9TU2dSbzh3MHBoNkpmYjhqUTlfNE03aGVPbzljcEIwQlVCWnFZQjU4Q3VTSkZHMA?oc=5",
       "source": "財訊",
@@ -1104,12 +1204,13 @@
       "metrics": [
         "2028 年"
       ],
-      "relevance": 3
+      "relevance": 3,
+      "ai_polished": true
     },
     {
       "id": "opt_ac07fe59d049",
       "title": "Coherent (COHR) Could Be a Major AI Winner in 2027 as Wall Street Bets on Optical Networking",
-      "bullet": "Coherent (COHR) Could Be a Major AI Winner in 2027 as Wall Street Bets on Optical Networking",
+      "bullet": "Coherent 受惠於 AI 光網路需求，華爾街預期其將在 2027 年成為主要贏家。",
       "snippet": "Coherent (COHR) Could Be a Major AI Winner in 2027 as Wall Street Bets on Optical Networking Yahoo Finance",
       "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVmo3dnAwS003SW5YZ29GNjVPY0VPOEpTOEg2aEJaT2lCeHlTYjI0cUJ4SklfbmFzZks2MWd0czRvX1BSQjlvbl9tQ2otY2pyVG8wQ2dwX3RQY3F4NTRlYlkyYTdlQU43VmpBZWF4c0s1UjE5aWJVTmRndUhsUC1pc1VhRUpmRkYyQ00weFdWdmJNd2dMcDRj?oc=5",
       "source": "Yahoo Finance",
@@ -1129,12 +1230,13 @@
       "metrics": [
         "2027"
       ],
-      "relevance": 3
+      "relevance": 3,
+      "ai_polished": true
     },
     {
       "id": "opt_32410d46a6b3",
       "title": "聯亞、全新、環宇、IET、穩懋…光通訊腰斬要撿嗎？金控法人選它：光電子占逾半1理由還會漲回來- 上市櫃",
-      "bullet": "聯亞、全新、環宇、IET、穩懋…光通訊腰斬要撿嗎？金控法人選它：光電子占逾半1理由還會漲回來- 上市櫃。",
+      "bullet": "聯亞、全新等光通訊股震盪，法人看好光電子營收占比過半之廠商具備反彈潛力。",
       "snippet": "聯亞、全新、環宇、IET、穩懋…光通訊腰斬要撿嗎？金控法人選它：光電子占逾半1理由還會漲回來- 上市櫃 旺得富理財網",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9oMHcwbzZtX0tNU3dQdlphc1N6aVdJTEpTY3ljeEVMOFpBMnVJTnRSTXdtRUltcTJsSXU2R2xfVHFOWDgzREY2OTVseVNHNlNsLXFzaEpfZnljTHdyaENwU0QxQnREUWJZMmc?oc=5",
       "source": "旺得富理財網",
@@ -1156,12 +1258,13 @@
       ],
       "tech_tags": [],
       "metrics": [],
-      "relevance": 6
+      "relevance": 6,
+      "ai_polished": true
     },
     {
       "id": "opt_2b80e70ca95a",
       "title": "Will Rising Laser Demand Accelerate Semtech's Photonics Growth?",
-      "bullet": "Will Rising Laser Demand Accelerate Semtech's Photonics Growth?",
+      "bullet": "Semtech 受惠於雷射需求增長，市場關注其光子學業務是否能加速帶動公司成長。",
       "snippet": "Will Rising Laser Demand Accelerate Semtech's Photonics Growth? The Globe and Mail",
       "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQb3JQOThkUkdWbjVCbThGN0VzSC1kVDBwb1ljc29tLWFLQ3N6ZXhqeElQNkJzMkl3TEU3M3NkenZZczhoenoyRUxXUlpZT3VweWpQYkwtcDdreXB6aWRxbDVsM1VaTGMxXzlXd1dZc2hwdHVCVVZfSWF3aVRreGdUNkJnR0xNRm41UDJkTVhHRDlUa3FLUENCdXo3eHpGdmFTeVZyUUNyQzN1M29iS1lQVm5halNzNV8zQUo0ZlgwSThhZ3NoS0xHMFhKcXJVVFZleUhodE1SRjhVbzRnOVU0?oc=5",
       "source": "The Globe and Mail",
@@ -1175,12 +1278,13 @@
       "tickers": [],
       "tech_tags": [],
       "metrics": [],
-      "relevance": 3
+      "relevance": 3,
+      "ai_polished": true
     },
     {
       "id": "opt_5d6409bbbdc0",
       "title": "ST Lumiere平台為什麼能突破AI資料中心銅線極限？解析意法半導體光互連策略",
-      "bullet": "ST Lumiere平台為什麼能突破AI資料中心銅線極限？解析意法半導體光互連策略。",
+      "bullet": "意法半導體推出 Lumiere 平台，透過光互連技術突破 AI 資料中心銅線傳輸極限。",
       "snippet": "ST Lumiere平台為什麼能突破AI資料中心銅線極限？解析意法半導體光互連策略 mashdigi.com",
       "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE15TzRaRlNtMkxjQndnUFlyRzgyUkhKMjZqVDlYeE5sU3JsenEtYlJvTUR2WkNBV3lRTy1qb2hjS2lkb0lXUmN1aGU2N0dwZ2pmQW5ZaEZhcVZFeFppc3piUVh0VEtuY3FyTmJZRA?oc=5",
       "source": "mashdigi.com",
@@ -1198,12 +1302,13 @@
       ],
       "tech_tags": [],
       "metrics": [],
-      "relevance": 3
+      "relevance": 3,
+      "ai_polished": true
     },
     {
       "id": "opt_246e4bba3ea1",
       "title": "Lumentum Is Up 71% This Year, but a China Review Clouds Its Pending Takeover. What Will It Take to Get LITE Stock to $700?",
-      "bullet": "Lumentum Is Up 71% This Year, but a China Review Clouds Its Pending Takeover. What Will It T…",
+      "bullet": "Lumentum 今年股價大漲 71%，惟中國政府對其收購案的審查為後續增添變數。",
       "snippet": "Lumentum Is Up 71% This Year, but a China Review Clouds Its Pending Takeover. What Will It Take to Get LITE Stock to $700? 24/7 Wall St.",
       "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPbG1SbUhTSlVnNDdkRWVzbjhvNzNUbk5ZWDUxa2d2Z3NQR0VDd1JWMXNiUS04MUxPbExib19lRFdENV9ZeXF6VExuWmhTdzNERkFZRlZMUFlkd21YMXhKb2R1UVZHdXMxYUxWRi1HWUc0RlppUXp1RUQtUmFVci1kR2c4OHFXbkN2TWx1Z0RxTmVHMlpHWEdqb28wZjhJSlVuRU9GZFQwRnRGQkRCTGt4Ty0yY2pLMnRKYVlNZ3hlUUxaRTVDYzM4U09wQmVsczhEbmg0M1F4aHliSVZMcHRLSWFDdExwQ2x1REtPTHEzRHpOMEU?oc=5",
       "source": "24/7 Wall St.",
@@ -1224,12 +1329,13 @@
         "$700",
         "71%"
       ],
-      "relevance": 3
+      "relevance": 3,
+      "ai_polished": true
     },
     {
       "id": "opt_970fadd59fd4",
       "title": "China’s Retaliation Target Might Be Marvell’s $115 Billion Deal for Lumentum",
-      "bullet": "China’s Retaliation Target Might Be Marvell’s $115 Billion Deal for Lumentum",
+      "bullet": "中國可能針對 Marvell 涉及 Lumentum 的 1,150 億美元交易案進行反制。",
       "snippet": "China’s Retaliation Target Might Be Marvell’s $115 Billion Deal for Lumentum Barron's",
       "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNaDM0ZHBSakw3X2JqVlBRQUJkbVlEY2VhTUNsU0c4ZV9QckxLeE50Zl9DVnNPblNvUW1wSjhYb2RTSkluV01BSHpyeFdjVWx6WlY5UjJHd25mZ1pmSHRhbE1Xa0k4R3gxM3I5cXlIdFZkSzhzU1RESXRrY3dUeVF0RXYtTHlMZVRlOFBB?oc=5",
       "source": "Barron's",
@@ -1251,12 +1357,13 @@
       "metrics": [
         "$115 B"
       ],
-      "relevance": 3
+      "relevance": 3,
+      "ai_polished": true
     },
     {
       "id": "opt_d8722d7e03b6",
       "title": "Corning: AI Giants Are Paying Upfront, But I'm Not Buying Yet (NYSE:GLW)",
-      "bullet": "Corning: AI Giants Are Paying Upfront, But I'm Not Buying Yet (NYSE:GLW)",
+      "bullet": "康寧（Corning）獲 AI 巨頭預付訂單，反映資料中心對光纖基礎設施的強勁需求。",
       "snippet": "Corning: AI Giants Are Paying Upfront, But I'm Not Buying Yet (NYSE:GLW) Seeking Alpha",
       "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQSGNRWTN3bWNjNlpXdnVSVUZ1d0p6a2JpejFlZmdNU3E3anFvelA5TnhIRDg1VkEyM3U3aHg5bTlaWS1tMUNmdHhncFEyZW5nMUF3dlhSRXgyT2JxVmNTSGxQLXhzRk5tQXRnODVUZ3pGNU9EMWRnNWJDdFVSNUcxZUtUV3YxT1R0VjlLN2FOVnp2YUVvdXU2SzN4YzRQT3dt?oc=5",
       "source": "Seeking Alpha",
@@ -1274,12 +1381,13 @@
       ],
       "tech_tags": [],
       "metrics": [],
-      "relevance": 3
+      "relevance": 3,
+      "ai_polished": true
     },
     {
       "id": "opt_21ab4f69c10a",
       "title": "天孚通信：从一颗陶瓷套管，做到全球光器件第一",
-      "bullet": "天孚通信：从一颗陶瓷套管，做到全球光器件第一。",
+      "bullet": "天孚通信從陶瓷套管起家，現已成長為全球領先的無源光器件供應商。",
       "snippet": "天孚通信：从一颗陶瓷套管，做到全球光器件第一 凤凰网财经",
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9rRFd0ZGNGd2FFNy1lZmk5NlBoVTRrbnZoS2x5U2hBSVFGa29yN1h3Rm4wYW9TcmtLN2VYWFBBcFFhWHRCWUUydGNQWl9yQzJw?oc=5",
       "source": "凤凰网财经",
@@ -1297,12 +1405,35 @@
       ],
       "tech_tags": [],
       "metrics": [],
-      "relevance": 3
+      "relevance": 3,
+      "ai_polished": true
+    },
+    {
+      "id": "opt_5bfb8c316c44",
+      "title": "Five Things You Didn’t Know About Co-Packaged Optics",
+      "bullet": "EE Times 深入解析 CPO 共同封裝光學技術，探討其在高效能運算中的關鍵角色。",
+      "snippet": "Five Things You Didn’t Know About Co-Packaged Optics EE Times",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPSHRlVzZDRlVHd0xDcEVpaU9KakwyZWlPUFE5bmM4N3J3alAwRUhXS2JHMmV6YTFCMlNsQlY4M0VLVFFWUmJIcmFqV3FydVNhaTcxbHJBTXdSRmpGNTI5eHZXaTNFOEhlbkxCTTlWQy1VeGdYSGY3Mlctd2VJenNYTkxR?oc=5",
+      "source": "EE Times",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-23 16:00:00",
+      "published_date": "2026-12-23",
+      "collected_at": "2026-12-26 18:50:51",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [],
+      "relevance": 3,
+      "ai_polished": true
     },
     {
       "id": "opt_e7af2bdd8d4d",
       "title": "《2026年出口管制现代化法案》落地，光通信行业会被“卡脖子”吗？",
-      "bullet": "《2026年出口管制现代化法案》落地，光通信行业会被“卡脖子”吗？",
+      "bullet": "2026 年出口管制現代化法案落地，市場關注光通訊產業是否面臨技術封鎖風險。",
       "snippet": "《2026年出口管制现代化法案》落地，光通信行业会被“卡脖子”吗？ 维科号",
       "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBjblV1a01DSVNwalEwczBnQzdOdlY3bGYwSEVmWjhVRzl1Ni1iQW8wRFVKYU5ReGdoWWFUODlUQ0lhRmxRQ2ZiMGlDTVRkenZlbXkw?oc=5",
       "source": "维科号",
@@ -1318,12 +1449,13 @@
       "metrics": [
         "2026年"
       ],
-      "relevance": 3
+      "relevance": 3,
+      "ai_polished": true
     },
     {
       "id": "opt_42bc8be1b92b",
       "title": "源杰科技再獲雷射晶片大單，近期接單近60億人幣",
-      "bullet": "源杰科技再獲雷射晶片大單，近期接單近60億人幣。",
+      "bullet": "源杰科技再獲雷射晶片大單，近期累積接單金額已接近 60 億人民幣。",
       "snippet": "源杰科技再獲雷射晶片大單，近期接單近60億人幣 台視全球資訊網",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQU1lsTzdrQm1GVkEwV2IzaGlNT2hiU05lbmRPRVc3V0dVOGlkZlhfZ1RLdWlVR1lwbkxXNDNqcTBZZ080RDZTTEZRd0JwSTZRQmFOVG91YmRXMTBjZFZyQmYtWHJVS215Q19DMnlXa3cwd19vQUhaaUp1d1lkelExYnEzS0w5OS1KY3Z2XzdkaFZhZw?oc=5",
       "source": "台視全球資訊網",
@@ -1341,12 +1473,13 @@
       ],
       "tech_tags": [],
       "metrics": [],
-      "relevance": 6
+      "relevance": 6,
+      "ai_polished": true
     },
     {
       "id": "opt_4e2e8d3d0eda",
       "title": "天孚通信 无源光器件高毛利 算力互连升级与季度营收提速",
-      "bullet": "天孚通信 无源光器件高毛利 算力互连升级与季度营收提速。",
+      "bullet": "天孚通信受惠算力互連升級，無源光器件維持高毛利並帶動季度營收顯著提速。",
       "snippet": "天孚通信 无源光器件高毛利 算力互连升级与季度营收提速 同花顺财经",
       "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4wdnEwN3ItYlVsSkdsYTVSempuNExOeVduZTFLbUVQOEtZUFFDSXktNzEtMXJjS2ZRRDh4eERCOXRXcFJIMk1ZaFlIV2VxdGZQQmRIMnNBY1pCbHVzVGNxRQ?oc=5",
       "source": "同花顺财经",
@@ -1364,12 +1497,13 @@
       ],
       "tech_tags": [],
       "metrics": [],
-      "relevance": 3
+      "relevance": 3,
+      "ai_polished": true
     },
     {
       "id": "opt_2673be8e6bd4",
       "title": "A股CPO概念股再度集體下跌，新易盛跌超4%",
-      "bullet": "A股CPO概念股再度集體下跌，新易盛跌超4%。",
+      "bullet": "A 股 CPO 概念股集體走跌，新易盛跌幅超過 4%，反映市場短期情緒波動。",
       "snippet": "A股CPO概念股再度集體下跌，新易盛跌超4% TradingView",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1hZGpaRDFtcG1yUHZ5dEJob1JyN3dqUExiSDF5dExTS1RoeDBLVGJ2YzhWcWNHVnVaTzM5QVpRRlpoRzZGc180UjFHR0NzVEtINGZFc1N6MlZjS1hpU0diN1c2dHFWRFNUUWc?oc=5",
       "source": "TradingView",
@@ -1391,12 +1525,13 @@
       "metrics": [
         "4%"
       ],
-      "relevance": 6
+      "relevance": 6,
+      "ai_polished": true
     },
     {
       "id": "opt_ed87f20f0555",
       "title": "【11:40 即時新聞】聯光通(4903)盤中小漲，市場聚焦光通訊工程題材",
-      "bullet": "聯光通(4903)盤中小漲，市場聚焦光通訊工程題材。",
+      "bullet": "聯光通（4903）受惠於光通訊工程題材，股價於盤中表現相對抗跌並小幅上漲。",
       "snippet": "【11:40 即時新聞】聯光通(4903)盤中小漲，市場聚焦光通訊工程題材 CMoney投資網誌",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPeEJUd0hFcXRuem80Y2V5ZDV5RlJUbE1SYU5HbU0zbFQ0M0gxbDI1NmJNZFBqQVBzdGRrZ015dnMxVXdPNVVQY3VvSXYzaUQ0TnNhN1lXQ0VYNEVzRHRuZGZKbGZXelp4NGczUTF6NGZ5TmJUbDBsalotRnljbHBvbmU1QTVabmJYVktETnhn?oc=5",
       "source": "CMoney投資網誌",
@@ -1414,7 +1549,8 @@
       ],
       "tech_tags": [],
       "metrics": [],
-      "relevance": 6
+      "relevance": 6,
+      "ai_polished": true
     },
     {
       "id": "opt_934bd094ee44",
@@ -1599,18 +1735,18 @@
       "relevance": 6
     },
     {
-      "id": "opt_2a6d43f32193",
+      "id": "opt_71934a85001e",
       "title": "Prediction: Here's the Corning Stock Price I Expect When 2027 Ends",
       "bullet": "Prediction: Here's the Corning Stock Price I Expect When 2027 Ends",
-      "snippet": "Prediction: Here's the Corning Stock Price I Expect When 2027 Ends Nasdaq",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPNnRJSjBQMXA4czhIMDU3VDZnM3A5NjN1SGN6QVltQjNhcV83eFJwMGIwM3BRaDhzUjRfYjFGOHgtZXRhR242SjRObDBxaGVBVHpxbHE3enlmWDRnSnI2TnNhS3FBZUN4eS1iNWMtZkVEYm9pS3F3eTZsX1NLa3oxdHNETTVvZTR3UEUyVmZidVVFZGtnLXZF?oc=5",
-      "source": "Nasdaq",
+      "snippet": "Prediction: Here's the Corning Stock Price I Expect When 2027 Ends Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQM0lSREgySGJkWDVkSExoRlR5TGVDc3lNRWtlaktRNFZLYV9WTFQwLUNqdUJaSGZMdm1VcU5OdjdycEdicHVFOUxUOHNyWE9nejludG5DY3czanJHQXJ1ZnR1a0JqOU1ZUzlTdXBfS3kxQ2ppUDVBMElSaG96OEZQWm9xTEo1MUdtRWtwdHU5Szg3Y2oyal85a2o4ZzlZbEYwS2U4?oc=5",
+      "source": "Yahoo Finance",
       "lang": "en-US",
       "category": "passive",
       "category_name": "被動元件",
-      "published_at": "2026-12-23 05:37:00",
+      "published_at": "2026-12-23 05:37:02",
       "published_date": "2026-12-23",
-      "collected_at": "2026-12-26 11:33:55",
+      "collected_at": "2026-12-26 18:50:51",
       "entities": [
         "Corning 康寧"
       ],
@@ -2412,6 +2548,31 @@
       "relevance": 3
     },
     {
+      "id": "opt_15d8a2d3d7eb",
+      "title": "意法半導體擬收購 PICadvanced 強化矽光子設計與研發能力",
+      "bullet": "意法半導體擬收購 PICadvanced 強化矽光子設計與研發能力。",
+      "snippet": "意法半導體擬收購 PICadvanced 強化矽光子設計與研發能力 電子工程專輯",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBsSzdqWEtmOGRVYmxfZEM3NEJPTkdfb1dUeUhicG5obVFjVy1YNy1naXEzMDlyU2pEVUtGSlFzOFhlZDlEbjVTZTB3aG1KZWV1NGpjZlZhZ20?oc=5",
+      "source": "電子工程專輯",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-21 18:42:09",
+      "published_date": "2026-12-21",
+      "collected_at": "2026-12-26 18:50:51",
+      "entities": [
+        "STMicroelectronics"
+      ],
+      "tickers": [
+        "STM (EU)"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
       "id": "opt_16b5a3ac8617",
       "title": "矽光子CPO 是什麼？量子金鑰QKD 點火？2026 矽光子概念股與光通訊產業鏈一次看｜豐雲學堂2026 年 12 月",
       "bullet": "矽光子CPO 是什麼？量子金鑰QKD 點火？2026 矽光子概念股與光通訊產業鏈一次看。",
@@ -2627,6 +2788,29 @@
       ],
       "tickers": [
         "3450.TW"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 6
+    },
+    {
+      "id": "opt_985ad4d79353",
+      "title": "【09:39 即時新聞】波若威(3163) 攻上漲停，AI光通訊題材續成盤中焦點",
+      "bullet": "波若威(3163) 攻上漲停，AI光通訊題材續成盤中焦點。",
+      "snippet": "【09:39 即時新聞】波若威(3163) 攻上漲停，AI光通訊題材續成盤中焦點 CMoney投資網誌",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNb2hzUjlXM1JDOEp5NEJkVTM1UUg3cWJ2RFU0dzZ1Z0FaRFQ3WjlMaVFaOTBPNnFjdXJlOTdzR3BES292LXdvMC1sMGozY2xtNGJ2Wm5UM2RnNDNkYW5vVkl6TTV5TUl3T3FKckt6RUtGS1R0QmgyR3psNEdXV0VOVzhLMldHUXBnQlRvV0hn?oc=5",
+      "source": "CMoney投資網誌",
+      "lang": "zh-TW",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-21 09:39:31",
+      "published_date": "2026-12-21",
+      "collected_at": "2026-12-26 18:50:51",
+      "entities": [
+        "波若威"
+      ],
+      "tickers": [
+        "3163.TW"
       ],
       "tech_tags": [],
       "metrics": [],
@@ -3057,6 +3241,29 @@
       "published_at": "2026-12-16 20:23:47",
       "published_date": "2026-12-16",
       "collected_at": "2026-12-26 10:05:59",
+      "entities": [
+        "資策會 MIC / 工研院"
+      ],
+      "tickers": [
+        "Research"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3
+    },
+    {
+      "id": "opt_c9db3998e245",
+      "title": "台鋼3.0啟動！攜手工研院整合五家上市櫃公司 打造AI光通訊一條龍",
+      "bullet": "台鋼3.0啟動！攜手工研院整合五家上市櫃公司 打造AI光通訊一條龍。",
+      "snippet": "台鋼3.0啟動！攜手工研院整合五家上市櫃公司 打造AI光通訊一條龍 BigGo 財經",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9KenRTSGdKdnhuSy1rbHRwSmpLNzhKVms2U0ZSTDJKTlF1cFNRbXpZbmVwQlVqZk12MktmaHBfZERDZXVHYmVlUXpyV0JZcHNFYmNDVDRfaDlvZGpEei1zQ2pIRDRPOEFsUkpCa0dlY0t6blJEWmo5ejZ3?oc=5",
+      "source": "BigGo 財經",
+      "lang": "zh-TW",
+      "category": "market",
+      "category_name": "市場與技術",
+      "published_at": "2026-12-16 19:35:00",
+      "published_date": "2026-12-16",
+      "collected_at": "2026-12-26 18:50:51",
       "entities": [
         "資策會 MIC / 工研院"
       ],
