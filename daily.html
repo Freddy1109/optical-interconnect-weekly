@@ -397,10 +397,13 @@ function buildDisplayBrief(it) {
 }
 function extractWorthBadge(text) {
   if (!text) return '';
-  if (/【\s*必看/.test(text)) return '<span class="worth-pill worth-must">🔥 必看</span>';
-  if (/【\s*值得看/.test(text)) return '<span class="worth-pill worth-good">👍 值得看</span>';
-  if (/【\s*參考/.test(text)) return '<span class="worth-pill worth-ref">📌 參考</span>';
-  if (/【\s*略過/.test(text)) return '<span class="worth-pill worth-skip">⚡ 快訊即可</span>';
+  const m = text.match(/閱讀建議[：:]\s*【?\s*(必看|值得看|參考|略過)/) || text.match(/【\s*(必看|值得看|參考|略過)/);
+  if (!m) return '';
+  const lvl = m[1];
+  if (lvl === '必看') return '<span class="worth-pill worth-must">🔥 必看</span>';
+  if (lvl === '值得看') return '<span class="worth-pill worth-good">👍 值得看</span>';
+  if (lvl === '參考') return '<span class="worth-pill worth-ref">📌 參考</span>';
+  if (lvl === '略過') return '<span class="worth-pill worth-skip">⚡ 快訊即可</span>';
   return '';
 }
 function renderBriefLinesHtml(text) {

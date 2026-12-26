@@ -1,4 +1,4 @@
-const CACHE_NAME = 'optical-weekly-v5';
+const CACHE_NAME = 'optical-weekly-v6';
 const ASSETS = [
   '/',
   '/index.html',
