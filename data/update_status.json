@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 10:05:59",
+  "updated_at": "2026-12-26 11:34:37",
   "last_trigger": "12:00",
   "last_slot": "12:00",
   "schedule_slots": [
@@ -13,13 +13,22 @@
     "slots": {
       "12:00": {
         "status": "ok",
-        "executed_at": "2026-12-26 10:05:59",
-        "fetched": 112,
-        "new_added": 89
+        "executed_at": "2026-12-26 11:34:37",
+        "fetched": 171,
+        "new_added": 48
       }
     }
   },
   "history": [
+    {
+      "time": "2026-12-26 11:34:37",
+      "started_at": "2026-12-26 11:33:55",
+      "trigger": "12:00",
+      "slot": "12:00",
+      "fetched": 171,
+      "new_added": 48,
+      "total": 136
+    },
     {
       "time": "2026-12-26 10:05:59",
       "started_at": "2026-12-26 10:05:58",
