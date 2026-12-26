@@ -328,8 +328,8 @@
         <span id="engineBadge" style="font-size:11.5px;color:var(--blue-accent);font-weight:700"></span>
       </h2>
 
-      <label class="field-lbl" for="urlsInput">🔗 外部新聞連結（可貼上 1 個或多個網址，每行一個）</label>
-      <textarea id="urlsInput" rows="4" oninput="updateGenerateState()" placeholder="https://news.example.com/optical-cpo-article-1&#10;https://news.example.com/cw-laser-order-2"></textarea>
+      <label class="field-lbl" for="urlsInput">🔗 外部新聞／YouTube 連結（可貼上 1 個或多個網址，每行一個）</label>
+      <textarea id="urlsInput" rows="4" oninput="updateGenerateState()" placeholder="https://news.example.com/optical-cpo-article-1&#10;https://www.youtube.com/watch?v=...（支援無字幕影片自動聯網補查）"></textarea>
 
       <label class="field-lbl">☑️ 已勾選的蒐集新聞（<span id="selectedCount">0</span> 則）</label>
       <div class="selected-box" id="selectedBox">
@@ -355,12 +355,18 @@
         <div id="fileChips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
       </div>
 
-      <div class="cta-row">
-        <label style="font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer">
-          <input type="checkbox" id="queueChk" checked style="width:16px;height:16px;accent-color:var(--blue-accent)" />
-          同步寫入 Antigravity 深度精修佇列
-        </label>
-        <button class="btn btn-primary" id="btnGenerate" onclick="generateReport()" disabled>🚀 產出光通訊前景研究報告</button>
+      <div class="cta-row" style="flex-direction:column;align-items:stretch;gap:8px">
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+          <label style="font-size:12.5px;color:#0f766e;font-weight:700;display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" id="webVerifyChk" checked style="width:16px;height:16px;accent-color:#0f766e" />
+            🌐 啟用聯網補查＋台股 MOPS 最新月營收實績（推薦，深度升級）
+          </label>
+          <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer">
+            <input type="checkbox" id="queueChk" checked style="width:15px;height:15px;accent-color:var(--blue-accent)" />
+            同步保留 Antigravity 精修佇列
+          </label>
+        </div>
+        <button class="btn btn-primary" id="btnGenerate" onclick="generateReport()" disabled style="justify-content:center">🚀 產出光通訊前景研究報告</button>
       </div>
     </div>
 
@@ -574,7 +580,7 @@ function renderShelf() {
         <div class="sum-top">
           <span class="sum-rating ${toneClass}">${esc(r.rating || '中性觀察')}</span>
           <div style="display:flex;align-items:center;gap:6px">
-            ${r.engine === 'antigravity-deep-research' ? `<span class="sum-new-tag" style="background:#1c5db8">✨ 深度精修</span>` : (String(r.engine||'').includes('grounded') ? `<span class="sum-new-tag" style="background:#0f766e">🌐 AI 聯網精修</span>` : (String(r.engine||'').startsWith('gemini-') ? `<span class="sum-new-tag" style="background:#4f46e5">✨ AI 深度</span>` : ''))}
+            ${r.engine === 'antigravity-deep-research' ? `<span class="sum-new-tag" style="background:#1c5db8">✨ 深度精修</span>` : ((String(r.engine||'').includes('grounded') || String(r.engine||'').includes('verified') || r.used_mops_data) ? `<span class="sum-new-tag" style="background:#0f766e">🌐 AI 聯網實證</span>` : (String(r.engine||'').startsWith('gemini-') ? `<span class="sum-new-tag" style="background:#4f46e5">✨ AI 深度</span>` : ''))}
             ${isNew ? `<span class="sum-new-tag">✨ NEW</span>` : ''}
             <span class="sum-meta">${esc((r.created_at || '').slice(0, 16))}</span>
           </div>
@@ -640,7 +646,7 @@ function openReport(rid) {
           <span class="rating-badge ${toneClass}">產業前景評級：${esc(r.rating || '中性觀察')}</span>
           <span class="meta-chip">📅 ${esc(r.created_at || '')}</span>
           <span class="meta-chip">📰 共分析 ${r.source_count || 0} 則素材（連結 ${r.url_count || 0} / 蒐集新聞 ${r.collected_count || 0}）</span>
-          <span class="meta-chip">⚙️ ${r.engine === 'antigravity-deep-research' ? '✨ Antigravity 深度精修版（含公開實績）' : (String(r.engine||'').includes('grounded') ? '🌐 Gemini AI ＋ Google 即時聯網查證深度版' : (String(r.engine||'').startsWith('gemini-') ? '✨ Gemini AI 深度分析引擎' : '光通訊供應鏈結構引擎'))}</span>
+          <span class="meta-chip">⚙️ ${r.engine === 'antigravity-deep-research' ? '✨ Antigravity 深度精修版（含公開實績）' : ((String(r.engine||'').includes('grounded') || String(r.engine||'').includes('verified') || r.used_mops_data) ? '🌐 Gemini 3 AI ＋ MOPS 官方月營收實績＋聯網查證版' : (String(r.engine||'').startsWith('gemini-') ? '✨ Gemini AI 深度分析引擎' : '光通訊供應鏈結構引擎'))}</span>
         </div>
       </div>
 
@@ -730,6 +736,37 @@ function openReport(rid) {
           </div>
         </div>
 
+        ${(r.mops_snapshot && r.mops_snapshot.length) ? `
+        <!-- 4.5 Official TWSE / TPEx MOPS Revenue Verification Table -->
+        <div>
+          <h2 class="sec-h2">📊 台灣光通訊代表廠官方 MOPS 最新月營收實績（TWSE / TPEx 即時查證）</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>公司／代號</th><th>環節</th><th>資料年月</th><th>單月營收(億元)</th><th>MoM</th><th>YoY</th><th>累計 YoY</th><th>光通訊定位</th></tr>
+              </thead>
+              <tbody>
+                ${r.mops_snapshot.map(m => {
+                  const fmtPct = v => v === null || v === undefined ? '-' : `${v > 0 ? '+' : ''}${Number(v).toFixed(1)}%`;
+                  const pctColor = v => v === null || v === undefined ? 'var(--muted)' : (v >= 20 ? '#0f8a5f' : (v > 0 ? '#15803d' : (v < 0 ? '#b91c1c' : 'var(--muted)')));
+                  return `
+                    <tr>
+                      <td><strong>${esc(m.name)}</strong> <code>${esc(m.code)}</code></td>
+                      <td>${esc(m.cat_name || '')}</td>
+                      <td>${esc(m.ym || '')}</td>
+                      <td><strong>${m.rev_ntd_billion !== null && m.rev_ntd_billion !== undefined ? Number(m.rev_ntd_billion).toFixed(2) : '-'}</strong></td>
+                      <td style="color:${pctColor(m.mom_pct)};font-weight:700">${fmtPct(m.mom_pct)}</td>
+                      <td style="color:${pctColor(m.yoy_pct)};font-weight:800">${fmtPct(m.yoy_pct)}</td>
+                      <td style="color:${pctColor(m.cum_yoy_pct)};font-weight:700">${fmtPct(m.cum_yoy_pct)}</td>
+                      <td style="font-size:12px;color:var(--muted)">${esc(m.role || '')}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>` : ''}
+
         <!-- 5. Cross-market Company Matrix -->
         <div>
           <h2 class="sec-h2">五、跨市場受惠與承壓代表廠商對照（台／美／中／日）</h2>
@@ -804,7 +841,7 @@ function openReport(rid) {
 
         ${(r.grounded_refs && r.grounded_refs.length) ? `
         <div>
-          <h2 class="sec-h2">八、AI 即時聯網查證延伸來源（Google Search Grounding）</h2>
+          <h2 class="sec-h2">八、公開財報與聯網交叉查證來源</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             ${r.grounded_refs.map(ref => `<a href="${esc(ref.uri)}" target="_blank" rel="noopener noreferrer" class="sel-pill" style="text-decoration:none">🌐 ${esc(ref.title)}</a>`).join('')}
           </div>
@@ -845,6 +882,7 @@ async function generateReport() {
   const fileNotes = UPLOADED_FILES.map(f => `【附加檔案：${f.name}】\n${f.content}`).join('\n\n');
   const notes = [rawNotes, fileNotes].filter(Boolean).join('\n\n');
   const queueFlag = document.getElementById('queueChk').checked;
+  const webVerifyFlag = document.getElementById('webVerifyChk').checked;
   const basketObj = getBasket();
   const selectedItems = Object.values(basketObj);
   const selectedIds = selectedItems.map(x => x.id);
@@ -857,7 +895,7 @@ async function generateReport() {
   const btn = document.getElementById('btnGenerate');
   IS_GENERATING = true;
   btn.disabled = true;
-  btn.textContent = '⏳ 正在解析連結並產出研究報告…';
+  btn.textContent = webVerifyFlag ? '⏳ 正在聯網查證 MOPS 財報與新聞並產出深度報告…' : '⏳ 正在解析連結並產出研究報告…';
   try {
     const resp = await fetch('/api/research/generate', {
       method: 'POST',
@@ -868,11 +906,14 @@ async function generateReport() {
         selected_items: selectedItems,
         focus_question: focus,
         notes,
-        queue_for_antigravity: queueFlag
+        queue_for_antigravity: queueFlag,
+        enable_web_verify: webVerifyFlag
       })
     });
-    const data = await resp.json();
-    if (!data.ok) throw new Error(data.error || '產生失敗');
+    const rawTxt = await resp.text();
+    let data = null;
+    try { data = JSON.parse(rawTxt); } catch {}
+    if (!resp.ok || !data || !data.ok) throw new Error((data && data.error) || `伺服器回應異常 (HTTP ${resp.status})`);
 
     REPORTS = [data.report, ...REPORTS.filter(x => x.id !== data.report.id)];
     JUST_CREATED_ID = data.report.id;

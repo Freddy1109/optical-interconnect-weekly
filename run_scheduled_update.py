@@ -12,6 +12,7 @@ if BASE_DIR not in sys.path:
     sys.path.insert(0, BASE_DIR)
 
 from cloud_store import now_taipei
+from mops_revenue_engine import get_cached_mops_revenues
 from optical_news_engine import crawl_and_merge_daily_news, infer_schedule_slot
 from weekly_rollup_engine import sync_weekly_archive
 
@@ -60,6 +61,10 @@ def main():
         f"latest={latest['week_id'] if latest else 'None'} ({latest['date_range'] if latest else ''}, {latest['total_news_count'] if latest else 0} items) | "
         f"current_preview={curr.get('week_id')} ({curr.get('total_news_count')} items)"
     )
+
+    # 每日自動同步一次台灣光通訊代表廠官方 MOPS 最新月營收（24h 快取，供雲端研究即時引用）
+    mops = get_cached_mops_revenues(max_age_hours=18 if is_morning_08 else 24, timeout=8)
+    print(f"[MOPS] ok={mops.get('ok')} | ym={mops.get('latest_ym')} | count={len(mops.get('items') or [])}")
 
 
 if __name__ == "__main__":

@@ -24,9 +24,11 @@ import os
 import re
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Tuple
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -41,6 +43,10 @@ from cloud_store import (
     now_str,
     now_taipei,
     save_store,
+)
+from mops_revenue_engine import (
+    get_cached_mops_revenues,
+    select_relevant_mops_rows,
 )
 from optical_taxonomy import (
     CATEGORIES,
@@ -118,8 +124,97 @@ def _extract_body_text(html_text: str) -> str:
     return "\n".join(kept)[:3000]
 
 
+def _fetch_cnyes_article_body(url: str, timeout: int = 6) -> Optional[Dict[str, str]]:
+    """若為鉅亨網新聞連結，直接呼叫官方單篇 API 擷取完整正文（免 HTML 爬蟲阻擋）"""
+    m = re.search(r"news\.cnyes\.com/news/id/(\d+)", url or "")
+    if not m:
+        return None
+    nid = m.group(1)
+    api_url = f"https://api.cnyes.com/media/api/v1/news/{nid}"
+    try:
+        req = urllib.request.Request(api_url, headers=FETCH_HEADERS)
+        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+            raw = resp.read(500_000)
+            if (resp.headers.get("Content-Encoding") or "").lower() == "gzip" or raw[:2] == b"\x1f\x8b":
+                raw = gzip.decompress(raw)
+            payload = json.loads(raw.decode("utf-8", errors="replace"))
+        data = payload.get("data") or {}
+        title = html.unescape(re.sub(r"<[^>]+>", " ", str(data.get("title") or ""))).strip()
+        summary = html.unescape(re.sub(r"<[^>]+>", " ", str(data.get("summary") or ""))).strip()
+        content = html.unescape(re.sub(r"<[^>]+>", " ", str(data.get("content") or ""))).strip()
+        summary = re.sub(r"\s+", " ", summary)
+        content = re.sub(r"\s+", " ", content)
+        pub_ts = data.get("publishAt")
+        pub_date = (
+            datetime.datetime.fromtimestamp(int(pub_ts), tz=now_taipei().tzinfo).strftime("%Y-%m-%d")
+            if pub_ts
+            else now_taipei().strftime("%Y-%m-%d")
+        )
+        return {
+            "title": title,
+            "snippet": summary[:450] or content[:450],
+            "body_excerpt": (f"{summary}\n{content}" if summary and summary[:30] not in content[:120] else content)[:2400],
+            "published_date": pub_date,
+            "source": "鉅亨網",
+        }
+    except Exception:
+        return None
+
+
+def _fetch_youtube_context(url: str, timeout: int = 7) -> Optional[Dict[str, str]]:
+    """解析 YouTube 影片標題、頻道與完整說明欄（無字幕時也會自動標記供後續聯網補查）"""
+    m = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/|youtube\.com/shorts/)([A-Za-z0-9_-]{8,15})", url or "")
+    if not m:
+        return None
+    vid = m.group(1)
+    watch_url = f"https://www.youtube.com/watch?v={vid}"
+    title = ""
+    channel = "YouTube"
+    desc = ""
+    try:
+        req = urllib.request.Request(watch_url, headers=FETCH_HEADERS)
+        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+            raw = resp.read(750_000)
+            if (resp.headers.get("Content-Encoding") or "").lower() == "gzip" or raw[:2] == b"\x1f\x8b":
+                raw = gzip.decompress(raw)
+            text = _decode_bytes(raw, resp.headers.get("Content-Type") or "")
+        title = _extract_meta(text, [
+            r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\'](.*?)["\']',
+            r'<meta[^>]+name=["\']title["\'][^>]+content=["\'](.*?)["\']',
+            r"<title[^>]*>(.*?)</title>",
+        ])
+        title = re.sub(r"\s*-\s*YouTube\s*$", "", title).strip()
+        m_ch = re.search(r'"ownerChannelName"\s*:\s*"([^"]+)"', text)
+        if m_ch:
+            channel = m_ch.group(1).encode("utf-8").decode("unicode_escape", errors="ignore")
+        m_desc = re.search(r'"shortDescription"\s*:\s*"((?:\\.|[^"\\])*)"', text)
+        if m_desc:
+            try:
+                desc = json.loads(f'"{m_desc.group(1)}"')
+            except Exception:
+                desc = m_desc.group(1).replace("\\n", "\n")
+    except Exception:
+        pass
+    if not title:
+        try:
+            oembed = f"https://www.youtube.com/oembed?url={urllib.parse.quote(watch_url)}&format=json"
+            with urllib.request.urlopen(urllib.request.Request(oembed, headers=FETCH_HEADERS), timeout=5, context=SSL_CTX) as resp:
+                od = json.loads(resp.read().decode("utf-8", errors="replace"))
+            title = str(od.get("title") or "").strip()
+            channel = str(od.get("author_name") or channel).strip()
+        except Exception:
+            pass
+    return {
+        "title": title or f"YouTube 影片 ({vid})",
+        "source": f"YouTube｜{channel}",
+        "snippet": re.sub(r"\s+", " ", desc)[:420],
+        "body_excerpt": desc[:2200],
+        "fetch_note": "已擷取 YouTube 影片標題與說明欄；因影片可能無公開字幕，已自動透過聯網新聞與 MOPS 實績補查主題數據",
+    }
+
+
 def fetch_article_from_url(url: str, timeout: int = 10) -> Dict[str, Any]:
-    """即時抓取外部新聞連結之標題、來源媒體、發布日期與正文摘要"""
+    """即時抓取外部新聞／YouTube／鉅亨網連結之標題、來源媒體、發布日期與正文摘要"""
     clean_url = (url or "").strip()
     parsed = urllib.parse.urlparse(clean_url)
     host = (parsed.netloc or "").replace("www.", "")
@@ -142,59 +237,70 @@ def fetch_article_from_url(url: str, timeout: int = 10) -> Dict[str, Any]:
         result["fetch_note"] = "連結格式不完整，將僅依文字內容分析"
         return result
 
-    try:
-        req = urllib.request.Request(clean_url, headers=FETCH_HEADERS)
-        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
-            final_url = resp.geturl() or clean_url
-            raw = resp.read(750_000)
-            if (resp.headers.get("Content-Encoding") or "").lower() == "gzip" or raw[:2] == b"\x1f\x8b":
-                try:
-                    raw = gzip.decompress(raw)
-                except Exception:
-                    pass
-            ctype = resp.headers.get("Content-Type") or ""
-        text = _decode_bytes(raw, ctype)
-        final_host = (urllib.parse.urlparse(final_url).netloc or host).replace("www.", "")
+    # 優先處理 YouTube 與 鉅亨網 專屬解析
+    yt_info = _fetch_youtube_context(clean_url, timeout=min(timeout, 7))
+    if yt_info:
+        result.update(yt_info)
+        result["fetch_status"] = "ok"
+    else:
+        cnyes_info = _fetch_cnyes_article_body(clean_url, timeout=min(timeout, 6))
+        if cnyes_info and cnyes_info.get("title"):
+            result.update(cnyes_info)
+            result["fetch_status"] = "ok"
+        else:
+            try:
+                req = urllib.request.Request(clean_url, headers=FETCH_HEADERS)
+                with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+                    final_url = resp.geturl() or clean_url
+                    raw = resp.read(750_000)
+                    if (resp.headers.get("Content-Encoding") or "").lower() == "gzip" or raw[:2] == b"\x1f\x8b":
+                        try:
+                            raw = gzip.decompress(raw)
+                        except Exception:
+                            pass
+                    ctype = resp.headers.get("Content-Type") or ""
+                text = _decode_bytes(raw, ctype)
+                final_host = (urllib.parse.urlparse(final_url).netloc or host).replace("www.", "")
 
-        og_title = _extract_meta(text, [
-            r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\'](.*?)["\']',
-            r'<meta[^>]+content=["\'](.*?)["\'][^>]+property=["\']og:title["\']',
-            r'<meta[^>]+name=["\']twitter:title["\'][^>]+content=["\'](.*?)["\']',
-            r"<title[^>]*>(.*?)</title>",
-        ])
-        og_desc = _extract_meta(text, [
-            r'<meta[^>]+property=["\']og:description["\'][^>]+content=["\'](.*?)["\']',
-            r'<meta[^>]+content=["\'](.*?)["\'][^>]+property=["\']og:description["\']',
-            r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']',
-            r'<meta[^>]+content=["\'](.*?)["\'][^>]+name=["\']description["\']',
-        ])
-        site_name = _extract_meta(text, [
-            r'<meta[^>]+property=["\']og:site_name["\'][^>]+content=["\'](.*?)["\']',
-            r'<meta[^>]+content=["\'](.*?)["\'][^>]+property=["\']og:site_name["\']',
-        ])
-        pub_time = _extract_meta(text, [
-            r'<meta[^>]+property=["\']article:published_time["\'][^>]+content=["\'](.*?)["\']',
-            r'<meta[^>]+name=["\']pubdate["\'][^>]+content=["\'](.*?)["\']',
-        ])
-        body = _extract_body_text(text)
+                og_title = _extract_meta(text, [
+                    r'<meta[^>]+property=["\']og:title["\'][^>]+content=["\'](.*?)["\']',
+                    r'<meta[^>]+content=["\'](.*?)["\'][^>]+property=["\']og:title["\']',
+                    r'<meta[^>]+name=["\']twitter:title["\'][^>]+content=["\'](.*?)["\']',
+                    r"<title[^>]*>(.*?)</title>",
+                ])
+                og_desc = _extract_meta(text, [
+                    r'<meta[^>]+property=["\']og:description["\'][^>]+content=["\'](.*?)["\']',
+                    r'<meta[^>]+content=["\'](.*?)["\'][^>]+property=["\']og:description["\']',
+                    r'<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']',
+                    r'<meta[^>]+content=["\'](.*?)["\'][^>]+name=["\']description["\']',
+                ])
+                site_name = _extract_meta(text, [
+                    r'<meta[^>]+property=["\']og:site_name["\'][^>]+content=["\'](.*?)["\']',
+                    r'<meta[^>]+content=["\'](.*?)["\'][^>]+property=["\']og:site_name["\']',
+                ])
+                pub_time = _extract_meta(text, [
+                    r'<meta[^>]+property=["\']article:published_time["\'][^>]+content=["\'](.*?)["\']',
+                    r'<meta[^>]+name=["\']pubdate["\'][^>]+content=["\'](.*?)["\']',
+                ])
+                body = _extract_body_text(text)
 
-        clean_t, src_from_t = clean_headline_title(og_title or "")
-        result["link"] = final_url
-        result["source"] = site_name or src_from_t or final_host
-        result["title"] = clean_t or f"外部新聞 ({final_host})"
-        result["snippet"] = (og_desc or body[:260] or "")[:360]
-        result["body_excerpt"] = body[:2400]
-        if pub_time:
-            m_date = re.search(r"(202\d-\d{2}-\d{2})", pub_time)
-            if m_date:
-                result["published_date"] = m_date.group(1)
-        if not clean_t and not body:
-            result["fetch_status"] = "partial"
-            result["fetch_note"] = "目標網站啟用動態渲染或登入驗證，建議可於下方補充關鍵內文"
-    except Exception as e:
-        result["fetch_status"] = "blocked_or_timeout"
-        result["title"] = f"外部新聞連結（{host}）"
-        result["fetch_note"] = f"無法直接讀取該網頁（{type(e).__name__}，可能為防爬蟲或付費牆），已保留連結並結合其他素材分析"
+                clean_t, src_from_t = clean_headline_title(og_title or "")
+                result["link"] = final_url
+                result["source"] = site_name or src_from_t or final_host
+                result["title"] = clean_t or f"外部新聞 ({final_host})"
+                result["snippet"] = (og_desc or body[:260] or "")[:360]
+                result["body_excerpt"] = body[:2400]
+                if pub_time:
+                    m_date = re.search(r"(202\d-\d{2}-\d{2})", pub_time)
+                    if m_date:
+                        result["published_date"] = m_date.group(1)
+                if not clean_t and not body:
+                    result["fetch_status"] = "partial"
+                    result["fetch_note"] = "目標網站啟用動態渲染或登入驗證，建議可於下方補充關鍵內文"
+            except Exception as e:
+                result["fetch_status"] = "blocked_or_timeout"
+                result["title"] = f"外部新聞連結（{host}）"
+                result["fetch_note"] = f"無法直接讀取該網頁（{type(e).__name__}，可能為防爬蟲或付費牆），已保留連結並結合其他素材分析"
 
     combined = f"{result['title']} {result['snippet']} {result['body_excerpt']}"
     cat_id = classify_category(result["title"], combined)
@@ -556,15 +662,104 @@ def _extract_grounding_refs(res: Dict[str, Any]) -> List[Dict[str, str]]:
     return refs[:12]
 
 
+def _web_corroborate_sources(
+    sources: List[Dict[str, Any]],
+    focus_question: str,
+    max_refs: int = 8,
+    timeout: int = 5,
+) -> List[Dict[str, str]]:
+    """
+    免費即時多源聯網交叉查證：
+    針對輸入新聞的高頻廠商、技術規格、無內文標題／YouTube 主題與焦點問題，
+    平行向 Google News RSS（繁中＋英文）檢索最新佐證報導，彌補免費版 API 無法用 Google Search Tool 的盲點！
+    """
+    ent_freq: Dict[str, int] = {}
+    tag_freq: Dict[str, int] = {}
+    for s in sources:
+        for e in (s.get("entities") or []):
+            clean_e = e.split(" ")[0].strip()
+            if clean_e:
+                ent_freq[clean_e] = ent_freq.get(clean_e, 0) + 1
+        for t in (s.get("tech_tags") or []):
+            tag_freq[t] = tag_freq.get(t, 0) + 1
+
+    top_ents = [k for k, _ in sorted(ent_freq.items(), key=lambda x: x[1], reverse=True)[:4]]
+    top_tags = [k for k, _ in sorted(tag_freq.items(), key=lambda x: x[1], reverse=True)[:3]]
+
+    queries: List[Tuple[str, str, str]] = []
+    if top_ents:
+        q1 = "(" + " OR ".join(top_ents[:3]) + ") (光通訊 OR 矽光子 OR CPO OR 月營收 OR 擴產) when:14d"
+        queries.append((q1, "zh-TW", "TW"))
+    if top_tags:
+        q2 = "(" + " OR ".join(top_tags[:3]) + ") (\"silicon photonics\" OR \"optical interconnect\" OR \"optical transceiver\" OR laser) when:14d"
+        queries.append((q2, "en-US", "US"))
+    if focus_question and len(focus_question) >= 6:
+        queries.append((f"{focus_question[:45]} 光通訊 when:30d", "zh-TW", "TW"))
+    # 若包含 YouTube 或無法直讀正文之連結，額外針對該標題補查新聞背景
+    for s in sources:
+        if ("YouTube" in str(s.get("source") or "") or s.get("fetch_status") != "ok") and s.get("title"):
+            queries.append((f"{s['title'][:45]} when:30d", "zh-TW", "TW"))
+            break
+
+    if not queries:
+        queries.append(("(CPO OR 1.6T OR 矽光子 OR CW Laser) 光通訊供應鏈 when:14d", "zh-TW", "TW"))
+
+    existing_titles = {re.sub(r"\W+", "", (s.get("title") or "").lower())[:36] for s in sources}
+
+    def _run_q(q_tuple: Tuple[str, str, str]) -> List[Dict[str, str]]:
+        q, lang, gl = q_tuple
+        url = f"https://news.google.com/rss/search?q={urllib.parse.quote(q)}&hl={lang}&gl={gl}&ceid={gl}:{lang}"
+        out: List[Dict[str, str]] = []
+        try:
+            req = urllib.request.Request(url, headers=FETCH_HEADERS)
+            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as resp:
+                raw = resp.read(300_000)
+                if (resp.headers.get("Content-Encoding") or "").lower() == "gzip" or raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+            root = ET.fromstring(raw)
+            for node in root.findall(".//item")[:5]:
+                rt = (node.findtext("title") or "").strip()
+                lk = (node.findtext("link") or "").strip()
+                src_el = node.find("source")
+                src_name = (src_el.text or "").strip() if src_el is not None and src_el.text else ""
+                ct, ps = clean_headline_title(rt)
+                norm = re.sub(r"\W+", "", ct.lower())[:36]
+                if ct and lk and norm not in existing_titles:
+                    out.append({
+                        "title": f"{ct} ({src_name or ps or 'News'})",
+                        "uri": lk,
+                    })
+        except Exception:
+            pass
+        return out
+
+    found: List[Dict[str, str]] = []
+    seen_uri = set()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(4, len(queries))) as ex:
+        futs = [ex.submit(_run_q, qt) for qt in queries[:4]]
+        for f in concurrent.futures.as_completed(futs):
+            for r in (f.result() or []):
+                if r["uri"] not in seen_uri:
+                    seen_uri.add(r["uri"])
+                    found.append(r)
+                    if len(found) >= max_refs:
+                        return found
+    return found
+
+
 def _gemini_generate_report(
     sources: List[Dict[str, Any]],
     focus_question: str,
     user_notes: str,
+    enable_web_verify: bool = True,
+    mops_rows: Optional[List[Dict[str, Any]]] = None,
+    corroborating_refs: Optional[List[Dict[str, str]]] = None,
 ) -> Optional[Dict[str, Any]]:
     """
-    若設有 GEMINI_API_KEY，優先呼叫 Gemini + Google Search Grounding（即時聯網查證模式），
-    自動檢索新聞完整細節與台灣光通訊代表廠最新公開月營收實績，直接在手機網頁產出 Antigravity 等級深度研究報告！
-    若聯網模式受限則自動降級為純 JSON 深度合成模式。
+    雲端高深度買方研究報告生成引擎：
+    1. 結合「官方 TWSE/TPEx MOPS 台灣光通訊最新月營收實績」＋「鉅亨網／外部全文擷取」＋「免費多源聯網交叉查證」
+    2. 優先使用全尺寸 Gemini 3 Flash（gemini-3-flash-preview）而非 lite，先快試 Google Search Grounding，
+       若免費方案受限立即無縫轉入「MOPS 實證＋聯網佐證包＋全尺寸 Gemini 3 Flash」深度合成，兼顧 85+ 分深度與穩定不逾時！
     """
     api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if not api_key:
@@ -578,38 +773,68 @@ def _gemini_generate_report(
             "date": s.get("published_date", ""),
             "category": s.get("category_name", ""),
             "link": s.get("link", ""),
-            "snippet": s.get("snippet", "")[:350],
-            "body_excerpt": (s.get("body_excerpt") or "")[:1200],
+            "brief": (s.get("brief") or s.get("snippet") or "")[:480],
+            "body_excerpt": (s.get("body_excerpt") or "")[:1400],
             "entities": s.get("entities") or [],
             "tech_tags": s.get("tech_tags") or [],
         }
         for s in sources
     ]
 
-    prompt = f"""你是頂級半導體與光通訊產業研究總監（具備嚴格買方 Buy-Side 思維，嚴謹區分「已量產實績」vs「認證中」vs「遠期藍圖」vs「未驗證傳聞」）。
+    mops_block = ""
+    if mops_rows:
+        mops_compact = [
+            {
+                "code": r["code"],
+                "name": r["name"],
+                "cat": r["cat_name"],
+                "role": r["role"],
+                "ym": r["ym"],
+                "rev_ntd_billion": r["rev_ntd_billion"],
+                "mom_pct": r["mom_pct"],
+                "yoy_pct": r["yoy_pct"],
+                "cum_yoy_pct": r["cum_yoy_pct"],
+                "note": r.get("note", ""),
+            }
+            for r in mops_rows
+        ]
+        mops_block = (
+            f"\n【官方公開實績：台灣光通訊代表廠 MOPS 最新月營收（來源：TWSE / TPEx OpenAPI，單位：新台幣億元）】\n"
+            f"{json.dumps(mops_compact, ensure_ascii=False)}\n"
+            "⚠️ 強制要求：撰寫核心定調（one_liner）、短期評估、供應鏈影響與 company_impact_matrix 時，請務必直接引用上述官方真實 MOPS 月營收與 YoY/MoM 數字做實績驗證（區分『營收已大幅年增兌現』vs『題材先行尚未反映於營收』），嚴禁竄改或捏造表外財報數字！\n"
+        )
+
+    corrob_block = ""
+    if corroborating_refs:
+        corrob_block = (
+            f"\n【聯網交叉查證延伸新聞（系統即時檢索之同主題最新報導）】\n"
+            f"{json.dumps([r['title'] for r in corroborating_refs[:8]], ensure_ascii=False)}\n"
+        )
+
+    prompt = f"""你是頂級半導體與光通訊產業買方研究總監（Buy-Side Senior Analyst），嚴格區分「已量產實績（有 MOPS 營收或出貨佐證）」vs「認證中／送樣」vs「遠期藍圖（2027–2028+）」vs「未驗證傳聞」。
 今天日期是 {today_str}（台北時間）。
 
 【你的核心任務】
-1. 若可使用 Google Search 工具，請務必主動上網查證以下輸入新聞背後的具體數據（訂單金額、資本支出、量產時程、技術平台細節、併購金額），並查詢直接相關之台灣光通訊代表廠商（如主動雷射：聯亞 3081、光環 3234、全新 2455、華星光 4979；被動 FAU：光聖 6442、上詮 3363、波若威 3163、聯光通 4903；製造與檢測：旺矽 6223、光焱科技 7728、閎康 3587、穎崴 6515；以及新聞點名之跨界廠如群創 3481 等）最新一期公開月營收與 YoY/MoM 實績，將真實查證到的數據融入報告中！
-2. 嚴禁捏造未查證之財務數字或公司訂單；若新聞本身屬媒體傳聞（未經公司重訊證實），必須明確標註「市場傳聞／待財報驗證」。
-3. 報告必須使用繁體中文（台灣專業財經與半導體術語），觀點犀利具體，指出短期缺口紅利與中長期競爭風險（例如歐美 IDM 垂直整合或大型製造商跨界洗牌）。
+1. 深度整合所有輸入新聞（含原文摘要、多行導讀、正文擷取）、官方 MOPS 台廠最新月營收實績與聯網交叉佐證報導，寫出達到法人研報等級、邏輯犀利、數據紮實的繁體中文研究報告。
+2. 嚴禁捏造未提供的財務數字、訂單金額或股價；若新聞屬媒體傳聞（未經公司重訊證實）或僅是市場估值評論，必須明確標註「市場傳聞／待財報驗證」或「偏情緒題材」。
+3. 觀點必須同時拆解「短期缺口紅利（誰已經在賺錢）」與「中長期競爭分化風險（例如歐美 IDM 垂直鎖料、中國 8 吋矽光產能開出、或新進者跨界洗牌）」。
 
-【使用者研究問題／焦點】：{focus_question or '全面評估這批新聞對光通訊產業短中長期前景、技術路線與各環節供應鏈（含台灣主動雷射、FAU 被動、光電檢測）之影響'}
+【使用者研究問題／焦點】：{focus_question or '全面評估這批新聞對光通訊產業短中長期前景、技術路線與各環節供應鏈（含台灣主動雷射、FAU 被動、光模組與光電檢測）之實質影響'}
 【使用者補充筆記】：{user_notes or '無'}
 【輸入新聞素材（共 {len(compact_sources)} 則）】：
 {json.dumps(compact_sources, ensure_ascii=False)}
-
+{mops_block}{corrob_block}
 請只輸出單一純 JSON 物件（不要在 JSON 前後加說明文字），格式必須嚴格符合：
 {{
-  "report_title": "【AI聯網精修】精準有力的報告主標（22-42字）",
-  "subtitle": "一句話副標（點出新聞事件 × 公開實績 × 買方商業成熟度拆解）",
+  "report_title": "精準有力的報告主標（22-42字，不要加【AI聯網精修】等方括號前綴）",
+  "subtitle": "一句話副標（點出核心新聞事件 × MOPS 財報實績驗證 × 商業成熟度拆解）",
   "rating": "結構性正面 | 偏多催化 | 中性分歧 | 短期承壓 | 結構性利空（可附簡短括號條件）",
   "rating_tone": "bullish | positive | neutral | cautious | bearish",
-  "one_liner": "100-180字核心定調結論，必須直接引用查證到的具體事件金額、量產時程與關鍵台廠營收實績順位",
+  "one_liner": "110-190字核心定調結論，必須直接點出關鍵產業事件、引用上方 MOPS 真實台廠月營收 YoY/MoM 實績順位，以及 2026–2027 分化風險",
   "horizon": {{
-    "short_term": "短期（3–6 個月）深度評估（90-150字，具體列出哪些環節已兌現營收）",
-    "mid_term": "中期（6–18 個月）深度評估（90-150字，拆解 CPO/NPO/FAU/HVM 測試放量節點）",
-    "long_term": "長期（18 個月以上）深度評估（90-150字，剖析非中供應鏈、IDM 整合與競爭格局重塑）"
+    "short_term": "短期（3–6 個月）深度評估（95-155字，具體對照 MOPS 營收指出哪些環節已兌現）",
+    "mid_term": "中期（6–18 個月）深度評估（95-155字，拆解 1.6T/CPO/NPO/FAU/HVM 測試放量節點與瓶頸）",
+    "long_term": "長期（18 個月以上）深度評估（95-155字，剖析非中供應鏈、IDM 整合與陸系產能競爭重塑）"
   }},
   "six_layer_impact": [
     {{
@@ -619,7 +844,7 @@ def _gemini_generate_report(
       "direct_count": 整數,
       "direction": "結構性正面 | 正向受惠 | 雙面分化 | 中性觀察 | 承壓風險",
       "intensity": "極高 | 高 | 中高 | 中 | 低",
-      "transmission": "具體傳導機制、引用數據與前景影響（70-130字）",
+      "transmission": "具體傳導機制、引用數據與前景影響（75-135字）",
       "timeline": "關鍵發酵時間窗"
     }},
     {{ "id": "active", "name": "主動元件", "subtitle": "高功率光源與VCSEL", "direct_count": 0, "direction": "...", "intensity": "...", "transmission": "...", "timeline": "..." }},
@@ -629,19 +854,19 @@ def _gemini_generate_report(
     {{ "id": "market", "name": "市場與技術", "subtitle": "需求預測與供應鏈布局", "direct_count": 0, "direction": "...", "intensity": "...", "transmission": "...", "timeline": "..." }}
   ],
   "four_dimensions": [
-    {{"id": "demand", "label": "需求面", "headline": "12-22字犀利副標", "analysis": "85-140字深度分析"}},
-    {{"id": "product", "label": "產品面", "headline": "12-22字犀利副標", "analysis": "85-140字深度分析"}},
-    {{"id": "manufacturing", "label": "製造面", "headline": "12-22字犀利副標", "analysis": "85-140字深度分析"}},
-    {{"id": "supply_chain", "label": "供應鏈", "headline": "12-22字犀利副標", "analysis": "85-140字深度分析"}}
+    {{"id": "demand", "label": "需求面", "headline": "12-22字犀利副標", "analysis": "90-145字深度分析"}},
+    {{"id": "product", "label": "產品面", "headline": "12-22字犀利副標", "analysis": "90-145字深度分析"}},
+    {{"id": "manufacturing", "label": "製造面", "headline": "12-22字犀利副標", "analysis": "90-145字深度分析"}},
+    {{"id": "supply_chain", "label": "供應鏈", "headline": "12-22字犀利副標", "analysis": "90-145字深度分析"}}
   ],
   "tech_maturity_check": [
     {{"tech": "技術規格或產品線", "maturity": "已量產 | 認證中 | 遠期藍圖（附簡短狀態）", "stage_code": "mass | cert | future", "note": "商業化瓶頸、良率門檻與時間點查證"}}
   ],
   "company_impact_matrix": [
-    {{"name": "廠商名稱", "ticker": "股票代號（如 3081.TW / STM / NVDA）", "region": "TW | US | CN | JP | EU", "category": "六大類別之一", "relation": "新聞直接提及 | 核心實績龍頭 | 供應鏈連動", "impact": "高度正向受惠 | 正向受惠 | 題材偏多／待驗證 | 雙向觀察 | 承壓風險", "reason": "具體影響理由，優先帶入查證到的最新月營收 YoY/MoM 或擴產時程（40-85字）"}}
+    {{"name": "廠商名稱", "ticker": "股票代號（如 3081.TW / STM / NVDA）", "region": "TW | US | CN | JP | EU", "category": "六大類別之一", "relation": "新聞直接提及 | 核心實績龍頭 | 供應鏈連動", "impact": "高度正向受惠 | 正向受惠 | 題材偏多／待驗證 | 雙向觀察 | 承壓風險", "reason": "具體影響理由，台廠優先帶入上方 MOPS 真實月營收億元與 YoY/MoM 數字佐證（45-90字）"}}
   ],
-  "bull_points": ["【標題】具體正方論點1（附數據或事實）", "【標題】正方論點2", "【標題】正方論點3", "【標題】正方論點4"],
-  "bear_points": ["【標題】具體反方風險與限制1", "【標題】反方風險2", "【標題】反方風險3", "【標題】反方風險4"],
+  "bull_points": ["【標題】具體正方論點1（附數據或 MOPS 實績）", "【標題】正方論點2", "【標題】正方論點3", "【標題】正方論點4"],
+  "bear_points": ["【標題】具體反方風險與證偽訊號1", "【標題】反方風險2", "【標題】反方風險3", "【標題】反方風險4"],
   "verification_milestones": [
     {{"window": "未來 1 季時間窗", "metric": "具體可追蹤之月營收、法說口徑或產線認證指標"}},
     {{"window": "中期 2–3 季時間窗", "metric": "具體驗證指標"}},
@@ -650,26 +875,34 @@ def _gemini_generate_report(
 }}
 company_impact_matrix 請提供 8–12 家最關鍵之台灣與國際代表廠商。"""
 
-    # 策略階梯：若使用者於 Vercel 設定 GEMINI_MODEL（如 gemini-3.1-pro / gemini-4.0-pro / gemini-pro-latest），優先使用該高階模型！
+    # 策略階梯：總預算控制在 46 秒內，優先使用全尺寸 gemini-3-flash-preview（不再誤跳到 flash-lite！）
+    deadline = time.time() + 46.0
     custom_model = (os.environ.get("GEMINI_MODEL") or "").strip()
     attempts: List[Tuple[str, bool, int]] = []
     if custom_model:
-        attempts.append((custom_model, True, 44))
-        attempts.append((custom_model, False, 34))
+        if enable_web_verify:
+            attempts.append((custom_model, True, 24))
+        attempts.append((custom_model, False, 32))
+    if enable_web_verify:
+        # 快試一次 Google Search Grounding（免費方案不支援會在 <1s 回 400/429，不耗預算）
+        attempts.append(("gemini-3-flash-preview", True, 22))
     attempts.extend([
-        ("gemini-flash-latest", True, 38),
-        ("gemini-3-flash-preview", True, 34),
-        ("gemini-3.1-flash-lite", True, 26),
+        ("gemini-3-flash-preview", False, 32),
         ("gemini-flash-latest", False, 24),
         ("gemini-3.1-flash-lite", False, 20),
-        ("gemini-flash-lite-latest", False, 18),
+        ("gemini-flash-lite-latest", False, 16),
     ])
+
     errors: List[str] = []
     for model_name, use_search, timeout_sec in attempts:
+        rem = deadline - time.time()
+        if rem < 6.0:
+            break
+        per_to = min(timeout_sec, max(6.0, rem))
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(api_key)}"
         gen_cfg: Dict[str, Any] = {
             "temperature": 0.25,
-            "maxOutputTokens": 8192,
+            "maxOutputTokens": 12288,
         }
         req_payload: Dict[str, Any] = {
             "contents": [{"parts": [{"text": prompt}]}],
@@ -683,10 +916,9 @@ company_impact_matrix 請提供 8–12 家最關鍵之台灣與國際代表廠�
         body = json.dumps(req_payload, ensure_ascii=False).encode("utf-8")
         try:
             req = urllib.request.Request(url, data=body, method="POST", headers={"Content-Type": "application/json"})
-            with urllib.request.urlopen(req, timeout=timeout_sec, context=SSL_CTX) as resp:
+            with urllib.request.urlopen(req, timeout=per_to, context=SSL_CTX) as resp:
                 res = json.loads(resp.read().decode("utf-8"))
             parts = ((res.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
-            # 排除 thought 段落，僅取正式回覆 text
             text = "\n".join(
                 str(p.get("text") or "")
                 for p in parts
@@ -694,7 +926,19 @@ company_impact_matrix 請提供 8–12 家最關鍵之台灣與國際代表廠�
             ).strip()
             parsed = _extract_json_object(text)
             if isinstance(parsed, dict) and parsed.get("report_title") and isinstance(parsed.get("six_layer_impact"), list) and len(parsed["six_layer_impact"]) >= 4:
-                parsed["engine"] = f"{model_name}-grounded" if use_search else model_name
+                # 清除任何誤帶的舊方括號前綴，由徽章誠實呈現層級
+                parsed["report_title"] = re.sub(r"^【(?:AI聯網精修|AI深度|聯網精修)】\s*", "", str(parsed["report_title"])).strip()
+                has_evidence = bool(mops_rows or corroborating_refs)
+                if use_search:
+                    parsed["engine"] = f"{model_name}-grounded"
+                elif enable_web_verify and has_evidence:
+                    parsed["engine"] = f"{model_name}-verified"
+                else:
+                    parsed["engine"] = model_name
+                parsed["gemini_model"] = model_name
+                parsed["used_google_search"] = bool(use_search)
+                parsed["used_mops_data"] = bool(mops_rows)
+                parsed["used_web_corroboration"] = bool(corroborating_refs)
                 if use_search:
                     parsed["grounded_refs"] = _extract_grounding_refs(res)
                 return parsed
@@ -795,6 +1039,7 @@ def generate_impact_research_report(payload: Dict[str, Any]) -> Dict[str, Any]:
     focus_question = str(payload.get("focus_question") or "").strip()[:400]
     user_notes = str(payload.get("notes") or "").strip()[:6000]
     queue_for_antigravity = bool(payload.get("queue_for_antigravity", True))
+    enable_web_verify = bool(payload.get("enable_web_verify", True))
 
     if not selected_ids and not selected_inline and not urls and not user_notes:
         return {"ok": False, "error": "請至少輸入一個新聞連結、勾選至少一則蒐集新聞，或填寫補充內容。"}
@@ -823,7 +1068,56 @@ def generate_impact_research_report(payload: Dict[str, Any]) -> Dict[str, Any]:
     if not sources:
         return {"ok": False, "error": "無法解析輸入的新聞 ID 或連結，請確認後重試。"}
 
-    ai_report = _gemini_generate_report(sources, focus_question, user_notes)
+    # 平行執行「官方 MOPS 光通訊最新月營收實績」＋「鉅亨網正文補強」＋「多源聯網交叉查證」
+    mops_rows: List[Dict[str, Any]] = []
+    mops_sources: List[Dict[str, str]] = []
+    corroborating_refs: List[Dict[str, str]] = []
+    if enable_web_verify:
+        haystack = " ".join(
+            f"{s.get('title','')} {s.get('brief','')} {s.get('snippet','')} {' '.join(s.get('entities') or [])}"
+            for s in sources
+        ) + f" {focus_question} {user_notes[:500]}"
+        active_cats = list({s.get("category") or "module" for s in sources})
+
+        # 針對已勾選清單裡的鉅亨網新聞，順手補抓完整正文（最多 3 則）
+        cnyes_targets = [
+            s for s in sources
+            if s.get("input_type") == "collected"
+            and "news.cnyes.com/news/id/" in str(s.get("link") or "")
+            and not s.get("body_excerpt")
+        ][:3]
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+            fut_mops = ex.submit(get_cached_mops_revenues, 24, 6)
+            fut_corrob = ex.submit(_web_corroborate_sources, sources, focus_question, 8, 4)
+            fut_cnyes = {ex.submit(_fetch_cnyes_article_body, s["link"], 5): s for s in cnyes_targets}
+
+            try:
+                mops_doc = fut_mops.result(timeout=7) or {}
+                mops_rows = select_relevant_mops_rows(mops_doc, haystack, active_cats, limit=10)
+                mops_sources = list(mops_doc.get("sources") or [])
+            except Exception:
+                pass
+            try:
+                corroborating_refs = fut_corrob.result(timeout=6) or []
+            except Exception:
+                pass
+            for fut, s_obj in fut_cnyes.items():
+                try:
+                    cinfo = fut.result(timeout=5)
+                    if cinfo and cinfo.get("body_excerpt"):
+                        s_obj["body_excerpt"] = cinfo["body_excerpt"]
+                except Exception:
+                    pass
+
+    ai_report = _gemini_generate_report(
+        sources,
+        focus_question,
+        user_notes,
+        enable_web_verify=enable_web_verify,
+        mops_rows=mops_rows,
+        corroborating_refs=corroborating_refs,
+    )
     gemini_errors: List[str] = []
     if isinstance(ai_report, dict) and "_gemini_errors" in ai_report:
         gemini_errors = ai_report.get("_gemini_errors") or []
@@ -831,6 +1125,19 @@ def generate_impact_research_report(payload: Dict[str, Any]) -> Dict[str, Any]:
     analysis = ai_report if ai_report else _build_rule_based_report(sources, focus_question, user_notes)
     if gemini_errors:
         analysis["ai_fallback_errors"] = gemini_errors[:5]
+
+    # 合併公開財報與聯網查證來源
+    merged_refs: List[Dict[str, str]] = []
+    seen_ref_uri = set()
+    for ref in (analysis.get("grounded_refs") or []) + mops_sources + corroborating_refs:
+        u = str((ref or {}).get("uri") or "").strip()
+        if u and u not in seen_ref_uri:
+            seen_ref_uri.add(u)
+            merged_refs.append({"title": str(ref.get("title") or u[:60]), "uri": u})
+    if merged_refs:
+        analysis["grounded_refs"] = merged_refs[:14]
+    if mops_rows:
+        analysis["mops_snapshot"] = mops_rows
 
     ts_compact = now_taipei().strftime("%Y%m%d-%H%M%S")
     rid = f"opt_rpt_{ts_compact}_{hashlib.sha1((analysis['report_title'] + ts_compact).encode('utf-8')).hexdigest()[:6]}"

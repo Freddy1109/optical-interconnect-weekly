@@ -88,6 +88,7 @@ jobs:
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           mkdir -p /tmp/optical_bak
           cp data/daily_news.json data/weekly_archive.json data/update_status.json /tmp/optical_bak/
+          [ -f data/mops_optical_rev.json ] && cp data/mops_optical_rev.json /tmp/optical_bak/ || true
           for i in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
@@ -95,7 +96,9 @@ jobs:
             cp /tmp/optical_bak/daily_news.json data/daily_news.json
             cp /tmp/optical_bak/weekly_archive.json data/weekly_archive.json
             cp /tmp/optical_bak/update_status.json data/update_status.json
+            [ -f /tmp/optical_bak/mops_optical_rev.json ] && cp /tmp/optical_bak/mops_optical_rev.json data/mops_optical_rev.json || true
             git add data/daily_news.json data/weekly_archive.json data/update_status.json
+            [ -f data/mops_optical_rev.json ] && git add data/mops_optical_rev.json || true
             if git diff --cached --quiet; then
               echo "No changes to commit."
               exit 0

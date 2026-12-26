@@ -29,6 +29,7 @@ REDIS_KEY_ARCHIVE = "optical_weekly_archive_v1"
 REDIS_KEY_REPORTS = "optical_weekly_research_reports_v1"
 REDIS_KEY_QUEUE = "optical_weekly_research_queue_v1"
 REDIS_KEY_STATUS = "optical_weekly_update_status_v1"
+REDIS_KEY_MOPS = "optical_weekly_mops_rev_v1"
 
 
 def now_taipei() -> datetime.datetime:
