@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2026-12-28 00:53:00",
+  "updated_at": "2026-12-28 02:40:55",
   "schedule_note": "每日 08:00 固定更新前一日新聞摘要・每週一 08:00 自動彙整上週重點",
   "latest_daily_digest_date": "2026-12-26",
   "daily_digests": [
@@ -3072,8 +3072,8 @@
     "end_date": "2027-01-03",
     "status": "in_progress",
     "used_fallback_window": false,
-    "generated_at": "2026-12-28 00:53:00",
-    "total_news_count": 0,
+    "generated_at": "2026-12-28 02:40:55",
+    "total_news_count": 1,
     "sections": [
       {
         "id": "end_customer",
@@ -3107,9 +3107,69 @@
         "name": "光引擎與光模組",
         "subtitle": "3.2T / 6.4T 進展",
         "icon": "module",
-        "total_count": 0,
-        "highlights": [],
-        "all_items": []
+        "total_count": 1,
+        "highlights": [
+          {
+            "id": "opt_545562061497",
+            "title": "台積COUPE架構撐族群 台廠光學20強",
+            "bullet": "台積電COUPE架構引領矽光子趨勢，盤點台灣光學供應鏈20強佈局",
+            "snippet": "台積COUPE架構撐族群 台廠光學20強 三立新聞",
+            "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1IdXBBaDAtYndPM3VSU3lnRkwwYnBKd3ZDMkREV3N4WjJ5VGdtdXBqejFKNXotSzFmSlFwc1lqbjlIeUV2X2tDZ1NwQQ?oc=5",
+            "source": "三立新聞",
+            "lang": "zh-TW",
+            "category": "module",
+            "category_name": "光引擎與光模組",
+            "published_at": "2026-12-28 01:07:21",
+            "published_date": "2026-12-28",
+            "collected_at": "2026-12-28 02:39:36",
+            "entities": [
+              "台積電 TSMC"
+            ],
+            "tickers": [
+              "2330.TW / TSM"
+            ],
+            "tech_tags": [
+              "SiPh/PIC"
+            ],
+            "metrics": [],
+            "relevance": 3,
+            "brief": "📌 內容重點：本篇為產業盤點報導，聚焦台積電COUPE（Compact Universal Photonic Engine）架構如何成為AI資料中心光互連的技術標竿。文中梳理了台灣光學與光通訊供應鏈中，具備矽光子（SiPh）與PIC封裝能力的關鍵廠商，並分析其在先進製程整合下的競爭優勢。\n\n🔍 產業鏈影響：台積電的COUPE架構確立了矽光子整合路徑，直接帶動台灣上游晶圓代工與下游光模組封裝廠的技術升級，特別是針對800G/1.6T傳輸需求的FAU與光引擎整合需求。\n\n⭐ 閱讀建議：值得看。適合快速掌握台積電矽光子生態系中，各家台廠在技術分工與產能佈局上的定位，是釐清台股矽光子概念股基本面的入門參考。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          }
+        ],
+        "all_items": [
+          {
+            "id": "opt_545562061497",
+            "title": "台積COUPE架構撐族群 台廠光學20強",
+            "bullet": "台積電COUPE架構引領矽光子趨勢，盤點台灣光學供應鏈20強佈局",
+            "snippet": "台積COUPE架構撐族群 台廠光學20強 三立新聞",
+            "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1IdXBBaDAtYndPM3VSU3lnRkwwYnBKd3ZDMkREV3N4WjJ5VGdtdXBqejFKNXotSzFmSlFwc1lqbjlIeUV2X2tDZ1NwQQ?oc=5",
+            "source": "三立新聞",
+            "lang": "zh-TW",
+            "category": "module",
+            "category_name": "光引擎與光模組",
+            "published_at": "2026-12-28 01:07:21",
+            "published_date": "2026-12-28",
+            "collected_at": "2026-12-28 02:39:36",
+            "entities": [
+              "台積電 TSMC"
+            ],
+            "tickers": [
+              "2330.TW / TSM"
+            ],
+            "tech_tags": [
+              "SiPh/PIC"
+            ],
+            "metrics": [],
+            "relevance": 3,
+            "brief": "📌 內容重點：本篇為產業盤點報導，聚焦台積電COUPE（Compact Universal Photonic Engine）架構如何成為AI資料中心光互連的技術標竿。文中梳理了台灣光學與光通訊供應鏈中，具備矽光子（SiPh）與PIC封裝能力的關鍵廠商，並分析其在先進製程整合下的競爭優勢。\n\n🔍 產業鏈影響：台積電的COUPE架構確立了矽光子整合路徑，直接帶動台灣上游晶圓代工與下游光模組封裝廠的技術升級，特別是針對800G/1.6T傳輸需求的FAU與光引擎整合需求。\n\n⭐ 閱讀建議：值得看。適合快速掌握台積電矽光子生態系中，各家台廠在技術分工與產能佈局上的定位，是釐清台股矽光子概念股基本面的入門參考。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          }
+        ]
       },
       {
         "id": "testing",
@@ -3134,33 +3194,33 @@
       {
         "id": "demand",
         "label": "需求面",
-        "headline": "暫無新增終端動態",
-        "body": "本週暫無新增光通訊產業重點新聞（可能為週末或海外休市期間），可切換日期回顧或檢視每週總結。",
+        "headline": "矽光子技術需求隨AI算力激增",
+        "body": "隨著高效能運算需求攀升，市場對低功耗、高頻寬的矽光子技術展現強勁需求。台積電COUPE架構的推進，反映出終端客戶對於提升資料傳輸效率與降低延遲的迫切渴望。",
         "icon": "trend"
       },
       {
         "id": "product",
         "label": "產品面",
-        "headline": "暫無新增規格進展",
-        "body": "本週暫無新增光通訊產業重點新聞（可能為週末或海外休市期間），可切換日期回顧或檢視每週總結。",
+        "headline": "COUPE架構定義次世代光模組標準",
+        "body": "台積電COUPE技術將光學元件與電子晶片高度整合，成為矽光子領域的核心架構。此技術趨勢正引導光模組朝向更小型化、高整合度發展，重新定義未來光引擎的產品規格。",
         "icon": "layers"
       },
       {
         "id": "manufacturing",
         "label": "製造面",
-        "headline": "暫無新增量測動態",
-        "body": "本週暫無新增光通訊產業重點新聞（可能為週末或海外休市期間），可切換日期回顧或檢視每週總結。",
+        "headline": "先進封裝技術成為光電整合關鍵",
+        "body": "COUPE架構的實踐仰賴精密的光電封裝技術。製造端正聚焦於如何將光學元件精準導入半導體製程，透過異質整合提升良率，這已成為台灣光學供應鏈在製造端的競爭核心。",
         "icon": "factory"
       },
       {
         "id": "supply_chain",
         "label": "供應鏈",
-        "headline": "持續追蹤跨市場動向",
-        "body": "本週暫無新增光通訊產業重點新聞（可能為週末或海外休市期間），可切換日期回顧或檢視每週總結。",
+        "headline": "台灣光學供應鏈二十強佈局成形",
+        "body": "圍繞台積電COUPE架構，台灣光學供應鏈前二十強已展開深度佈局。從上游材料到下游封測，產業鏈正加速整合，形成完整的矽光子生態系，鞏固台灣在全球光通訊市場的戰略地位。",
         "icon": "globe"
       }
     ],
-    "observation_engine": "rule-synthesizer"
+    "observation_engine": "gemini"
   },
   "latest_finalized_week_id": "2026-W52",
   "issues": [
@@ -3173,8 +3233,8 @@
       "end_date": "2026-12-27",
       "status": "finalized",
       "used_fallback_window": false,
-      "generated_at": "2026-12-28 00:53:00",
-      "total_news_count": 137,
+      "generated_at": "2026-12-28 02:40:35",
+      "total_news_count": 139,
       "sections": [
         {
           "id": "end_customer",
@@ -3773,7 +3833,7 @@
           "name": "主動元件",
           "subtitle": "高功率光源與VCSEL",
           "icon": "chip",
-          "total_count": 32,
+          "total_count": 34,
           "highlights": [
             {
               "id": "opt_8b988d993212",
@@ -3961,6 +4021,35 @@
               "metrics": [],
               "relevance": 6,
               "brief": "📌 內容重點：意法半導體透過收購InP雷射技術，整合四大關鍵技術打造最新的AI光互連平台。此技術專文詳細介紹了如何將InP雷射與矽光子平台結合，以實現更高效的資料傳輸，是AI硬體架構的重要突破。\n\n🔍 產業鏈影響：此技術整合將改變光收發模組的設計架構，對InP晶圓、磊晶與封裝測試廠商而言，意味著技術規格升級與供應鏈重組的挑戰。\n\n⭐ 閱讀建議：【必看】技術專文，詳細解析了InP與矽光子整合的技術細節，對於深入了解AI光互連技術路徑的專業讀者極具價值。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_577ee3445251",
+              "title": "源杰科技再接雷射晶片大單 近40天三筆訂單約為去年營收10倍",
+              "bullet": "源杰科技雷射晶片接獲大單，近40天訂單量達去年營收10倍",
+              "snippet": "源杰科技再接雷射晶片大單 近40天三筆訂單約為去年營收10倍 優分析 UAnalyze",
+              "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBRUFE2dVpIUVR5dGVDcEx5SnN6QXlCQWduTFloc01hN3RDSXpha0dBLUo0RDJwd05tRzNidFJKVmhkOTZaTGJJX0psTGlOVk4xQ1FaYXBR?oc=5",
+              "source": "優分析 UAnalyze",
+              "lang": "zh-TW",
+              "category": "active",
+              "category_name": "主動元件",
+              "published_at": "2026-12-22 18:43:00",
+              "published_date": "2026-12-22",
+              "collected_at": "2026-12-28 02:39:36",
+              "entities": [
+                "源杰科技"
+              ],
+              "tickers": [
+                "688498.SH"
+              ],
+              "tech_tags": [],
+              "metrics": [
+                "10倍"
+              ],
+              "relevance": 6,
+              "brief": "📌 內容重點：本篇為財報與營運快訊，報導源杰科技近期接獲大量雷射晶片訂單，數據顯示近40天內的三筆訂單總額已達去年全年營收的10倍。文中分析了訂單激增的背景，主要受惠於AI資料中心對高速光模組光源的強勁需求。\n\n🔍 產業鏈影響：源杰科技的訂單爆發反映了中國光通訊供應鏈在高速雷射晶片領域的產能擴張，對全球光模組市場的供應鏈平衡與價格競爭格局有顯著影響。\n\n⭐ 閱讀建議：值得看。建議關注該公司產能擴充進度與良率表現，這對於評估高速雷射晶片市場的供需缺口以及相關供應鏈的獲利能力至關重要。",
               "ai_polished": true,
               "brief_ai": true,
               "brief_version": 2
@@ -4414,35 +4503,6 @@
               ],
               "relevance": 3,
               "brief": "📌 內容重點：受美國晶片出口管制政策影響，市場擔憂Coherent在中國市場的業務將受重創，導致股價單日大跌14%。該報導分析了地緣政治對AI硬體供應鏈的負面衝擊，並反映了投資人對高階光通訊元件出口限制的恐慌情緒。\n\n🔍 產業鏈影響：Coherent作為全球光通訊與雷射技術龍頭，其股價波動反映了市場對全球供應鏈斷鏈的擔憂，這將促使客戶加速尋求非中系供應鏈的替代方案，對台廠而言可能帶來轉單機會。\n\n⭐ 閱讀建議：值得看。建議關注文中對於出口管制影響範圍的分析，以及市場對Coherent營收預期的修正，這有助於判斷後續光通訊產業的風險溢價。",
-              "ai_polished": true,
-              "brief_ai": true,
-              "brief_version": 2
-            },
-            {
-              "id": "opt_b96ba3b3ea4b",
-              "title": "光通訊上演兩樣情！達發逆勢漲停、聯亞利多失靈 法人揭明年成長底牌：它兩年產能拚6倍",
-              "bullet": "光通訊個股兩樣情，達發漲停與聯亞利多失靈並存",
-              "snippet": "光通訊上演兩樣情！達發逆勢漲停、聯亞利多失靈 法人揭明年成長底牌：它兩年產能拚6倍 旺得富理財網",
-              "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFAwV016cTluYmRac0pGQ0xpeEJLS1JPcXlhMFBYVklscTlrRVpFUkdvWm9xZE44MVJmX21oNnhTMmNudHlXTU5idGFmOG13SndsNjJfNmRKUzhKRmtoYjNVaFN4M0staVlqT0E?oc=5",
-              "source": "旺得富理財網",
-              "lang": "zh-TW",
-              "category": "active",
-              "category_name": "主動元件",
-              "published_at": "2026-12-22 16:34:36",
-              "published_date": "2026-12-22",
-              "collected_at": "2026-12-26 11:33:55",
-              "entities": [
-                "聯亞"
-              ],
-              "tickers": [
-                "3081.TW"
-              ],
-              "tech_tags": [],
-              "metrics": [
-                "6倍"
-              ],
-              "relevance": 6,
-              "brief": "📌 內容重點：光通訊族群表現分歧，達發逆勢漲停，而聯亞則因利多消息未能帶動股價，法人分析指出，市場正根據各廠在AI與矽光子領域的產能擴張潛力進行重新定價。法人特別看好某廠商兩年內產能翻倍的成長潛力，顯示市場對具備實質產能擴張能力的個股給予較高評價。\n\n🔍 產業鏈影響：此現象反映了光通訊產業進入「產能為王」的階段，具備明確產能擴張計畫與客戶訂單保障的廠商，將在後續的AI資料中心建設潮中脫穎而出。\n\n⭐ 閱讀建議：必看。文中提到的法人觀點與產能擴張分析，對於評估台系光通訊廠的長期成長動能與投資價值具有極高參考價值，建議深入了解各廠產能規劃。",
               "ai_polished": true,
               "brief_ai": true,
               "brief_version": 2
@@ -4946,6 +5006,33 @@
               "brief_version": 2
             },
             {
+              "id": "opt_788b7716a33a",
+              "title": "Corning Rides on AI Infrastructure Strength: Will it Sustain?",
+              "bullet": "康寧受惠AI基礎設施需求，分析師評估其成長動能是否具備持續性",
+              "snippet": "Corning Rides on AI Infrastructure Strength: Will it Sustain? The Globe and Mail",
+              "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPRGZxLUZkdHhacm5XbWg1RGtzaW42WEJqZjFYMzBQdHVWS1QtSl9HN1pxVnZVQzE5V0FBNTdoTTR4empia1NmM2w0X09aNVFuQTVYdFJIYjlrVmZFRl9SMUhzUFQ5LUhvb05PRUJMQmFHTHk0V0ZNQm5lR3k4NFVEUjdIRlY2b3AzOGQ0b0JXdWhhTVZFWWQweWdGLVU3ejRXZ1ZlX3paMXE4SUNzZTNMY0kyWndUc0Z5c2lOektuWXdQZklLWmUxSGRGaVZ4RXI2SjNzRWVqQnFjYk0?oc=5",
+              "source": "The Globe and Mail",
+              "lang": "en-US",
+              "category": "passive",
+              "category_name": "被動元件",
+              "published_at": "2026-12-25 18:43:53",
+              "published_date": "2026-12-25",
+              "collected_at": "2026-12-28 02:39:36",
+              "entities": [
+                "Corning 康寧"
+              ],
+              "tickers": [
+                "GLW (US)"
+              ],
+              "tech_tags": [],
+              "metrics": [],
+              "relevance": 3,
+              "brief": "📌 內容重點：本文為外電市場分析，探討康寧（Corning）在AI資料中心光纖基礎設施需求激增下的營運表現。文中分析了康寧在光纖連接器與高密度光纜的市場佔有率，並針對其AI相關營收佔比是否足以支撐長期股價成長提出質疑與論點。\n\n🔍 產業鏈影響：康寧作為光通訊基礎設施的龍頭，其出貨動能直接反映全球AI資料中心對實體光纖佈建的擴張速度，對下游光模組與交換器廠商的供應鏈穩定性具指標意義。\n\n⭐ 閱讀建議：參考。若關注AI基礎設施的資本支出（CapEx）趨勢，可點閱了解康寧對未來幾季光纖需求量的預估，但針對股價估值部分建議保持客觀審視。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
               "id": "opt_10d3975f1df2",
               "title": "Corning Inc (GLW) Stock Price, Quote, News & History",
               "bullet": "康寧（Corning）股價與市場動態分析，關注光纖與光連接解決方案的市場表現。",
@@ -4968,33 +5055,6 @@
               "metrics": [],
               "relevance": 3,
               "brief": "📌 內容重點：本文為康寧公司（Corning）的股價與市場資訊彙整。作為全球光纖與光連接技術的龍頭，康寧的表現直接反映了全球資料中心基礎設施建設的進度，特別是在高密度光纖布線與連接器市場的競爭力。\n\n🔍 產業鏈影響：康寧在光纖基礎設施的市佔率與技術標準制定，對光通訊上游元件廠有指標意義，其產品需求直接連動資料中心光互連的整體建置規模。\n\n⭐ 略過。此為公開市場資訊彙整，缺乏具體的產業分析觀點或新技術進展，對專業買方分析師而言資訊密度過低。",
-              "ai_polished": true,
-              "brief_ai": true,
-              "brief_version": 2
-            },
-            {
-              "id": "opt_24da2f1b5da9",
-              "title": "Corning Rides on AI Infrastructure Strength: Will it Sustain?",
-              "bullet": "康寧受惠AI基建需求，成長動能能否持續成市場焦點",
-              "snippet": "Corning Rides on AI Infrastructure Strength: Will it Sustain? Zacks Investment Research",
-              "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOXzlBdTljOUZEQ1hUa193bmlJT0hULTkzQWN3bDNXcjFFVDFKQlNoNXJqc3B5MGVOYXNBbzN0N0NnYUoxVmZoODNNQ0VGMlpMbUNLUFR3Xzd0OGt4S0VtUFY0YndzbmI1WFNnU2ZDQmVCTmpTRWNJdHdJM1huVl9xUC1RSlpJVzVNMEdjWG95S2JINTJnMDczSHdnSlJtR2lJZGc?oc=5",
-              "source": "Zacks Investment Research",
-              "lang": "en-US",
-              "category": "passive",
-              "category_name": "被動元件",
-              "published_at": "2026-12-24 19:30:57",
-              "published_date": "2026-12-24",
-              "collected_at": "2026-12-28 00:49:35",
-              "entities": [
-                "Corning 康寧"
-              ],
-              "tickers": [
-                "GLW (US)"
-              ],
-              "tech_tags": [],
-              "metrics": [],
-              "relevance": 3,
-              "brief": "📌 內容重點：Zacks分析康寧在AI基礎建設需求下的表現，探討其光纖與連接解決方案的成長是否具備可持續性。報告分析了康寧在資料中心佈局的競爭優勢與潛在風險。此為美股估值評論。\n\n🔍 產業鏈影響：康寧作為光纖基礎設施龍頭，其出貨量反映了全球資料中心光互連的建置速度，對下游光模組與光纖連接器廠商的訂單能見度有直接連動。\n\n⭐ 閱讀建議：參考。文章多為財務面與市場情緒分析，對於理解光纖基礎設施的長期需求趨勢有幫助，但缺乏具體技術規格變動資訊。",
               "ai_polished": true,
               "brief_ai": true,
               "brief_version": 2
@@ -6203,29 +6263,29 @@
         {
           "id": "demand",
           "label": "需求面",
-          "headline": "AI基建瓶頸浮現，CPO出貨啟動",
-          "body": "輝達Vera Rubin量產帶動CPO正式出貨，雖面臨電力與融資瓶頸，但AI資料中心升級1.6T/3.2T趨勢明確，OCS全光交換器將接棒成為網通新成長動能。",
+          "headline": "AI基建瓶頸顯現，CPO與資安需求並行",
+          "body": "AI基建受電力與融資限制，推升網通廠轉型壓力。輝達Vera Rubin量產帶動CPO正式出貨，結合量子密鑰分發技術崛起，驅動高效能傳輸與資安升級之剛性需求。",
           "icon": "trend"
         },
         {
           "id": "product",
           "label": "產品面",
-          "headline": "矽光子技術演進，NPO先行CPO接力",
-          "body": "2028年光引擎需求看漲，技術路徑由NPO先行，待FAU成熟後轉向CPO。同時，QKD量子密鑰與STMicro的InP雷射整合平台，正定義下一代AI光互連標準。",
+          "headline": "1.6T時代降臨，OCS與CPO技術共構核心",
+          "body": "資料中心向1.6T/3.2T演進，OCS全光交換器接棒成為新引擎。NPO技術先行，待FAU成熟後CPO將全面爆發；意法半導體整合InP雷射，強化AI光互連平台佈局。",
           "icon": "layers"
         },
         {
           "id": "manufacturing",
           "label": "製造面",
-          "headline": "自動化設備與晶片控股強化製造",
-          "body": "英集芯與華為透過併購與投資強化高速晶片佈局，ficonTEC深耕矽光子自動化設備。製造端正克服FAU技術瓶頸，以支撐CPO產能節奏並應對出口管制風險。",
+          "headline": "自動化與晶片整合，製造體系邁向精密",
+          "body": "ficonTEC深耕矽光子自動化設備，構建全球關鍵製造體系。英集芯與華為透過併購與投資強化高速晶片自主化，應對高精密光引擎與光模組在量產階段的技術挑戰。",
           "icon": "factory"
         },
         {
           "id": "supply_chain",
           "label": "供應鏈",
-          "headline": "地緣政治升級，台廠供應鏈迎轉機",
-          "body": "美中晶片戰與磷化銦出口管制衝擊Coherent等美商，卻為聯亞、上詮、光聖等台系供應鏈帶來轉機。2027年供應鏈地圖顯示台廠在CPO與矽光子佈局已具關鍵地位。",
+          "headline": "地緣政治衝擊升級，台廠供應鏈迎轉機",
+          "body": "美中出口管制升級，磷化銦限制影響併購案與指標股表現。台廠憑藉CPO技術佈局與完整供應鏈地圖，在技術封鎖風險中成為輝達等大廠分散風險與穩定供貨的關鍵轉機。",
           "icon": "globe"
         }
       ],

@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-28 00:52:33",
+  "updated_at": "2026-12-28 02:40:23",
   "last_trigger": "22:00",
   "last_slot": "22:00",
-  "fetched_raw_count": 179,
-  "new_added_count": 7,
-  "total_count": 181,
-  "today_count": 0,
+  "fetched_raw_count": 178,
+  "new_added_count": 4,
+  "total_count": 184,
+  "today_count": 1,
   "category_counts": {
     "end_customer": 17,
-    "active": 33,
+    "active": 35,
     "passive": 38,
-    "module": 57,
+    "module": 58,
     "testing": 23,
     "market": 13
   },
@@ -356,6 +356,35 @@
     }
   ],
   "items": [
+    {
+      "id": "opt_545562061497",
+      "title": "台積COUPE架構撐族群 台廠光學20強",
+      "bullet": "台積電COUPE架構引領矽光子趨勢，盤點台灣光學供應鏈20強佈局",
+      "snippet": "台積COUPE架構撐族群 台廠光學20強 三立新聞",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1IdXBBaDAtYndPM3VSU3lnRkwwYnBKd3ZDMkREV3N4WjJ5VGdtdXBqejFKNXotSzFmSlFwc1lqbjlIeUV2X2tDZ1NwQQ?oc=5",
+      "source": "三立新聞",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-28 01:07:21",
+      "published_date": "2026-12-28",
+      "collected_at": "2026-12-28 02:39:36",
+      "entities": [
+        "台積電 TSMC"
+      ],
+      "tickers": [
+        "2330.TW / TSM"
+      ],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 3,
+      "brief": "📌 內容重點：本篇為產業盤點報導，聚焦台積電COUPE（Compact Universal Photonic Engine）架構如何成為AI資料中心光互連的技術標竿。文中梳理了台灣光學與光通訊供應鏈中，具備矽光子（SiPh）與PIC封裝能力的關鍵廠商，並分析其在先進製程整合下的競爭優勢。\n\n🔍 產業鏈影響：台積電的COUPE架構確立了矽光子整合路徑，直接帶動台灣上游晶圓代工與下游光模組封裝廠的技術升級，特別是針對800G/1.6T傳輸需求的FAU與光引擎整合需求。\n\n⭐ 閱讀建議：值得看。適合快速掌握台積電矽光子生態系中，各家台廠在技術分工與產能佈局上的定位，是釐清台股矽光子概念股基本面的入門參考。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
     {
       "id": "opt_2ea5deb0e746",
       "title": "Bernstein 50場路演揭AI產業分歧！亞洲投資人偏悲觀、電力與融資成新瓶頸",
@@ -940,6 +969,33 @@
       ],
       "relevance": 4,
       "brief": "📌 內容重點：經濟部長龔明鑫透露台積電董事長魏哲家採取「吃光桌上食物」策略，透過大量訂單訓練良率，不給對手練兵機會。台灣今年經濟成長率有望衝上13.54%，主因是AI革命與非紅供應鏈布局，台積電最先進技術與產能將持續留台。此為產業政策與企業戰略報導。\n\n🔍 產業鏈影響：台積電的產能策略直接決定了全球矽光子與AI晶片的供應穩定度，其持續深耕台灣的決策，有利於台灣光通訊與半導體供應鏈的群聚效應。\n\n⭐ 閱讀建議：參考。內容多為政策與戰略回顧，對於具體光通訊技術細節著墨較少，適合了解產業宏觀環境與台積電競爭邏輯的讀者。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_788b7716a33a",
+      "title": "Corning Rides on AI Infrastructure Strength: Will it Sustain?",
+      "bullet": "康寧受惠AI基礎設施需求，分析師評估其成長動能是否具備持續性",
+      "snippet": "Corning Rides on AI Infrastructure Strength: Will it Sustain? The Globe and Mail",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPRGZxLUZkdHhacm5XbWg1RGtzaW42WEJqZjFYMzBQdHVWS1QtSl9HN1pxVnZVQzE5V0FBNTdoTTR4empia1NmM2w0X09aNVFuQTVYdFJIYjlrVmZFRl9SMUhzUFQ5LUhvb05PRUJMQmFHTHk0V0ZNQm5lR3k4NFVEUjdIRlY2b3AzOGQ0b0JXdWhhTVZFWWQweWdGLVU3ejRXZ1ZlX3paMXE4SUNzZTNMY0kyWndUc0Z5c2lOektuWXdQZklLWmUxSGRGaVZ4RXI2SjNzRWVqQnFjYk0?oc=5",
+      "source": "The Globe and Mail",
+      "lang": "en-US",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-25 18:43:53",
+      "published_date": "2026-12-25",
+      "collected_at": "2026-12-28 02:39:36",
+      "entities": [
+        "Corning 康寧"
+      ],
+      "tickers": [
+        "GLW (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3,
+      "brief": "📌 內容重點：本文為外電市場分析，探討康寧（Corning）在AI資料中心光纖基礎設施需求激增下的營運表現。文中分析了康寧在光纖連接器與高密度光纜的市場佔有率，並針對其AI相關營收佔比是否足以支撐長期股價成長提出質疑與論點。\n\n🔍 產業鏈影響：康寧作為光通訊基礎設施的龍頭，其出貨動能直接反映全球AI資料中心對實體光纖佈建的擴張速度，對下游光模組與交換器廠商的供應鏈穩定性具指標意義。\n\n⭐ 閱讀建議：參考。若關注AI基礎設施的資本支出（CapEx）趨勢，可點閱了解康寧對未來幾季光纖需求量的預估，但針對股價估值部分建議保持客觀審視。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -1532,33 +1588,6 @@
       "brief_version": 2
     },
     {
-      "id": "opt_24da2f1b5da9",
-      "title": "Corning Rides on AI Infrastructure Strength: Will it Sustain?",
-      "bullet": "康寧受惠AI基建需求，成長動能能否持續成市場焦點",
-      "snippet": "Corning Rides on AI Infrastructure Strength: Will it Sustain? Zacks Investment Research",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOXzlBdTljOUZEQ1hUa193bmlJT0hULTkzQWN3bDNXcjFFVDFKQlNoNXJqc3B5MGVOYXNBbzN0N0NnYUoxVmZoODNNQ0VGMlpMbUNLUFR3Xzd0OGt4S0VtUFY0YndzbmI1WFNnU2ZDQmVCTmpTRWNJdHdJM1huVl9xUC1RSlpJVzVNMEdjWG95S2JINTJnMDczSHdnSlJtR2lJZGc?oc=5",
-      "source": "Zacks Investment Research",
-      "lang": "en-US",
-      "category": "passive",
-      "category_name": "被動元件",
-      "published_at": "2026-12-24 19:30:57",
-      "published_date": "2026-12-24",
-      "collected_at": "2026-12-28 00:49:35",
-      "entities": [
-        "Corning 康寧"
-      ],
-      "tickers": [
-        "GLW (US)"
-      ],
-      "tech_tags": [],
-      "metrics": [],
-      "relevance": 3,
-      "brief": "📌 內容重點：Zacks分析康寧在AI基礎建設需求下的表現，探討其光纖與連接解決方案的成長是否具備可持續性。報告分析了康寧在資料中心佈局的競爭優勢與潛在風險。此為美股估值評論。\n\n🔍 產業鏈影響：康寧作為光纖基礎設施龍頭，其出貨量反映了全球資料中心光互連的建置速度，對下游光模組與光纖連接器廠商的訂單能見度有直接連動。\n\n⭐ 閱讀建議：參考。文章多為財務面與市場情緒分析，對於理解光纖基礎設施的長期需求趨勢有幫助，但缺乏具體技術規格變動資訊。",
-      "ai_polished": true,
-      "brief_ai": true,
-      "brief_version": 2
-    },
-    {
       "id": "opt_ac53981f2f0a",
       "title": "2027 台灣光通訊供應鏈地圖：聯亞、上詮、光聖各做什麼？",
       "bullet": "2027台灣光通訊供應鏈地圖：聯亞、上詮、光聖技術佈局解析。",
@@ -2093,6 +2122,33 @@
       "relevance": 3,
       "ai_polished": true,
       "brief": "📌 內容重點：意法半導體（ST）發表ST Lumiere平台，旨在透過光互連技術解決AI資料中心內部銅線傳輸的頻寬與功耗瓶頸。文章解析了該技術的架構優勢與應用場景，屬技術專文。\n\n🔍 產業鏈影響：ST的技術方案若能普及，將加速資料中心從銅互連轉向光互連，對矽光子（SiPh）模組與光引擎供應鏈帶來新的技術標準與市場機會。\n\n⭐ 閱讀建議：【必看】對於關注資料中心架構演進與矽光子技術路徑的讀者，此文提供了關鍵的技術細節，是理解未來光互連趨勢的重要參考。",
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_5f9ceda840c6",
+      "title": "Analysis: AI Datacenter Networking Vendor Spotlight – Lumentum, Key Laser Supplier",
+      "bullet": "Lumentum雷射晶片技術分析：AI資料中心網路供應商關鍵地位評估",
+      "snippet": "Analysis: AI Datacenter Networking Vendor Spotlight – Lumentum, Key Laser Supplier TechInsights",
+      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOQnVTNm9qTU5fSWctQnJJd3hyVEFkU0pxQ1NmODRjUV85WUM5MWJMMVBPRjJqMHRPODFIRzM3OTlxelJ5VmtSTVkxeC1KY2pxQUlPSkNJVlVNWWZBR1JVNmJYdEdwbE5zWk80UHBlOVpYSm5vNGhNNVFfSXdldjAyYm1xc2VSbmxTYlN5ZElCOEhpaVpNOGprN3dkY09TR1d6aUxxdmRXenZFY3JVY0NpaGVB?oc=5",
+      "source": "TechInsights",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-24 01:55:12",
+      "published_date": "2026-12-24",
+      "collected_at": "2026-12-28 02:39:35",
+      "entities": [
+        "Lumentum"
+      ],
+      "tickers": [
+        "LITE (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3,
+      "brief": "📌 內容重點：本篇為技術專文，深入剖析Lumentum在AI資料中心網路中的雷射晶片技術，特別是針對高速光模組所需的雷射光源性能。文中詳細比較了其產品在功耗、散熱與傳輸速率上的技術規格，並評估其在市場競爭中的護城河。\n\n🔍 產業鏈影響：Lumentum作為高階雷射晶片供應商，其產品良率與產能直接影響全球800G/1.6T光模組的交期，是影響上游InP晶圓與下游模組廠產出的關鍵節點。\n\n⭐ 閱讀建議：必看。對於深入研究光通訊主動元件技術規格與供應鏈競爭格局的專業人士，本文提供的技術細節與市場地位分析極具參考價值。",
+      "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
     },
@@ -2892,6 +2948,35 @@
       "metrics": [],
       "relevance": 3,
       "brief": "📌 內容重點：某千億市值CPO龍頭企業宣布將價值1.5億元的回購股份全數注銷，此舉旨在提升每股盈餘並向市場傳遞對公司長期營運的信心。此為典型的公司治理與資本運作新聞，反映企業在產業成長期對自身價值的高度認同。\n\n🔍 產業鏈影響：此舉有助於穩定股價波動，並顯示該龍頭企業在CPO技術佈局與市場份額擴張上具備充足的現金流與營運底氣，對整體CPO板塊具有正面示範作用。\n\n⭐ 閱讀建議：參考。此類新聞主要反映公司財務策略，對技術趨勢或產業鏈競爭格局的影響較小，適合關注公司治理與資本配置的投資人閱讀。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_577ee3445251",
+      "title": "源杰科技再接雷射晶片大單 近40天三筆訂單約為去年營收10倍",
+      "bullet": "源杰科技雷射晶片接獲大單，近40天訂單量達去年營收10倍",
+      "snippet": "源杰科技再接雷射晶片大單 近40天三筆訂單約為去年營收10倍 優分析 UAnalyze",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBRUFE2dVpIUVR5dGVDcEx5SnN6QXlCQWduTFloc01hN3RDSXpha0dBLUo0RDJwd05tRzNidFJKVmhkOTZaTGJJX0psTGlOVk4xQ1FaYXBR?oc=5",
+      "source": "優分析 UAnalyze",
+      "lang": "zh-TW",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-22 18:43:00",
+      "published_date": "2026-12-22",
+      "collected_at": "2026-12-28 02:39:36",
+      "entities": [
+        "源杰科技"
+      ],
+      "tickers": [
+        "688498.SH"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "10倍"
+      ],
+      "relevance": 6,
+      "brief": "📌 內容重點：本篇為財報與營運快訊，報導源杰科技近期接獲大量雷射晶片訂單，數據顯示近40天內的三筆訂單總額已達去年全年營收的10倍。文中分析了訂單激增的背景，主要受惠於AI資料中心對高速光模組光源的強勁需求。\n\n🔍 產業鏈影響：源杰科技的訂單爆發反映了中國光通訊供應鏈在高速雷射晶片領域的產能擴張，對全球光模組市場的供應鏈平衡與價格競爭格局有顯著影響。\n\n⭐ 閱讀建議：值得看。建議關注該公司產能擴充進度與良率表現，這對於評估高速雷射晶片市場的供需缺口以及相關供應鏈的獲利能力至關重要。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -5347,7 +5432,7 @@
     {
       "id": "opt_93d0de9bef92",
       "title": "Taiwan's Materials Analysis Technology Adopts Keysight XP1-Class Optical Wave Analyzer, Pushing Silicon Photonics Verification to 200Gbps",
-      "bullet": "Taiwan's Materials Analysis Technology Adopts Keysight XP1-Class Optical Wave Analyzer, Push…",
+      "bullet": "MA-tek導入Keysight光波分析儀，推動矽光子驗證邁向200Gbps",
       "snippet": "Taiwan's Materials Analysis Technology Adopts Keysight XP1-Class Optical Wave Analyzer, Pushing Silicon Photonics Verification to 200Gbps BigGo Finance",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9SaWlIVXlFaHNIUVVCSGtocTdHY2wxYS01aktIcjRRS3NHQWtodkNvN2xBRHJfdkpmUmZfalVxbW5rQ0xNZUh2N09sNFZCOEtnS0toN29FZ2d6QTN3Y2VXWmFfckpLdHpFbFhHRE1GR1Z6VUNkZGc?oc=5",
       "source": "BigGo Finance",
@@ -5370,12 +5455,15 @@
         "200Gbps"
       ],
       "relevance": 6,
-      "brief": "【BigGo Finance英文報導】原文聚焦「Taiwan's Materials Analysis Technology Adopts Keysight XP1-Class Optical Wave Analyzer, Pushing Silicon Photonics Verification to 200Gbps」，歸類於光通訊「製造與檢測（高功測試與晶粒測試）」環節。\n涉及關鍵廠商：Keysight 是德（200G/lane 與 1.6T/3.2T 高速光電量測儀器龍頭）。\n相關技術與進度：SiPh/PIC（量產擴張 / 3D 整合中）。\n文內關鍵數據／時程：200Gbps。"
+      "brief": "📌 內容重點：本文報導材料分析大廠MA-tek（閎康）導入Keysight XP1-class光波分析儀，旨在提升矽光子（SiPh）元件的驗證能力至200Gbps。文中說明該設備如何協助解決高速光訊號測試中的訊號完整性與精準度挑戰。\n\n🔍 產業鏈影響：此舉強化了台灣在矽光子檢測與分析領域的技術實力，直接縮短了從設計到量產的驗證週期，對加速台廠切入國際AI大廠供應鏈具有關鍵推動作用。\n\n⭐ 閱讀建議：值得看。適合關注矽光子測試設備與檢測服務升級的讀者，了解檢測技術如何從實驗室規格提升至滿足AI資料中心的高速傳輸需求。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
     },
     {
       "id": "opt_599c54c13d9d",
       "title": "The next frontier in AI testing! Bernstein: The CPO testing market significantly exceeds equipment vendors' guidance, with Advantest and Chroma ATE positioned on the eve of mass production.",
-      "bullet": "The next frontier in AI testing! Bernstein: The CPO testing market significantly exceeds equ…",
+      "bullet": "伯恩斯坦：CPO測試市場需求超預期，愛德萬與Chroma蓄勢待發",
       "snippet": "The next frontier in AI testing! Bernstein: The CPO testing market significantly exceeds equipment vendors' guidance, with Advantest and Chroma ATE positioned on the eve of mass production. Moomoo",
       "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOc0FSRURaRjBLTHdvcVhXTDV0azhSUC1GVWxjcnZfenhCeUtXNjh0d01nY05QM2hxOXo1cW5CZjZFQ2xsQWpEaGN0LV9tUDVyR0ZRY2xkNlVxS1phbXhscFZBMFZhbTFkNVRoTG1nWjRhd0wtR2xfMDA2M2pXVFp1a0o0eHVFTEVVYmFHcXhidjl6aFhTTFdSSTNvZzc5QldkdFRv?oc=5",
       "source": "Moomoo",
@@ -5392,12 +5480,15 @@
       ],
       "metrics": [],
       "relevance": 3,
-      "brief": "【Moomoo英文報導】原文聚焦「The next frontier in AI testing! Bernstein: The CPO testing market significantly exceeds equipment vendors' guidance, with Advantest and Chroma ATE positioned on the eve of mass production.」，歸類於光通訊「製造與檢測（高功測試與晶粒測試）」環節。\n相關技術與進度：CPO（認證中 / 早期試產）。"
+      "brief": "📌 內容重點：本篇為美股估值評論，引用伯恩斯坦（Bernstein）報告指出CPO（共同封裝光學）測試市場規模遠超設備商預期。文中點出愛德萬（Advantest）與Chroma ATE在CPO量產測試設備的佈局，並分析其在AI測試市場的潛在市佔率。\n\n🔍 產業鏈影響：CPO測試設備的成熟度是光互連技術能否大規模商用的關鍵，愛德萬與Chroma的佈局將直接影響全球AI伺服器供應鏈的測試成本與良率控制。\n\n⭐ 閱讀建議：值得看。對於關注AI測試設備市場成長性與設備供應商競爭格局的投資人，本文提供了關於CPO量產前夕市場規模與關鍵廠商的觀點。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
     },
     {
       "id": "opt_963886c1b4f5",
       "title": "ficonTEC and HTSI Strengthen Silicon Photonics Testing Capabilities in Taiwan",
-      "bullet": "ficonTEC and HTSI Strengthen Silicon Photonics Testing Capabilities in Taiwan",
+      "bullet": "ficonTEC與HTSI深化合作，強化台灣矽光子自動化測試能力",
       "snippet": "ficonTEC and HTSI Strengthen Silicon Photonics Testing Capabilities in Taiwan digitimes",
       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNnVrNnozdFBCa2dRUTBDaE1aY3g1bElYT2hsM0psYXc5T0plOWQ3VDFkSmt0NlY4Vm4teGYzSVVMTExHdnVmOEtycTN5ZEUyREZXQ0Nienpfd0tXLTFqOFpXS0h4dWdxVnhkMXF4UVprakRrbDV1ZUFZemM3ZWV3MF9Wb1J4NmFSa1E?oc=5",
       "source": "digitimes",
@@ -5418,12 +5509,15 @@
       ],
       "metrics": [],
       "relevance": 9,
-      "brief": "【digitimes英文報導】聚焦光通訊「製造與檢測（高功測試與晶粒測試）」領域動態。\n涉及關鍵廠商：ficonTEC（全球矽光耦合與自動化組裝設備龍頭）。\n相關技術與進度：SiPh/PIC（量產擴張 / 3D 整合中）。"
+      "brief": "📌 內容重點：本篇為產業合作報導，聚焦ficonTEC與HTSI（鴻海科技集團旗下）在矽光子測試解決方案的深化合作。文中強調雙方如何結合自動化設備與在地化服務，解決矽光子晶片在封裝測試階段的瓶頸。\n\n🔍 產業鏈影響：此合作案強化了台灣在矽光子封裝測試的自動化程度，有助於提升台廠在AI光互連模組的生產效率與良率，對縮短全球矽光子產品上市時間有正面貢獻。\n\n⭐ 閱讀建議：值得看。適合關注矽光子產業鏈中，封裝測試設備在地化與自動化趨勢的讀者，了解國際設備商如何透過在地合作佈局台灣市場。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
     },
     {
       "id": "opt_aaffd88ff276",
       "title": "From Lab to Fab: How ficonTEC and HTSI Are Scaling Silicon Photonics Testing for the AI Era",
-      "bullet": "From Lab to Fab: How ficonTEC and HTSI Are Scaling Silicon Photonics Testing for the AI Era",
+      "bullet": "從實驗室到量產：ficonTEC與HTSI如何擴展矽光子測試規模",
       "snippet": "From Lab to Fab: How ficonTEC and HTSI Are Scaling Silicon Photonics Testing for the AI Era semivision",
       "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5Ld1ZmMEhZSlJvSEx0OHFxOWoyTWt6WFo5cmthdUN5cnljYW5TX3dZS1hTMDZPbkVJS3dVbDlKREZWZ29sOG94ckFobUtBV2EtRmhXTmFualNiTWNXdWhLdk1EQUNyNVMyY0kzeEFURVlueTVwVW5UcFJMYVVWQQ?oc=5",
       "source": "semivision",
@@ -5444,12 +5538,15 @@
       ],
       "metrics": [],
       "relevance": 9,
-      "brief": "【semivision英文報導】聚焦光通訊「製造與檢測（高功測試與晶粒測試）」領域動態。\n涉及關鍵廠商：ficonTEC（全球矽光耦合與自動化組裝設備龍頭）。\n相關技術與進度：SiPh/PIC（量產擴張 / 3D 整合中）。"
+      "brief": "📌 內容重點：本篇為技術專文，詳細探討ficonTEC與HTSI如何將矽光子測試技術從實驗室研發階段轉向大規模量產。文中分析了自動化對準技術、光纖耦合測試以及高產能測試機台在AI時代的應用挑戰。\n\n🔍 產業鏈影響：測試規模化是矽光子技術普及的最後一哩路，此合作案對提升台灣光模組產業的量產能力與成本競爭力具有直接的產業連動意義。\n\n⭐ 閱讀建議：值得看。對於想深入了解矽光子量產測試技術細節、自動化挑戰以及設備商如何協助台廠解決量產瓶頸的專業人士，本文內容相當紮實。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
     },
     {
       "id": "opt_34fdcbdfbee0",
       "title": "ficonTEC, HTSI Forge Test Solutions Partnership | Industry News | Dec 2026",
-      "bullet": "ficonTEC, HTSI Forge Test Solutions Partnership | Industry News",
+      "bullet": "ficonTEC與HTSI建立測試解決方案夥伴關係，加速產業應用",
       "snippet": "ficonTEC, HTSI Forge Test Solutions Partnership | Industry News | Dec 2026 Photonics Spectra",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVjhkOGJ1RlgwREtqUXJwLVFxaFZlQXAycTM3djgwSHJoMmhleVFuT3ZXbmtWaEpabEpfdHZTTnhiX0E5WE1GNXhpRkw2NUxuSHpYclBLQmlWYVFESlh3YkxKRVFLZ2F0LTh3NmlOTG1hV2ZZalhrSXgzRlBvQXpMVVNPcVhCaHN3emdIUTY5NTJZdw?oc=5",
       "source": "Photonics Spectra",
@@ -5470,12 +5567,15 @@
         "2026"
       ],
       "relevance": 4,
-      "brief": "【Photonics Spectra英文報導】原文聚焦「ficonTEC, HTSI Forge Test Solutions Partnership | Industry News | Dec 2026」，歸類於光通訊「製造與檢測（高功測試與晶粒測試）」環節。\n涉及關鍵廠商：ficonTEC（全球矽光耦合與自動化組裝設備龍頭）。\n文內關鍵數據／時程：2026。"
+      "brief": "📌 內容重點：本篇為產業新聞，報導ficonTEC與HTSI正式建立測試解決方案合作夥伴關係。文中簡述了雙方合作的目標，旨在提供更完整的矽光子測試解決方案，以應對AI與資料中心對高速光互連技術的需求。\n\n🔍 產業鏈影響：此合作案整合了國際領先的測試設備技術與台灣在地化的製造服務，將加速矽光子測試標準的建立，對台灣光通訊供應鏈的技術升級有指標性意義。\n\n⭐ 閱讀建議：參考。若已閱讀過前述關於ficonTEC與HTSI合作的詳細分析，本篇可作為快速確認合作進度的補充資訊，無須深入研讀。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
     },
     {
       "id": "opt_6f7b85b3ecf5",
       "title": "Keysight ADS supports Tower’s PH18 silicon photonics PDK",
-      "bullet": "Keysight ADS supports Tower’s PH18 silicon photonics PDK",
+      "bullet": "Keysight ADS軟體支援Tower PH18製程，加速矽光子設計驗證",
       "snippet": "Keysight ADS supports Tower’s PH18 silicon photonics PDK Engineering.com®",
       "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOOTBGMnFTZFlrSm5DN3QyWThPcUE1VWFpNkRoLTE5XzZpYllNd2hJQ3JTVWxKYkRhZnlnOUVrbWlYM0QzX2h4eG1pU0E1cFFqYUNMWHdHTDFZcGR3bEZyWlRJN0ZuZWFHaDNGMnYtSDZVSGlDcUp5MDFCb3BIOVlxbnU4MHUwU0w5Tms1QQ?oc=5",
       "source": "Engineering.com®",
@@ -5496,7 +5596,10 @@
       ],
       "metrics": [],
       "relevance": 6,
-      "brief": "【Engineering.com®英文報導】聚焦光通訊「製造與檢測（高功測試與晶粒測試）」領域動態。\n涉及關鍵廠商：Keysight 是德（200G/lane 與 1.6T/3.2T 高速光電量測儀器龍頭）。\n相關技術與進度：SiPh/PIC（量產擴張 / 3D 整合中）。"
+      "brief": "📌 內容重點：本篇為技術專文，報導Keysight ADS設計軟體正式支援Tower Semiconductor的PH18矽光子製程設計套件（PDK）。文中說明此整合如何協助設計人員在設計階段即進行精確的光學模擬與驗證，降低流片風險。\n\n🔍 產業鏈影響：此軟硬體整合對矽光子晶片設計公司至關重要，能顯著縮短設計週期並提升良率，對推動矽光子技術在AI資料中心的高速傳輸應用具有關鍵影響。\n\n⭐ 閱讀建議：值得看。適合矽光子晶片設計工程師或關注EDA工具與製程整合趨勢的產業分析師，了解設計軟體如何協助解決矽光子開發中的技術門檻。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
     }
   ]
 }
