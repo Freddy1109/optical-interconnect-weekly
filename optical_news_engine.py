@@ -577,6 +577,9 @@ def infer_schedule_slot(trigger: str = "manual") -> str:
     if trigger in ("08:00", "12:00", "18:00", "22:00", "monday-weekly"):
         return trigger
     h = now_taipei().hour
+    # 00:00~05:59 為隔日凌晨延遲補跑，歸為 late-night，絕不誤把當日未來的 22:00 標成已完成！
+    if 0 <= h < 6:
+        return "late-night"
     if 6 <= h < 10:
         return "08:00"
     if 10 <= h < 15:
@@ -590,6 +593,7 @@ def crawl_and_merge_daily_news(
     trigger: str = "manual",
     max_days_keep: int = 60,
     polish_with_ai: bool = True,
+    fast_cloud_cron: bool = False,
 ) -> Dict[str, Any]:
     """執行即時多源光通訊新聞爬取，與歷史每日新聞池合併去重並持久化"""
     started = now_str()
@@ -597,7 +601,7 @@ def crawl_and_merge_daily_news(
     existing_items: List[Dict[str, Any]] = list(existing_doc.get("items") or [])
 
     fetched: List[Dict[str, Any]] = []
-    req_timeout = 6 if trigger == "manual" else 10
+    req_timeout = 6 if (trigger == "manual" or fast_cloud_cron) else 10
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
         futs = [ex.submit(_fetch_google_news_rss, qcfg, req_timeout) for qcfg in RSS_QUERIES]
         futs.append(ex.submit(_fetch_cnyes_optical, req_timeout))
@@ -652,9 +656,10 @@ def crawl_and_merge_daily_news(
     merged = merged[:600]
 
     if polish_with_ai:
-        if trigger == "manual":
-            # 手動更新（Vercel 60s 限制）改用高速模型跑 1 批 10 則，確保 15 秒內快速完成
-            _gemini_polish_bullets(merged, max_batches=1, batch_size=10, grounded_top_n=0, fast_mode=True)
+        if trigger == "manual" or fast_cloud_cron:
+            # 手動更新或 Vercel Cron（60s 限制）：改用高速模型跑 1 批，確保 15 秒內穩健完成不逾時
+            b_sz = 8 if fast_cloud_cron else 10
+            _gemini_polish_bullets(merged, max_batches=1, batch_size=b_sz, grounded_top_n=0, fast_mode=True)
         else:
             # 排程／CLI（GitHub Actions 充裕時間）對最新 8 則做 Google Search 實訊查證，再批次補齊 60 則三段式導讀
             _gemini_polish_bullets(merged, max_batches=4, batch_size=15, grounded_top_n=8)

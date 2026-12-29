@@ -11,6 +11,7 @@ import json
 import os
 import ssl
 import sys
+import time
 import urllib.parse
 import urllib.request
 from typing import Any, Dict, Tuple
@@ -24,8 +25,11 @@ from cloud_store import (
     REDIS_KEY_DAILY,
     REDIS_KEY_STATUS,
     has_cloud_redis,
+    load_cloud_json,
+    load_local_json,
     load_store,
     now_str,
+    now_taipei,
 )
 from impact_research_engine import (
     delete_research_report,
@@ -33,6 +37,7 @@ from impact_research_engine import (
     generate_impact_research_report,
     list_research_reports,
 )
+from mops_revenue_engine import get_cached_mops_revenues
 from optical_news_engine import SCHEDULE_SLOTS, crawl_and_merge_daily_news, enrich_single_news_deep_brief
 from optical_taxonomy import CATEGORIES
 from weekly_rollup_engine import sync_weekly_archive
@@ -133,19 +138,76 @@ def _pick_newer(a: Any, b: Any) -> Any:
     return a if str(a.get("updated_at") or "") >= str(b.get("updated_at") or "") else b
 
 
+def _merge_status_docs(a: Any, b: Any) -> Dict[str, Any]:
+    """合併本機（GitHub Actions）與雲端（Vercel Cron/手動）排程狀態，確保兩邊的今日時段綠勾互不覆蓋"""
+    base = _pick_newer(a, b)
+    if not isinstance(base, dict):
+        return {"schedule_slots": SCHEDULE_SLOTS, "today_slots": {}, "history": []}
+    out = dict(base)
+    today_str = now_taipei().strftime("%Y-%m-%d")
+    merged_slots: Dict[str, Any] = {}
+    for src in (a, b):
+        if not isinstance(src, dict):
+            continue
+        ts = src.get("today_slots") or {}
+        if ts.get("date") == today_str and isinstance(ts.get("slots"), dict):
+            for k, v in ts["slots"].items():
+                if k in SCHEDULE_SLOTS:
+                    # 過濾舊版誤把凌晨 00:00~05:59 寫進當日 22:00 的錯誤紀錄
+                    exec_at = str((v or {}).get("executed_at") or "")
+                    if k == "22:00" and len(exec_at) >= 13 and exec_at[11:13].isdigit() and int(exec_at[11:13]) < 19:
+                        continue
+                    prev = merged_slots.get(k)
+                    if not prev or exec_at >= str((prev or {}).get("executed_at") or ""):
+                        merged_slots[k] = v
+    out["today_slots"] = {"date": today_str, "slots": merged_slots}
+    return out
+
+
+def _merge_archive_docs(a: Any, b: Any) -> Dict[str, Any]:
+    """合併本機與雲端週報／前一日摘要，依 date_id / week_id 取最新且優先保留 AI 觀察版本"""
+    base = _pick_newer(a, b)
+    if not isinstance(base, dict):
+        return {"issues": [], "daily_digests": [], "current_week_preview": None}
+    out = dict(base)
+    by_wid: Dict[str, Dict[str, Any]] = {}
+    by_did: Dict[str, Dict[str, Any]] = {}
+    for src in (a, b):
+        if not isinstance(src, dict):
+            continue
+        for iss in (src.get("issues") or []):
+            if not isinstance(iss, dict) or not iss.get("week_id"):
+                continue
+            wid = iss["week_id"]
+            prev = by_wid.get(wid)
+            if not prev or (iss.get("observation_engine") == "gemini" and prev.get("observation_engine") != "gemini") or str(iss.get("generated_at") or "") >= str(prev.get("generated_at") or ""):
+                by_wid[wid] = iss
+        for dg in (src.get("daily_digests") or []):
+            if not isinstance(dg, dict) or not dg.get("date_id"):
+                continue
+            did = dg["date_id"]
+            prev = by_did.get(did)
+            if not prev or (dg.get("observation_engine") == "gemini" and prev.get("observation_engine") != "gemini") or str(dg.get("generated_at") or "") >= str(prev.get("generated_at") or ""):
+                by_did[did] = dg
+    out["issues"] = sorted(by_wid.values(), key=lambda x: x.get("start_date", ""), reverse=True)[:52]
+    out["daily_digests"] = sorted(by_did.values(), key=lambda x: x.get("date_id", ""), reverse=True)[:14]
+    out["latest_daily_digest_date"] = out["daily_digests"][0]["date_id"] if out["daily_digests"] else None
+    out["latest_finalized_week_id"] = out["issues"][0]["week_id"] if out["issues"] else None
+    return out
+
+
 def _load_bundle() -> Dict[str, Any]:
     daily = _pick_newer(
         _MEM_CACHE.get("daily"),
         load_store("daily_news.json", REDIS_KEY_DAILY, default={"items": [], "categories": CATEGORIES, "category_counts": {}}),
     )
-    archive = _pick_newer(
-        _MEM_CACHE.get("archive"),
-        load_store("weekly_archive.json", REDIS_KEY_ARCHIVE, default={"issues": [], "current_week_preview": None}),
-    )
-    status = _pick_newer(
-        _MEM_CACHE.get("status"),
-        load_store("update_status.json", REDIS_KEY_STATUS, default={"schedule_slots": SCHEDULE_SLOTS, "today_slots": {}, "history": []}),
-    )
+    local_arch = load_local_json("weekly_archive.json", None)
+    cloud_arch = load_cloud_json(REDIS_KEY_ARCHIVE)
+    archive = _merge_archive_docs(_MEM_CACHE.get("archive"), _merge_archive_docs(local_arch, cloud_arch))
+
+    local_st = load_local_json("update_status.json", None)
+    cloud_st = load_cloud_json(REDIS_KEY_STATUS)
+    status = _merge_status_docs(_MEM_CACHE.get("status"), _merge_status_docs(local_st, cloud_st))
     return {
         "ok": True,
         "server_time": now_str(),
@@ -221,6 +283,68 @@ def app(environ, start_response):
             })
         except Exception as e:
             return _json_response(start_response, {"ok": False, "error": f"即時更新發生錯誤：{e}"}, status="500 Internal Server Error")
+
+    # 3b. Vercel Native Precision Cron Jobs (/api/cron/0800, 1200, 1800, 2200)
+    CRON_SLOT_MAP = {
+        "/api/cron/0800": "08:00",
+        "/api/cron/1200": "12:00",
+        "/api/cron/1800": "18:00",
+        "/api/cron/2200": "22:00",
+    }
+    norm_path = path.rstrip("/")
+    if norm_path in CRON_SLOT_MAP and method in ("GET", "POST"):
+        slot = CRON_SLOT_MAP[norm_path]
+        t0 = time.time()
+        try:
+            now = now_taipei()
+            is_morning = (slot == "08:00")
+            is_monday = (now.weekday() == 0)
+            res = crawl_and_merge_daily_news(trigger=slot, fast_cloud_cron=True)
+            daily = res["daily"]
+            status = res["status"]
+            archive = sync_weekly_archive(
+                force_finalize_last_week=(is_morning and is_monday),
+                daily_items=daily.get("items") or [],
+                use_ai_obs=is_morning,
+                force_daily_digest=is_morning,
+                fast_preview=True,
+            )
+            mops_ok = False
+            if is_morning:
+                try:
+                    mops = get_cached_mops_revenues(max_age_hours=20, timeout=6)
+                    mops_ok = bool(mops.get("ok"))
+                except Exception:
+                    pass
+            _MEM_CACHE["daily"] = daily
+            _MEM_CACHE["status"] = status
+            _MEM_CACHE["archive"] = archive
+            elapsed_ms = int((time.time() - t0) * 1000)
+            latest_dg = (archive.get("daily_digests") or [None])[0]
+            latest_wk = (archive.get("issues") or [None])[0]
+            return _json_response(start_response, {
+                "ok": True,
+                "slot": slot,
+                "elapsed_ms": elapsed_ms,
+                "server_time": now_str(),
+                "new_added": daily.get("new_added_count", 0),
+                "total_news": daily.get("total_count", 0),
+                "latest_daily_digest": {
+                    "date_id": latest_dg.get("date_id"),
+                    "highlights": latest_dg.get("highlight_count"),
+                    "total": latest_dg.get("total_news_count"),
+                    "engine": latest_dg.get("observation_engine"),
+                } if latest_dg else None,
+                "latest_weekly_issue": {
+                    "week_id": latest_wk.get("week_id"),
+                    "highlights": latest_wk.get("highlight_count"),
+                    "total": latest_wk.get("total_news_count"),
+                    "engine": latest_wk.get("observation_engine"),
+                } if latest_wk else None,
+                "mops_synced": mops_ok,
+            })
+        except Exception as e:
+            return _json_response(start_response, {"ok": False, "slot": slot, "error": str(e)}, status="500 Internal Server Error")
 
     # 4. Manual Weekly Rollup (手動彙整／重建上週週報)
     if path in ("/api/rollup", "/api/rollup/") and method == "POST":

@@ -427,7 +427,7 @@
         </div>
       </div>
       <div class="exec-meta-right">
-        <div><span id="issueNewsCountLabel">本週納入新聞</span>：<strong id="issueNewsCount">-</strong> 則</div>
+        <div><span id="issueNewsCountLabel">本週納入新聞</span>：<strong id="issueNewsCount">-</strong></div>
         <div id="issueGeneratedAt">彙整時間：-</div>
         <div style="margin-top:3px;color:var(--blue-accent);font-weight:700">勾選左側新聞可一鍵產出前景研究報告</div>
       </div>
@@ -471,6 +471,7 @@
 const BASKET_KEY = 'optical_research_basket_v1';
 let APP_DATA = null;
 let VIEW_MODE = 'yesterday'; // 'yesterday' | 'finalized' | 'current'
+const EXPANDED_CATS = new Set(); // 記住已展開的類別，勾選新聞時絕不自動收合！
 
 const CAT_ICONS = {
   server: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><rect x="6" y="13" width="12" height="6" rx="1.5" fill="rgba(255,255,255,0.18)"/></svg>`,
@@ -512,17 +513,34 @@ function saveBasket(map) {
   updateBasketUI();
 }
 
-function toggleBasketItem(item) {
+function toggleBasketItem(item, chkEl) {
   const b = getBasket();
-  if (b[item.id]) delete b[item.id];
-  else b[item.id] = item;
+  const isNowChecked = !b[item.id];
+  if (isNowChecked) b[item.id] = item;
+  else delete b[item.id];
   saveBasket(b);
-  renderSelectedIssue();
+  // 就地更新勾選樣式，不重繪整塊 DOM，確保已展開的新聞清單完全不會收合或跳動！
+  if (chkEl) {
+    const row = chkEl.closest('.bullet-item');
+    if (row) row.classList.toggle('selected', isNowChecked);
+    // 若同一則新聞出現在其他位置亦同步勾選狀態
+    document.querySelectorAll(`.news-chk[data-nid="${CSS.escape(item.id)}"]`).forEach(el => {
+      el.checked = isNowChecked;
+      const r = el.closest('.bullet-item');
+      if (r) r.classList.toggle('selected', isNowChecked);
+    });
+  } else {
+    renderSelectedIssue();
+  }
 }
 
 function clearBasket() {
   saveBasket({});
-  renderSelectedIssue();
+  document.querySelectorAll('.news-chk').forEach(el => {
+    el.checked = false;
+    const r = el.closest('.bullet-item');
+    if (r) r.classList.remove('selected');
+  });
 }
 
 function updateBasketUI() {
@@ -633,7 +651,7 @@ function renderBulletRow(it, basket) {
   }));
   return `
     <div class="bullet-item ${checked ? 'selected' : ''}">
-      <input type="checkbox" class="news-chk" ${checked ? 'checked' : ''} onchange='toggleBasketItem(${safeJson})' title="勾選加入研究報告分析" />
+      <input type="checkbox" class="news-chk" data-nid="${esc(it.id)}" ${checked ? 'checked' : ''} onchange='toggleBasketItem(${safeJson}, this)' title="勾選加入研究報告分析" />
       <div class="bullet-main">
         <a class="bullet-text" href="${esc(it.link)}" target="_blank" rel="noopener noreferrer">• ${esc(it.bullet || it.title)}</a>
         <div class="bullet-meta">
@@ -700,7 +718,8 @@ function renderSelectedIssue() {
     statusEl.textContent = issue.used_fallback_window ? '首期初始化基準週報' : '每週一正式彙整';
     statusEl.className = 'exec-status-tag';
   }
-  document.getElementById('issueNewsCount').textContent = issue.total_news_count || 0;
+  const hlCount = (issue.sections || []).reduce((acc, s) => acc + ((s.highlights || []).length), 0);
+  document.getElementById('issueNewsCount').textContent = `${hlCount} 則精選（上限 10 則｜原始池 ${issue.total_news_count || 0} 則）`;
   document.getElementById('issueGeneratedAt').textContent = `彙整時間：${issue.generated_at || '-'}`;
 
   const basket = getBasket();
@@ -709,14 +728,16 @@ function renderSelectedIssue() {
   document.getElementById('catStack').innerHTML = sections.map(sec => {
     const highlights = sec.highlights || [];
     const allItems = sec.all_items || [];
-    const extraItems = allItems.slice(highlights.length);
+    const hlIds = new Set(highlights.map(x => x.id));
+    const extraItems = allItems.filter(x => !hlIds.has(x.id));
+    const isExpanded = EXPANDED_CATS.has(sec.id);
     const bodyHtml = highlights.length
       ? highlights.map(it => renderBulletRow(it, basket)).join('')
       : `<div class="empty-cat">${periodWord}此類別無新增重點新聞，可切換其他日期或檢視每日新聞庫。</div>`;
     const extraHtml = extraItems.length
       ? `
-        <button class="expand-btn" onclick="toggleMore('${esc(sec.id)}', this)">展開其餘 ${extraItems.length} 則新聞 ▾</button>
-        <div class="more-list" id="more_${esc(sec.id)}">
+        <button class="expand-btn" onclick="toggleMore('${esc(sec.id)}', this)">${isExpanded ? '收合更多新聞 ▴' : `展開其餘 ${extraItems.length} 則新聞 ▾`}</button>
+        <div class="more-list ${isExpanded ? 'open' : ''}" id="more_${esc(sec.id)}">
           ${extraItems.map(it => renderBulletRow(it, basket)).join('')}
         </div>
       ` : '';
@@ -754,7 +775,48 @@ function renderSelectedIssue() {
 function toggleMore(cid, btn) {
   const box = document.getElementById('more_' + cid);
   const open = box.classList.toggle('open');
+  if (open) EXPANDED_CATS.add(cid);
+  else EXPANDED_CATS.delete(cid);
   btn.textContent = open ? '收合更多新聞 ▴' : `展開其餘 ${box.children.length} 則新聞 ▾`;
+}
+
+async function autoCatchupIfNeeded(data) {
+  try {
+    const tpe = new Date(Date.now() + 8 * 3600 * 1000);
+    const h = tpe.getUTCHours();
+    if (h < 8) return;
+    const yDate = new Date(tpe.getTime() - 86400000).toISOString().slice(0, 10);
+    const arch = (data && data.archive) || {};
+    const hasY = (arch.daily_digests || []).some(d => d.date_id === yDate);
+    if (!hasY && !sessionStorage.getItem('auto_dg_' + yDate)) {
+      sessionStorage.setItem('auto_dg_' + yDate, '1');
+      const r = await fetch('/api/daily-digest', { method: 'POST' });
+      const j = await r.json();
+      if (j && j.ok && j.archive) {
+        APP_DATA.archive = j.archive;
+        populateWeekSelect();
+        renderSelectedIssue();
+        showToast('☀️ 已自動補齊今日 08:00 前一日新聞摘要！', 3200);
+      }
+    }
+    // 週一 08:00 後若上週正式週報尚未建立，自動補齊
+    const isMon = (tpe.getUTCDay() === 1);
+    const monKey = 'auto_wk_' + tpe.toISOString().slice(0, 10);
+    if (isMon && !sessionStorage.getItem(monKey)) {
+      const latestEnd = ((arch.issues || [])[0] || {}).end_date || '';
+      if (latestEnd < yDate) {
+        sessionStorage.setItem(monKey, '1');
+        const r2 = await fetch('/api/rollup', { method: 'POST' });
+        const j2 = await r2.json();
+        if (j2 && j2.ok && j2.archive) {
+          APP_DATA.archive = j2.archive;
+          populateWeekSelect();
+          renderSelectedIssue();
+          showToast('📑 已自動補齊每週一正式週報！', 3400);
+        }
+      }
+    }
+  } catch {}
 }
 
 async function loadData() {
@@ -777,6 +839,7 @@ async function loadData() {
     populateWeekSelect();
     renderSelectedIssue();
     updateBasketUI();
+    autoCatchupIfNeeded(APP_DATA);
   } catch (e) {
     showToast('載入資料失敗：' + e.message, 4500);
   }

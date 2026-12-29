@@ -84,8 +84,22 @@ CLICKBAIT_WORDS = [
 ]
 
 
+MAX_SUMMARY_HIGHLIGHTS = 10
+
+NOISE_FILTER_WORDS = [
+    "bepicolombo", "spacecraft", "推進器", "太空船", "軌道器", "水星探測",
+    "與光通訊產業無關", "與光通訊無關",
+]
+
+
+def _is_valid_summary_item(item: Dict[str, Any]) -> bool:
+    hay = f"{item.get('title', '')} {item.get('bullet', '')} {item.get('brief', '')}".lower()
+    return not any(w in hay for w in NOISE_FILTER_WORDS)
+
+
 def _score_weekly_item(item: Dict[str, Any]) -> float:
     title_low = f"{item.get('title', '')} {item.get('bullet', '')}".lower()
+    brief_txt = str(item.get("brief") or "")
     sc = float(item.get("relevance") or 1)
     if item.get("lang") == "zh-TW":
         sc += 3.5
@@ -93,6 +107,15 @@ def _score_weekly_item(item: Dict[str, Any]) -> float:
         sc += 2.0
     if item.get("ai_polished"):
         sc += 2.0
+    if item.get("brief_ai"):
+        sc += 1.0
+    # 結合 AI 閱讀價值評級（必看／值得看加權、略過大幅降權）
+    if re.search(r"閱讀建議[：:]\s*【?\s*必看|【\s*必看", brief_txt):
+        sc += 4.5
+    elif re.search(r"閱讀建議[：:]\s*【?\s*值得看|【\s*值得看", brief_txt):
+        sc += 2.0
+    elif re.search(r"閱讀建議[：:]\s*【?\s*略過|【\s*略過", brief_txt):
+        sc -= 6.5
     sc += min(3, len(item.get("entities") or [])) * 1.2
     sc += min(3, len(item.get("metrics") or [])) * 1.6
     sc += min(3, len(item.get("tech_tags") or [])) * 1.0
@@ -101,6 +124,78 @@ def _score_weekly_item(item: Dict[str, Any]) -> float:
     # 降權純股價漲跌口水／盤面短線標題，讓 Executive Summary 聚焦產業基本面
     sc -= sum(6.5 for w in CLICKBAIT_WORDS if w in title_low)
     return sc
+
+
+def _select_top_highlights_capped(
+    by_cat: Dict[str, List[Dict[str, Any]]],
+    max_total: int = MAX_SUMMARY_HIGHLIGHTS,
+    max_per_cat: int = 3,
+) -> Tuple[Dict[str, List[Dict[str, Any]]], Dict[str, List[Dict[str, Any]]]]:
+    """
+    跨六大類別精選最重要的新聞，嚴格確保總數不超過 max_total（預設 10 則）：
+    1. 先對每個類別依產業重要性評分排序（先過濾非光通訊雜訊）。
+    2. 第一輪：每個有新聞的類別各取最重要 1 則（確保六大環節均衡覆蓋，最多佔 6 則）。
+    3. 第二輪：將各類別其餘候選新聞合併按評分由高至低補齊，每類上限 max_per_cat（3 則），
+       直到全份摘要總數剛好達 max_total（10 則）為止。
+    """
+    sorted_by_cat: Dict[str, List[Dict[str, Any]]] = {}
+    selected: Dict[str, List[Dict[str, Any]]] = {cid: [] for cid in CATEGORY_ORDER}
+    used_ids = set()
+
+    for cid in CATEGORY_ORDER:
+        valid = [it for it in (by_cat.get(cid) or []) if _is_valid_summary_item(it)]
+        valid.sort(key=_score_weekly_item, reverse=True)
+        sorted_by_cat[cid] = valid
+
+    # Pass 1: 每個有新聞的類別先保留最強 1 則
+    first_round: List[Tuple[float, str, Dict[str, Any]]] = []
+    for cid in CATEGORY_ORDER:
+        if sorted_by_cat[cid]:
+            top_item = sorted_by_cat[cid][0]
+            first_round.append((_score_weekly_item(top_item), cid, top_item))
+    first_round.sort(key=lambda x: x[0], reverse=True)
+
+    total_picked = 0
+    for _, cid, it in first_round:
+        if total_picked >= max_total:
+            break
+        selected[cid].append(it)
+        used_ids.add(it.get("id"))
+        total_picked += 1
+
+    # Pass 2: 剩餘名額依全場重要性排序補齊至上限 max_total（每類上限 max_per_cat）
+    if total_picked < max_total:
+        rem_pool: List[Tuple[float, str, Dict[str, Any]]] = []
+        for cid in CATEGORY_ORDER:
+            for it in sorted_by_cat[cid][1:max_per_cat]:
+                if it.get("id") not in used_ids:
+                    rem_pool.append((_score_weekly_item(it), cid, it))
+        rem_pool.sort(key=lambda x: x[0], reverse=True)
+        for _, cid, it in rem_pool:
+            if total_picked >= max_total:
+                break
+            if len(selected[cid]) >= max_per_cat:
+                continue
+            selected[cid].append(it)
+            used_ids.add(it.get("id"))
+            total_picked += 1
+
+    # Pass 3: 若總數仍不足 max_total 且有類別新聞較多，放寬單類上限補滿至最多 max_total
+    if total_picked < max_total:
+        extra_pool: List[Tuple[float, str, Dict[str, Any]]] = []
+        for cid in CATEGORY_ORDER:
+            for it in sorted_by_cat[cid][max_per_cat:max_total]:
+                if it.get("id") not in used_ids:
+                    extra_pool.append((_score_weekly_item(it), cid, it))
+        extra_pool.sort(key=lambda x: x[0], reverse=True)
+        for _, cid, it in extra_pool:
+            if total_picked >= max_total:
+                break
+            selected[cid].append(it)
+            used_ids.add(it.get("id"))
+            total_picked += 1
+
+    return selected, sorted_by_cat
 
 
 def _build_rule_observations(
@@ -255,21 +350,29 @@ def build_daily_digest(
     all_daily_items: List[Dict[str, Any]],
     target_date: datetime.date,
     use_ai_obs: bool = True,
+    max_highlights: int = MAX_SUMMARY_HIGHLIGHTS,
 ) -> Dict[str, Any]:
-    """針對單一日期（通常為昨日）彙整固定每日 08:00 版《前一日光通訊新聞摘要》"""
+    """針對單一日期（通常為昨日）彙整固定每日 08:00 版《前一日光通訊新聞摘要》（精選最多 10 則）"""
     d_str = target_date.strftime("%Y-%m-%d")
-    day_items = [it for it in all_daily_items if (it.get("published_date") or "") == d_str]
+    day_items = [
+        it for it in all_daily_items
+        if (it.get("published_date") or "") == d_str and _is_valid_summary_item(it)
+    ]
 
     by_cat: Dict[str, List[Dict[str, Any]]] = {cid: [] for cid in CATEGORY_ORDER}
     for it in day_items:
         cid = it.get("category") if it.get("category") in CATEGORY_MAP else "module"
         by_cat[cid].append(it)
 
+    picked_map, sorted_map = _select_top_highlights_capped(by_cat, max_total=max_highlights, max_per_cat=3)
+
     sections: List[Dict[str, Any]] = []
+    highlight_total = 0
     for cat in CATEGORIES:
         cid = cat["id"]
-        c_items = sorted(by_cat[cid], key=_score_weekly_item, reverse=True)
-        highlights = c_items[:3]
+        c_items = sorted_map[cid]
+        highlights = picked_map[cid]
+        highlight_total += len(highlights)
         sections.append({
             "id": cid,
             "name": cat["name"],
@@ -300,6 +403,8 @@ def build_daily_digest(
         "status": "daily_finalized",
         "scheduled_slot": "08:00",
         "generated_at": now_str(),
+        "highlight_count": highlight_total,
+        "max_highlights": max_highlights,
         "total_news_count": len(day_items),
         "sections": sections,
         "observations": observations,
@@ -316,21 +421,25 @@ def build_weekly_issue(
     fallback_recent_if_empty: bool = False,
     use_ai_obs: bool = True,
     reuse_observations: Optional[List[Dict[str, Any]]] = None,
+    max_highlights: int = MAX_SUMMARY_HIGHLIGHTS,
 ) -> Dict[str, Any]:
-    """針對指定週期 (start_d ~ end_d) 彙整出 Executive Summary 週報物件"""
+    """針對指定週期 (start_d ~ end_d) 彙整出 Executive Summary 週報物件（精選最多 10 則）"""
     s_str = start_d.strftime("%Y-%m-%d")
     e_str = end_d.strftime("%Y-%m-%d")
 
     window_items = [
         it for it in all_daily_items
-        if s_str <= (it.get("published_date") or "") <= e_str
+        if s_str <= (it.get("published_date") or "") <= e_str and _is_valid_summary_item(it)
     ]
 
     # 若為首次建站或該週新聞極少，允許帶入最近 7 天新聞作為初始化基準並誠實標示
     used_fallback = False
     if fallback_recent_if_empty and len(window_items) < 6 and all_daily_items:
         recent_cut = (end_d - datetime.timedelta(days=10)).strftime("%Y-%m-%d")
-        window_items = [it for it in all_daily_items if (it.get("published_date") or "") >= recent_cut] or all_daily_items[:45]
+        window_items = [
+            it for it in all_daily_items
+            if (it.get("published_date") or "") >= recent_cut and _is_valid_summary_item(it)
+        ] or [it for it in all_daily_items[:45] if _is_valid_summary_item(it)]
         used_fallback = True
 
     by_cat: Dict[str, List[Dict[str, Any]]] = {cid: [] for cid in CATEGORY_ORDER}
@@ -338,12 +447,15 @@ def build_weekly_issue(
         cid = it.get("category") if it.get("category") in CATEGORY_MAP else "module"
         by_cat[cid].append(it)
 
+    picked_map, sorted_map = _select_top_highlights_capped(by_cat, max_total=max_highlights, max_per_cat=3)
+
     sections: List[Dict[str, Any]] = []
+    highlight_total = 0
     for cat in CATEGORIES:
         cid = cat["id"]
-        c_items = sorted(by_cat[cid], key=_score_weekly_item, reverse=True)
-        # 每個類別精選 2~3 則最重要重點放在 Executive Summary 主卡片，完整新聞皆可展開
-        highlights = c_items[:3]
+        c_items = sorted_map[cid]
+        highlights = picked_map[cid]
+        highlight_total += len(highlights)
         sections.append({
             "id": cid,
             "name": cat["name"],
@@ -376,6 +488,8 @@ def build_weekly_issue(
         "status": status,  # "finalized"（每週一 08:00 正式彙整） or "in_progress"（本週即時累積中）
         "used_fallback_window": used_fallback,
         "generated_at": now_str(),
+        "highlight_count": highlight_total,
+        "max_highlights": max_highlights,
         "total_news_count": len(window_items),
         "sections": sections,
         "observations": observations,
@@ -388,9 +502,10 @@ def sync_weekly_archive(
     daily_items: Optional[List[Dict[str, Any]]] = None,
     use_ai_obs: bool = True,
     force_daily_digest: bool = False,
+    fast_preview: bool = False,
 ) -> Dict[str, Any]:
     """
-    更新週報與前一日摘要檔案庫：
+    更新週報與前一日摘要檔案庫（每份日報／週報皆嚴格精選最重要 ≤ 10 則）：
     1. 每日上午 08:00 固定彙整並封存「前一日（昨日）」新聞摘要（含漏跑補齊，12/18/22 不覆蓋當日已封存版本）。
     2. 每週一 08:00 自動彙整並封存「上週（Mon–Sun）」週報（含漏跑補齊）。
     3. 同步更新「本週即時累積預覽（in_progress）」。
@@ -418,7 +533,7 @@ def sync_weekly_archive(
     prev_mon, prev_sun, prev_wid = last_week_bounds(today)
     curr_mon, curr_sun, curr_wid = week_bounds_for_date(today)
 
-    # 0. 每日 08:00 固定更新「前一日新聞摘要」（若今日 08:00 後尚未建立昨日摘要則自動補齊，已建立則保留 08:00 定版不覆蓋）
+    # 0. 每日 08:00 固定更新「前一日新聞摘要」（07:00~08:59 早報或補齊觸發；已建立則 12/18/22 保留定版不覆蓋）
     need_yesterday = force_daily_digest or (now.hour >= 8 and yesterday_str not in digests_by_date)
     if need_yesterday:
         digests_by_date[yesterday_str] = build_daily_digest(
@@ -426,13 +541,20 @@ def sync_weekly_archive(
             yesterday,
             use_ai_obs=use_ai_obs,
         )
-    # 首次啟用時，順手補建前兩日摘要（若新聞庫已有資料）方便使用者直接檢視歷史切換
-    if len(digests_by_date) <= 1:
-        for delta in (2, 3):
-            past_d = today - datetime.timedelta(days=delta)
-            past_str = past_d.strftime("%Y-%m-%d")
-            if past_str not in digests_by_date and any((it.get("published_date") or "") == past_str for it in daily_items):
-                digests_by_date[past_str] = build_daily_digest(daily_items, past_d, use_ai_obs=False)
+    # 既有歷史日報若尚未套用 10 則上限，自動重算 highlights 並保留原本 AI 觀察
+    for did, dg in list(digests_by_date.items()):
+        cur_hl = sum(len(s.get("highlights") or []) for s in (dg.get("sections") or []))
+        if cur_hl > MAX_SUMMARY_HIGHLIGHTS or dg.get("max_highlights") != MAX_SUMMARY_HIGHLIGHTS:
+            try:
+                dt_obj = datetime.date.fromisoformat(did)
+                rebuilt = build_daily_digest(daily_items, dt_obj, use_ai_obs=False)
+                if dg.get("observation_engine") == "gemini" and len(dg.get("observations") or []) == 4:
+                    rebuilt["observations"] = dg["observations"]
+                    rebuilt["observation_engine"] = "gemini"
+                    rebuilt["generated_at"] = dg.get("generated_at") or rebuilt["generated_at"]
+                digests_by_date[did] = rebuilt
+            except Exception:
+                pass
 
     # 1. 檢查上週是否需要正式彙整封存（每週一 08:00 或漏跑補齊或手動要求）
     need_last_week = (
@@ -441,7 +563,6 @@ def sync_weekly_archive(
         or (today.weekday() == 0 and issues_by_id.get(prev_wid, {}).get("status") != "finalized")
     )
     if need_last_week:
-        # 檢查上週是否有足夠新聞；若剛建站尚無上週資料，先看看上週實際有幾筆
         prev_window_cnt = sum(
             1 for it in daily_items
             if prev_mon.strftime("%Y-%m-%d") <= (it.get("published_date") or "") <= prev_sun.strftime("%Y-%m-%d")
@@ -458,7 +579,31 @@ def sync_weekly_archive(
             )
             issues_by_id[prev_wid] = prev_issue
 
-    # 2. 即時更新本週進行中預覽（手動快刷時保留既有 AI 四維觀察，避免額外耗時逾時）
+    # 既有歷史週報若尚未套用 10 則上限，自動精簡 highlights 並保留原本 AI 觀察
+    for wid, iss in list(issues_by_id.items()):
+        cur_hl = sum(len(s.get("highlights") or []) for s in (iss.get("sections") or []))
+        if cur_hl > MAX_SUMMARY_HIGHLIGHTS or iss.get("max_highlights") != MAX_SUMMARY_HIGHLIGHTS:
+            try:
+                sd = datetime.date.fromisoformat(iss["start_date"])
+                ed = datetime.date.fromisoformat(iss["end_date"])
+                rebuilt = build_weekly_issue(
+                    daily_items,
+                    sd,
+                    ed,
+                    wid,
+                    status=iss.get("status", "finalized"),
+                    fallback_recent_if_empty=bool(iss.get("used_fallback_window")),
+                    use_ai_obs=False,
+                    reuse_observations=iss.get("observations"),
+                )
+                if iss.get("observation_engine") == "gemini":
+                    rebuilt["observation_engine"] = "gemini"
+                    rebuilt["generated_at"] = iss.get("generated_at") or rebuilt["generated_at"]
+                issues_by_id[wid] = rebuilt
+            except Exception:
+                pass
+
+    # 2. 即時更新本週進行中預覽（手動快刷或 Vercel Cron 時保留既有 AI 四維觀察，避免額外耗時逾時）
     prev_preview = archive_doc.get("current_week_preview") or {}
     reused_obs = prev_preview.get("observations") if prev_preview.get("week_id") == curr_wid else None
     curr_issue = build_weekly_issue(
@@ -468,7 +613,7 @@ def sync_weekly_archive(
         curr_wid,
         status="in_progress",
         fallback_recent_if_empty=False,
-        use_ai_obs=use_ai_obs,
+        use_ai_obs=(use_ai_obs and not fast_preview),
         reuse_observations=reused_obs,
     )
 

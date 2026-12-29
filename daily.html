@@ -319,13 +319,26 @@ function updateBasketUI() {
   m.textContent = cnt ? `(${cnt})` : '';
   bar.classList.toggle('show', cnt > 0);
 }
-function toggleItem(it) {
+function toggleItem(it, chkEl) {
   const b = getBasket();
-  if (b[it.id]) delete b[it.id]; else b[it.id] = it;
+  const isNow = !b[it.id];
+  if (isNow) b[it.id] = it; else delete b[it.id];
   saveBasket(b);
-  renderList();
+  if (chkEl) {
+    const card = chkEl.closest('.news-card');
+    if (card) card.classList.toggle('selected', isNow);
+  } else {
+    renderList();
+  }
 }
-function clearBasket() { saveBasket({}); renderList(); }
+function clearBasket() {
+  saveBasket({});
+  document.querySelectorAll('.news-chk').forEach(el => {
+    el.checked = false;
+    const c = el.closest('.news-card');
+    if (c) c.classList.remove('selected');
+  });
+}
 function selectVisibleTop() {
   const b = getBasket();
   LAST_FILTERED.slice(0, 5).forEach(it => { b[it.id] = it; });
@@ -510,7 +523,7 @@ function renderList() {
         }));
         return `
           <div class="news-card ${checked ? 'selected' : ''}">
-            <input type="checkbox" class="news-chk" ${checked ? 'checked' : ''} onchange='toggleItem(${safeJson})' />
+            <input type="checkbox" class="news-chk" ${checked ? 'checked' : ''} onchange='toggleItem(${safeJson}, this)' />
             <div class="news-body">
               <div class="news-top">
                 <span class="cat-tag">${esc(it.category_name || '')}</span>

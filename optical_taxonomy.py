@@ -244,6 +244,9 @@ def is_optical_relevant(title: str, snippet: str = "") -> Tuple[bool, int]:
             score += 1
     if score == 0:
         return False, 0
+    hard_noise = ["bepicolombo", "spacecraft", "推進器", "太空船", "軌道器", "水星探測", "與光通訊產業無關", "與光通訊無關"]
+    if any(hn in text for hn in hard_noise):
+        return False, 0
     noise_words = ["眼科", "近視", "雷射美容", "醫美", "皮秒", "除毛", "手機鏡頭", "單眼相機", "led路燈", "舞台燈光"]
     if any(nw in text for nw in noise_words) and score < 5:
         return False, 0
