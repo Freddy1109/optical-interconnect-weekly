@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2026-12-30 19:14:11",
+  "updated_at": "2026-12-31 01:17:39",
   "schedule_note": "每日 08:00 固定更新前一日新聞摘要・每週一 08:00 自動彙整上週重點",
   "latest_daily_digest_date": "2026-12-29",
   "daily_digests": [
@@ -8598,17 +8598,17 @@
     "end_date": "2027-01-03",
     "status": "in_progress",
     "used_fallback_window": false,
-    "generated_at": "2026-12-30 19:14:11",
+    "generated_at": "2026-12-31 01:17:39",
     "highlight_count": 10,
     "max_highlights": 10,
-    "total_news_count": 147,
+    "total_news_count": 156,
     "sections": [
       {
         "id": "end_customer",
         "name": "終端客戶",
         "subtitle": "雷射供應與AI雲端需求",
         "icon": "server",
-        "total_count": 23,
+        "total_count": 24,
         "highlights": [
           {
             "id": "opt_747df891577c",
@@ -9294,6 +9294,37 @@
             "brief_version": 2
           },
           {
+            "id": "opt_d82e80eb894d",
+            "title": "城堡投資CEO：AI泡沫難避免 破裂後倖存者將主導市場數十年",
+            "bullet": "城堡投資CEO示警AI泡沫風險，GPU供給過剩恐衝擊產業鏈",
+            "snippet": "Griffin稱AI部分領域幾乎肯定有泡沫，但如鐵路、網際網路，泡沫後存活公司將主導市場。 他警示GPU恐供給過剩、價格急跌，惟AI仍能將金融團隊數週工作縮至數天。\n全球知名避險基金城堡投資(Citadel)執行長Ken Griffin近在紐約由 Citadel Securities 主辦的研討會上坦言，人工智慧(AI)產業部分領域「幾乎肯定存在泡沫」。然而他同時強調，如過去鐵路與網際網路等大規模技術變革，往往伴隨泡沫出現，而在泡沫破裂後存活下來的公司，將在未來數十年主導全球市場。 Griffin引述 1999 年至 2000 年網路泡沫的經驗指出，當時許多網路公司的商業模式相當不切實際。他回憶當時，稱自己很遺憾當時未能長期持有亞馬遜(AMZN-US)股票。 亞馬遜在網路泡沫破裂期間，股價從頂峰的 106.69 美元重挫約 94% 至 5.97 美元(經 2022 年股票分割調整後約從 5.33 美元跌至 0.30 美元)，但如今已躍升至 274 美元區間，若從當時高點持有至今報酬率超過 50 倍。 然而他也提醒，並非每家公司都能如亞馬遜般強勢復甦，例如當時的指標科技股思科(CSCO-US)，便花了長達 25 年的時間才重新回到 2000 年的股價高點。 除了個股分化，Griffin進一步警示 AI 計算核心——圖形處理器(GPU)可能面臨供給過剩的風險。他將 GPU 比喻為「飛機座位」，指出飛機多載一名乘客的附加成本極低，一旦空位無法售出，票價便會劇烈下跌；同樣地，GPU 運作的邊際成本低廉，若供給成長速度超過需求，硬體價格恐面臨急遽下修，這與 2000 年前後電信業者過度鋪設光纖電纜導致通訊價格崩盤的景況極為相似。 儘管對估值泡沫提出警告，Griffin並未否定 AI 技術的實質價值，並指出 AI 已能將過去碩博士級金融團隊需耗時數周的工作縮短至數天完成。 近期最受矚目的操作是，Citadel 在7月市場回檔時逢低佈局，折價約 10% 收購了因虧損陷入危機的 AI 避險基金 Situational Awareness 之主要持股。 Griffin的觀點表明，當前 A",
+            "link": "https://news.cnyes.com/news/id/6709387",
+            "source": "鉅亨網",
+            "lang": "zh-TW",
+            "category": "end_customer",
+            "category_name": "終端客戶",
+            "published_at": "2026-12-30 20:50:07",
+            "published_date": "2026-12-30",
+            "collected_at": "2026-12-31 01:16:39",
+            "entities": [
+              "AWS (Amazon)"
+            ],
+            "tickers": [
+              "AMZN (US)"
+            ],
+            "tech_tags": [],
+            "metrics": [
+              "94%",
+              "50 倍",
+              "10%"
+            ],
+            "relevance": 3,
+            "brief": "📌 內容重點：Citadel執行長Ken Griffin指出AI領域存在泡沫，並特別警示GPU可能面臨供給過剩與價格急跌風險。他以網路泡沫時期思科為例，提醒市場將面臨嚴峻的個股分化與淘汰賽，屬於市場觀點評論。\n\n🔍 產業鏈影響：若GPU需求放緩或價格崩跌，將直接衝擊AI資料中心對高階光互連模組（如1.6T）的採購需求，供應鏈需留意庫存調整與客戶訂單下修風險。\n\n⭐ 閱讀建議：值得看。提供宏觀視角下的AI產業風險評估，有助於分析師在樂觀情緒中保持對供應鏈庫存週期的警覺。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
+          {
             "id": "opt_f3727a1950d1",
             "title": "ST攜手AWS 搶攻光互連商機- 日報",
             "bullet": "ST意法半導體攜手AWS，共同開發光互連技術以強化資料中心傳輸效能。",
@@ -9453,42 +9484,6 @@
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
-          },
-          {
-            "id": "opt_47723ce1f94b",
-            "title": "不只博通！分析師點名2027年3檔潛力晶片股 慧榮上看近9成漲幅",
-            "bullet": "B. Riley看好慧榮、Semtech等晶片股，預期2027年成長優於整體半導體產業。",
-            "snippet": "B. Riley 估慧榮、Semtech、Onto Innovation 明年成長優於半導體業，均給「買進」，上行空間約80%至90%。 Ellis指費半11/20觸底後已反彈17%，第四季晶片需求穩健；CES 可能為晶片股提供指引。\n據《巴隆周刊》報導，當華爾街多家投行力推博通 (AVGO-US) 為 2027 年首選晶片股之際，美國券商 B. Riley Securities 分析師 Craig Ellis周二 (29 日) 卻點名慧榮 (SIMO-US)、Semtech (SMTC-US) 與 Onto Innovation (ONTO-US)，看好三家公司明年成長優於整體半導體產業，目標價較目前股價高出約 80% 至 90%。 隨著輝達 (NVDA-US)、英特爾 (INTC-US) 及美光 (MU-US) 等熱門個股未能入選部分華爾街機構的明年觀察名單，分析師開始尋找較少受到市場關注的晶片股，以因應明年可能持續震盪的人工智慧 (AI) 投資行情。 三檔潛力晶片股 慧榮上漲空間最大 B. Riley 對以下三檔股票均給予「買進」評級： 慧榮 ：目標價 290 美元，較周二盤中股價 152.70 美元高出約 89.9%，看好新的企業級記憶體儲存業務帶動股價表現。慧榮股價截至周一已較 10 月 7 日收盤價 285.78 美元回落 45%，但今年以來仍上漲逾 60%。 Semtech ：目標價 190 美元，較周二盤中股價 105.54 美元高出約 80%，主要看好該公司的光學雷射晶片整合技術。今年以來股價累計上漲 43%。 Onto Innovation ：目標價 308 美元，較周二盤中股價 171.33 美元高出約 79.8%，今年以來股價累計上漲約 10%。 在 AI 投資題材之外，Ellis 認為 Skyworks Solutions (SWKS-US)、Axcelis Technologies (ACLS-US) 與 Silvaco Group (SVCO-US) 也值得留意。 費半已落底？最壞時刻可能已過 Ellis 認為，費城半導體指數已於 11 月",
-            "link": "https://news.cnyes.com/news/id/6708432",
-            "source": "鉅亨網",
-            "lang": "zh-TW",
-            "category": "end_customer",
-            "category_name": "終端客戶",
-            "published_at": "2026-12-30 04:00:03",
-            "published_date": "2026-12-30",
-            "collected_at": "2026-12-30 04:56:29",
-            "entities": [
-              "NVIDIA 輝達",
-              "Broadcom 博通"
-            ],
-            "tickers": [
-              "NVDA (US)",
-              "AVGO (US)"
-            ],
-            "tech_tags": [],
-            "metrics": [
-              "2027年",
-              "2027 年",
-              "2028年",
-              "2028 年",
-              "80%",
-              "90%"
-            ],
-            "relevance": 3,
-            "brief": "📌 內容重點：美系券商 B. Riley 分析師 Craig Ellis 發布研究報告，點名慧榮 (SIMO)、Semtech (SMTC) 與 Onto Innovation (ONTO) 為 2027 年潛力股，給予買進評級並預估有 80% 至 90% 的上行空間。報告指出，儘管博通等巨頭受市場青睞，但上述三家公司在企業級記憶體與 AI 相關應用具備成長爆發力，屬美股估值評論類文章。\n\n🔍 產業鏈影響：慧榮與 Semtech 在資料中心儲存與光通訊介面晶片領域扮演關鍵角色，其成長預期反映了 AI 基礎設施對高效能傳輸與儲存的剛性需求，對台系相關供應鏈的訂單能見度具正面參考意義。\n\n⭐ 閱讀建議：參考。文中主要為投行對特定個股的估值觀點，若對慧榮的企業級記憶體業務或 Semtech 的光通訊晶片佈局感興趣，可點入了解其成長邏輯與目標價推估依據。",
-            "ai_polished": true,
-            "brief_ai": true,
-            "brief_version": 2
           }
         ]
       },
@@ -9497,7 +9492,7 @@
         "name": "主動元件",
         "subtitle": "高功率光源與VCSEL",
         "icon": "chip",
-        "total_count": 13,
+        "total_count": 17,
         "highlights": [
           {
             "id": "opt_53d63bc2b753",
@@ -9575,6 +9570,35 @@
             ],
             "relevance": 11,
             "brief": "📌 內容重點：AI資料中心推動「光進銅退」，Micro LED光通訊技術預計最快2027年下半年量產。Avicena與台廠合作開發，採用Wide and Slow平行傳輸架構，初期鎖定晶片間短距離傳輸，TrendForce預估2030年CPO模組產值達8.48億美元。\n\n🔍 產業鏈影響：Micro LED光通訊技術若能成功導入，將改變現行VCSEL光源的競爭格局，並對多芯光纖模組與精密對位封裝技術提出新的供應鏈需求。\n\n⭐ 閱讀建議：【值得看】此文揭示了光通訊技術的潛在破壞式創新，對於關注未來3-5年技術演進與供應鏈變化的分析師而言，是重要的前瞻性資訊。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
+          {
+            "id": "opt_aa18234c4d65",
+            "title": "2027 光收發模組概念股有哪些？AI 資料中心點燃1.6T 需求海嘯：InP 磊晶大缺貨、EML 雷射卡到2027 ——台廠光通訊七劍客的卡位地圖｜產業熱話｜豐雲學堂2026 年 12 月",
+            "bullet": "2027光通訊展望：1.6T需求爆發，InP磊晶與EML雷射供應吃緊",
+            "snippet": "2027 光收發模組概念股有哪些？AI 資料中心點燃1.6T 需求海嘯：InP 磊晶大缺貨、EML 雷射卡到2027 ——台廠光通訊七劍客的卡位地圖｜產業熱話｜豐雲學堂2026 年 12 月 永豐金證券",
+            "link": "https://news.google.com/rss/articles/CBMi8wVBVV95cUxPc0lQU3ppQXRSMXBLanBJZU9zSWZlYmtFakRrS2ZHNmJnTTZoTjhvcjJGcHhSbWFDR2Vnb1JqYlh3N0x4RVM2LWI0aGh1Z3lWRU5sbkZzUDR0U2NwTnhfR0UxeXhsZ2pyMkNXUnVEMk1hQnhnOWhMT1E0REFaenZjRURHbDJ1c0d3NTY1dERsN0JhSEkzZElQcGRfTjRxRFc3MnNJTmV2RmZqcU90ejVuNGpuTzROMEk5YTFfamVoSFltOXNRMEtkZ21wUldzQzQyT1VmUEc0cldncEl0ZWRNX2VPQm5UQnpvcElIeEVXZnBIZzhJZ3FuaHRwUlc0dE96WUhMV0N4dHN1c084ZEs5aFFud3pGX2wwMlF6MEJ6MkFJVGlPOEZWUU1YVDFISThJa1d6eFZPc0ZWaE5sWnJyWW5tUzUwSENuT1BWQU4xOG9sWlRfaHlPdGlZTjRQZXZsbWpGc2MyajdieTNjTXFjaTFXdmdHdU9FVk1PUnRILUtUcTl2TXpHNERCREZCN3dILTREdUtIMUxhZFE4bXBTbk9sQVMzLUdrWTFPS1NYRGMxX2FWcUJKc0hqblZPZE1Vd1BfQzlscWw1ZHdTY3h5Y0ZzNTFhRk1kbjIzdy1TV0Jlb0pjVklqTDRGT2stT201WkhnZ2Foa0Q0MVV6ZW5tS2tjS2FKR1Bpb2pReXJka2RUS0FMN0VXZm55VU5sVk5HanZpMS1UR1FMRWxYYkhYdGpkM0REa0RnRzZ1MnA5ZUVHbGN5WkI2QjVlbmREbloxSDF1UzNGTkFfRTBTUHFMaDJJWlZMX2h3eGtzenpxaHFNX2dWel9Id0hnR3NySWR0d2JaZm0xblhtVlU1eUp4eExWU3dEaGMzQmpDQjZMeWQ5TGtQemF4U2dzX0lsNVhoSjhmYnlpNkdzMGNFRDl0UXNlRnV4Rnlxb042U0JxQUNsY3NaZm84Q2RIUGdmMFlTTXk1SXJBdUk3RV9WNmd4TUk3QQ?oc=5",
+            "source": "永豐金證券",
+            "lang": "zh-TW",
+            "category": "active",
+            "category_name": "主動元件",
+            "published_at": "2026-12-30 17:00:47",
+            "published_date": "2026-12-30",
+            "collected_at": "2026-12-31 01:16:37",
+            "entities": [],
+            "tickers": [],
+            "tech_tags": [
+              "1.6T",
+              "EML/InP"
+            ],
+            "metrics": [
+              "2027",
+              "2026 年"
+            ],
+            "relevance": 15,
+            "brief": "📌 內容重點：本文分析2027年光收發模組市場，指出AI資料中心對1.6T規格需求強勁，導致InP磊晶與EML雷射等關鍵上游元件出現嚴重缺貨。文中盤點台廠光通訊供應鏈的卡位優勢，屬於產業趨勢分析專文。\n\n🔍 產業鏈影響：InP與EML的供應瓶頸將是決定台廠1.6T模組出貨量的關鍵，具備上游晶片自主能力或穩定供應鏈關係的廠商將在2027年取得顯著競爭優勢。\n\n⭐ 閱讀建議：必看。精準點出2027年光通訊產業的核心瓶頸與成長驅動力，是評估台廠供應鏈獲利能力的關鍵參考資料。",
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
@@ -9758,6 +9782,40 @@
             "brief_version": 2
           },
           {
+            "id": "opt_39f8d23e4ca4",
+            "title": "馬斯克光環失靈？特斯拉上市16年只有2年收黑！今年重挫15%恐再添一筆",
+            "bullet": "特斯拉股價重挫與SpaceX合併破局，AI願景面臨市場嚴格檢視",
+            "snippet": "特斯拉上市16年僅2年收黑，今年股價跌約15%，恐罕見再度年跌。 與SpaceX合併破局後，特斯拉下跌約6%，SpaceX大漲17%。 華爾街下修特斯拉2027年獲利預估約30%，人形機器人及自動駕駛業務將迎來關鍵考驗。\n馬斯克 (Elon Musk) 的光環，似乎已撐不住特斯拉 (TSLA-US) 股價。特斯拉自 2010 年上市以來只有兩年收黑，今年股價累計下跌約 15%，恐再添一筆。據《彭博》周三 (30 日) 報導，投資人對其人工智慧 (AI) 產品的熱情降溫，加上與 SpaceX (SPCX-US) 的合併計畫告吹，特斯拉今年表現落後標普 500 指數約 85% 的成分股。 特斯拉前兩次年度收黑分別在 2016 年與 2022 年，其中 2022 年因成本攀升、競爭加劇、經濟衰退疑慮及估值過高，股價暴跌 65%，創史上最差年度表現。 去年底，自動駕駛與機器人題材才剛帶動股價創下 489.88 美元歷史新高，今年氣氛已大不相同。若目前約 384 美元的股價維持到年底，將略低於分析師去年 12 月給出的平均目標價 395 美元。 Karobaar Capital 投資長 Haris Khurshid 表示，2026 年可能被視為特斯拉的轉捩點，「不一定是故事破滅的一年，但願景與實際業務之間的落差，已讓投資人更難忽視。」 SpaceX 上市搶走光環 合併告吹後股價走勢分歧 除了市場對 AI 類股的疑慮升高，特斯拉在自動駕駛與機器人領域的進展也未能讓投資人振奮。SpaceX 上市後，投資人更多了一個參與馬斯克商業版圖的選擇。 盈透證券 (Interactive Brokers) 首席策略師 Steve Sosnick 指出，馬斯克確實贏得特斯拉長期股東的忠誠，但 SpaceX 上市後，特斯拉有點淪為投資馬斯克的次要選擇。 從馬斯克今年 10 月證實兩家公司研議合併，到本月稍早談判破局，特斯拉股價累計上漲近 10%。SpaceX 同期則下跌約 11%，持股人爭論 SpaceX 是否會為特斯拉付出過高代價。談判終止後，兩者走勢逆轉，特斯拉下跌約 6%，SpaceX 大漲 ",
+            "link": "https://news.cnyes.com/news/id/6709535",
+            "source": "鉅亨網",
+            "lang": "zh-TW",
+            "category": "active",
+            "category_name": "主動元件",
+            "published_at": "2026-12-30 21:57:32",
+            "published_date": "2026-12-30",
+            "collected_at": "2026-12-31 01:16:39",
+            "entities": [
+              "光環"
+            ],
+            "tickers": [
+              "3234.TW"
+            ],
+            "tech_tags": [],
+            "metrics": [
+              "2027年",
+              "2026 年",
+              "2027 年",
+              "2028 年",
+              "2029 年",
+              "15%"
+            ],
+            "relevance": 5,
+            "brief": "📌 內容重點：特斯拉今年股價累計下跌約15%，市場對其AI與自動駕駛業務的熱情降溫，且與SpaceX合併計畫告吹，導致投資人對其願景與實際獲利落差產生疑慮。華爾街已下修2027年獲利預估，此為財經市場評論。\n\n🔍 產業鏈影響：特斯拉作為AI與機器人領域的指標性終端客戶，其資本支出與技術路線的調整，將間接影響相關光通訊與感測元件供應鏈的長期訂單穩定性。\n\n⭐ 閱讀建議：參考。本文主要探討特斯拉財務與市場估值，與光通訊產業核心技術關聯度較低，僅需關注其對AI基礎設施投資意願的變化。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
+          {
             "id": "opt_421cb1b6b2dd",
             "title": "光通訊夯股出事了！穩懋、華星光爆鉅額違約交割 合計金額達2560萬元",
             "bullet": "光通訊熱門股穩懋、華星光爆發鉅額違約交割，合計金額達2560萬元。",
@@ -9839,6 +9897,33 @@
             "brief_version": 2
           },
           {
+            "id": "opt_c91c6cc7e19b",
+            "title": "Serenity Sees SIVE as 2027’s Top Optical Pick, CW Laser Demand Could Reach 4.071 Billion by 2031",
+            "bullet": "分析師看好SIVE前景，CW雷射市場規模預計2031年達40億美元",
+            "snippet": "Serenity Sees SIVE as 2027’s Top Optical Pick, CW Laser Demand Could Reach 4.071 Billion by 2031 TradingView",
+            "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPeWkwZkwxWEVoSkVQZUE5bG9RUC1uZFIyNW1RbzJsamRqUzY5bUxHZ3JJVkZKSkxkeTFETE1EQVBKVXZQVS1Td2tzTkZoc3NheGk1UEVGRllyc0Z6RWZFcVVrVkxnZjlLbUQyRFp6UkVhOExGeC1JWnN2UUt2NlBya01NS2dVQ25CYzhoenM5TEdTMFJIUlAxdzNSWEVyWTRvWW5maFZIenNFY2owa29nTXU0ODBHdGJyWHh0MEVwM05rczk0OHVONDM3TmVJWktON1dTcXhpWVd6WXlyc2NuNTh3dnZPU1M0NW9EMmRnVQ?oc=5",
+            "source": "TradingView",
+            "lang": "en-US",
+            "category": "active",
+            "category_name": "主動元件",
+            "published_at": "2026-12-29 23:49:04",
+            "published_date": "2026-12-29",
+            "collected_at": "2026-12-31 01:16:37",
+            "entities": [],
+            "tickers": [],
+            "tech_tags": [
+              "CW Laser"
+            ],
+            "metrics": [
+              "2027"
+            ],
+            "relevance": 3,
+            "brief": "📌 內容重點：分析師將SIVE列為2027年首選光通訊標的，並預測CW雷射（連續波雷射）市場規模將在2031年達到40.71億美元。報告強調CW雷射在矽光子與光互連技術中的核心地位，屬於美股估值與產業前景評論。\n\n🔍 產業鏈影響：CW雷射作為矽光子引擎的關鍵光源，其市場規模的擴大將直接利好InP晶圓與雷射封裝供應鏈，是觀察矽光子技術滲透率的重要指標。\n\n⭐ 閱讀建議：值得看。提供長期的市場規模預測與關鍵技術路徑，適合關注矽光子與光引擎產業鏈的投資人參考。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
+          {
             "id": "opt_483a3bdf1c7b",
             "title": "當沖客慘翻船？穩懋、華星光驚見違約交割 合計2560萬元",
             "bullet": "穩懋與華星光爆發違約交割，合計金額達2560萬元",
@@ -9903,6 +9988,29 @@
             "brief_version": 2
           },
           {
+            "id": "opt_06a69468f75c",
+            "title": "How Fast Can We Grow?",
+            "bullet": "光通訊產業成長極限探討：技術演進與產能擴張的平衡點",
+            "snippet": "How Fast Can We Grow? Photonics Spectra",
+            "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1PS2xLYW1xWU12SU1MOWwtd25hREozODJpdF9TLTZKNzY0RzRzMHN2TWdjOHVyUzZWUk1EUUVoVEFtdmhodWFWWTdOTkJMSjRmYlhld2tWblVGNHNxbWxERmxRNVBkOFhLOWxRZ1RNZVRNbms?oc=5",
+            "source": "Photonics Spectra",
+            "lang": "en-US",
+            "category": "active",
+            "category_name": "主動元件",
+            "published_at": "2026-12-29 17:52:00",
+            "published_date": "2026-12-29",
+            "collected_at": "2026-12-31 01:16:37",
+            "entities": [],
+            "tickers": [],
+            "tech_tags": [],
+            "metrics": [],
+            "relevance": 1,
+            "brief": "📌 內容重點：本文探討光通訊產業在AI需求驅動下的成長速度極限，分析技術迭代速度與製造產能擴張之間的矛盾。文章深入討論了供應鏈在面對高階模組需求時的瓶頸，屬於技術與產業發展深度專文。\n\n🔍 產業鏈影響：產業成長的瓶頸不僅在於封裝產能，更在於上游光電晶片與測試設備的供應能力，這將決定台廠在800G/1.6T世代的市佔率與獲利能力。\n\n⭐ 閱讀建議：值得看。適合深入理解產業結構性問題，對於評估供應鏈長期成長的可持續性具有高度參考價值。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
+          {
             "id": "opt_df087bbf8697",
             "title": "Is Coherent (COHR) Trading At A Premium After AI Demand Swings?",
             "bullet": "Coherent受AI需求波動影響，市場評估其估值是否過高。",
@@ -9936,7 +10044,7 @@
         "name": "被動元件",
         "subtitle": "FAU 與高精度光學件",
         "icon": "fiber",
-        "total_count": 29,
+        "total_count": 30,
         "highlights": [
           {
             "id": "opt_5a7e7f2fab98",
@@ -10274,16 +10382,16 @@
           {
             "id": "opt_4b2a93295712",
             "title": "熱門股／中國光通訊模組傳漲價！波若威、上詮強鎖漲停華星光放量走高| 產經",
-            "bullet": "中國光通訊模組傳漲價，台廠波若威、上詮、華星光股價強勢攻頂",
+            "bullet": "中國光模組漲價效應擴散，台廠波若威、上詮、華星光股價強勢",
             "snippet": "熱門股／中國光通訊模組傳漲價！波若威、上詮強鎖漲停華星光放量走高| 產經 非凡新聞台",
             "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBVa1BRVklTbkRDVjUzUDBhR3FiX19tNkJBVGdmeUlrSFNodkhMaERvX2RqblFGMTlZMDBlRU1KYXZ2TnNPV3VRNVhRR1c5eThrak84aFVtbTVMY1ZXejY4bw?oc=5",
             "source": "非凡新聞台",
             "lang": "zh-TW",
             "category": "passive",
             "category_name": "被動元件",
-            "published_at": "2026-12-30 11:15:01",
+            "published_at": "2026-12-30 13:03:00",
             "published_date": "2026-12-30",
-            "collected_at": "2026-12-30 19:12:05",
+            "collected_at": "2026-12-31 01:16:37",
             "entities": [
               "華星光",
               "上詮",
@@ -10297,7 +10405,7 @@
             "tech_tags": [],
             "metrics": [],
             "relevance": 12,
-            "brief": "📌 內容重點：受中國光通訊模組市場傳出漲價消息激勵，台股光通訊族群波若威、上詮、華星光同步強勢走高，其中波若威與上詮更一度鎖住漲停。此為市場資金追捧題材的盤面即時新聞，反映供應鏈對價格波動的敏感度與市場對光通訊需求回溫的預期。\n\n🔍 產業鏈影響：模組價格上漲通常暗示上游光元件供給吃緊或終端需求強勁，若漲價效應擴散至台廠供應鏈，將有利於具備高階光模組與光纖連接器產能的廠商提升毛利率，需觀察後續訂單能見度。\n\n⭐ 閱讀建議：【參考】此為盤面資金動向報導，缺乏具體漲價幅度與客戶端數據，僅適合了解市場情緒與個股股價波動，無需深入研讀技術細節。",
+            "brief": "📌 內容重點：受中國光通訊模組傳出漲價消息激勵，台股相關概念股如波若威、上詮、華星光表現強勢，部分個股甚至觸及漲停。此現象反映市場對光通訊產業供需吃緊的預期，屬於市場交易動態報導。\n\n🔍 產業鏈影響：漲價效應若能持續，將有利於台廠光模組供應鏈的毛利率提升，但也需關注漲價是否源於上游元件缺貨導致的成本轉嫁，而非終端需求強勁帶動。\n\n⭐ 閱讀建議：參考。主要反映市場情緒與短期股價波動，對於產業基本面趨勢的判斷需結合實際訂單與財報數據進行交叉驗證。",
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
@@ -10577,7 +10685,7 @@
         "name": "光引擎與光模組",
         "subtitle": "3.2T / 6.4T 進展",
         "icon": "module",
-        "total_count": 72,
+        "total_count": 74,
         "highlights": [
           {
             "id": "opt_18d706412457",
@@ -11655,7 +11763,7 @@
         "name": "市場與技術",
         "subtitle": "需求預測與供應鏈布局",
         "icon": "chart",
-        "total_count": 1,
+        "total_count": 2,
         "highlights": [
           {
             "id": "opt_f38b533d15d2",
@@ -11712,6 +11820,35 @@
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
+          },
+          {
+            "id": "opt_37e0f4067bb6",
+            "title": "TrendForce发布《2027红外线感测与光通信市场趋势》报告",
+            "bullet": "集邦發布2027紅外線感測與光通信市場趨勢報告",
+            "snippet": "TrendForce发布《2027红外线感测与光通信市场趋势》报告 搜狐网",
+            "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQbG9kMXlDaTNiNzA5RkJfcW9UYVl3Q1ZnOV9ReHBwRV9rYnVRcG14RXA4aERUQVZGbk5Rd2JMZDZFX2NMY01PTXBnYWxvbmVtbmtpaXBha2h5ZzF4NmY5MHhxM0J4QVk0QkFtM1RVNHBpRWFJNzQ0MlNBOS12ODVkaEZhQkVsY180UThqTg?oc=5",
+            "source": "搜狐网",
+            "lang": "zh-CN",
+            "category": "market",
+            "category_name": "市場與技術",
+            "published_at": "2026-12-30 14:48:00",
+            "published_date": "2026-12-30",
+            "collected_at": "2026-12-31 01:16:37",
+            "entities": [
+              "TrendForce 集邦"
+            ],
+            "tickers": [
+              "Research"
+            ],
+            "tech_tags": [],
+            "metrics": [
+              "2027"
+            ],
+            "relevance": 3,
+            "brief": "📌 內容重點：TrendForce集邦諮詢發布最新市場趨勢報告，深入剖析2027年紅外線感測與光通信領域的技術演進與市場規模預測。報告涵蓋產業鏈上下游的關鍵技術節點與市場競爭格局，屬於專業市場研究報告。\n\n🔍 產業鏈影響：報告中的市場數據與技術路徑預測，將為光通訊供應鏈廠商制定2027年產能擴充與研發策略提供權威性的參考依據。\n\n⭐ 閱讀建議：值得看。建議點閱原文以獲取具體的市場規模預測數據，有助於量化分析光通訊產業的成長潛力。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
           }
         ]
       }
@@ -11720,29 +11857,29 @@
       {
         "id": "demand",
         "label": "需求面",
-        "headline": "AI自主晶片浪潮帶動矽光子需求",
-        "body": "OpenAI推動AI晶片自主研發，帶動ASIC與矽光子族群成長。隨AI伺服器需求強勁，市場高度關注台積電CPO供應鏈，支撐台股相關族群在震盪中展現反彈韌性。",
+        "headline": "AI自主晶片驅動矽光子長線需求",
+        "body": "OpenAI推動AI晶片自主化，帶動ASIC與矽光子族群成長動能。儘管市場短期震盪，但AI伺服器需求穩健，推升台股相關族群重回高位，反映終端客戶對高效能運算架構的強烈依賴。",
         "icon": "trend"
       },
       {
         "id": "product",
         "label": "產品面",
-        "headline": "矽光子邁向3.2T與Micro LED商用",
-        "body": "台灣供應鏈加速布局3.2T矽光子技術，聯發科發揮關鍵作用。同時，Micro LED光通訊商用進入倒數，北美客戶預計明年投產，次世代封裝材料則強化光互連可靠度。",
+        "headline": "3.2T傳輸與Micro LED商用化加速",
+        "body": "聯發科引領供應鏈邁向3.2T世代，Micro LED光通訊技術亦進入商用倒數，預計明年於北美投產。矽光子封裝材料持續演進，強化光互連可靠度，滿足下一代高速傳輸規格需求。",
         "icon": "layers"
       },
       {
         "id": "manufacturing",
         "label": "製造面",
-        "headline": "CPO設備出貨爆發與封裝技術升級",
-        "body": "惠特CPO設備成功打入逾10家客戶，預期明年營收翻倍。YINCAE將展示次世代封裝材料，解決矽光子散熱與可靠度挑戰，顯示製造端正為大規模量產做技術儲備。",
+        "headline": "CPO設備進入收割期與材料技術升級",
+        "body": "惠特CPO設備成功打入逾10家客戶，預期明年營收翻倍。同時，YINCAE等廠商於OFC展示新一代封裝材料，顯示製造端正透過設備自動化與材料創新，解決矽光子高度整合的生產挑戰。",
         "icon": "factory"
       },
       {
         "id": "supply_chain",
         "label": "供應鏈",
-        "headline": "國家隊成軍強化CPO生態系整合",
-        "body": "矽光子國家隊聚焦上詮、波若威等廠認證進度。上詮打入台積電CPO體系，眾達-KY透過併購強化機構件布局，供應鏈各司其職，目標在2028年實現CPO全面量產。",
+        "headline": "矽光子國家隊成軍，CPO生態系確立",
+        "body": "台灣矽光子國家隊名單揭曉，上詮、波若威等廠深化台積電CPO生態系合作。眾達透過併購強化機構件布局，並定調量產時程，顯示供應鏈正透過垂直整合與認證進度，鞏固全球競爭優勢。",
         "icon": "globe"
       }
     ],
