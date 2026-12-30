@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2026-12-31 01:17:15",
+  "updated_at": "2026-12-31 04:25:43",
   "last_trigger": "late-night",
   "last_slot": "late-night",
-  "fetched_raw_count": 167,
-  "new_added_count": 11,
-  "total_count": 368,
-  "today_count": 0,
+  "fetched_raw_count": 177,
+  "new_added_count": 6,
+  "total_count": 373,
+  "today_count": 1,
   "category_counts": {
     "end_customer": 41,
-    "active": 61,
-    "passive": 72,
-    "module": 143,
+    "active": 63,
+    "passive": 73,
+    "module": 145,
     "testing": 35,
     "market": 16
   },
@@ -357,6 +357,97 @@
   ],
   "items": [
     {
+      "id": "opt_bcbb3650066b",
+      "title": "矽光子國家隊成軍：20 檔站台概念股名單、CPO 量產時程，誰有望先受惠？｜股市話題｜豐雲學堂2026 年 12 月",
+      "bullet": "矽光子國家隊成軍：盤點 20 檔概念股與 CPO 量產時程，解析產業受惠順序。",
+      "snippet": "矽光子國家隊成軍：20 檔站台概念股名單、CPO 量產時程，誰有望先受惠？｜股市話題｜豐雲學堂2026 年 12 月 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMi9ANBVV95cUxQRDBFZTJkZXBNcUU0ZmhEV3JCd3cwcC0tV05YLVYzS05oNTBnNl9Xam5BSTVsbUxJdDFYWm5DX2s2MDdMR1F4YnhJZ1kwX0NYM0xqQ2FBU2hMSG5KVWNnMTlWemNMLXJMZG5KUFRpcTlMYjlZWmNSbjl5dy1waG9aWUtBMGN6T0R0aWtWaFZucldSZTlDTGRZclAxTFdMZXBkcTVfcDJiYjdxNGdPQk56Z1pKSElaSTkzdWo1UG1hQzFaODJzc2xuUVZnd2tZcTIwNVE5VVFtR1JoZGVtNmozMlJJV2o1SF9PU3ppcDIwMWJuc0ZHNzd0SlNOQ1BBTHVkQl9UQWFLNDBPOGtmRjNNX3k2ZjlWMEJBZGQ5UkN5c3VNN0YtVDluVlNFYklIdnNaeDBoTWQ1X0NCZlZkMUxjeU5GRGZQTGNNNXJ0dmYxLXdUd3lGanF0OC0wWVFvbU1xNmRWX2hSWXpEeTJKdVcwUXoyckJuOElJVGlYenVxUkJ6VW9xeWJEck1telFhOElYSV9ObkRhcWRLNnMzRXlwcEgzeU5VZVMwc1RJVWNDbUZBQWhwOEtYSkdHd2RqcXBlRWI3Q1c1U0RTdUVNcFkwSU9BSzZhNTBkUzhPemJwbk9iM0ZvcWJ1Z0tOQ29CckhpRE5saA?oc=5",
+      "source": "永豐金證券",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-31 02:03:34",
+      "published_date": "2026-12-31",
+      "collected_at": "2026-12-31 04:24:56",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO",
+        "SiPh/PIC"
+      ],
+      "metrics": [
+        "2026 年"
+      ],
+      "relevance": 9,
+      "brief": "📌 內容重點：本文為券商整理的產業專題，詳細梳理了矽光子國家隊的組成架構，並針對 20 檔相關概念股進行分類。文中重點分析了 CPO（共同封裝光學）技術的量產時程表，並根據製程節點與供應鏈角色，評估各廠商在未來 AI 資料中心升級中的獲利潛力與受惠順序。\n\n🔍 產業鏈影響：此報告有助於釐清台廠在矽光子生態系中的定位，特別是從 PIC 設計、封裝測試到光纖連接（FAU）的垂直整合能力，對於觀察台廠在 800G/1.6T 世代的競爭優勢具指標意義。\n\n⭐ 閱讀建議：值得看。適合需要快速建立矽光子產業供應鏈地圖、並想了解各家廠商在 CPO 技術佈局進度與量產時間點的投資人，內容具備系統性的整理價值。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_9a07c14d43da",
+      "title": "Optical Module Makers Reportedly Raise 1.6T Prices 25% to 30% on a DSP Shortage. That’s Great News for Marvell",
+      "bullet": "1.6T 光模組因 DSP 短缺漲價 25-30%，Marvell 成為主要受惠者。",
+      "snippet": "Optical Module Makers Reportedly Raise 1.6T Prices 25% to 30% on a DSP Shortage. That’s Great News for Marvell TIKR.com",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9FdDhBOVRLanVNZjJjYVdtYkJIcWJaUkpQSUI0T0tQTnRGOEI2eUlKYkJldG8wRHZPOUg5SkM0SzNCUXM4Zk9zZmNYT1Z1ZHY0ZkxEQTYyb1ExM2QxU1FicXN0bUdhdGRBdFBqbEtuNTl5bXlXcHdN?oc=5",
+      "source": "TIKR.com",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-30 23:34:07",
+      "published_date": "2026-12-30",
+      "collected_at": "2026-12-31 04:24:55",
+      "entities": [
+        "Marvell"
+      ],
+      "tickers": [
+        "MRVL (US)"
+      ],
+      "tech_tags": [
+        "1.6T"
+      ],
+      "metrics": [
+        "25%",
+        "30%"
+      ],
+      "relevance": 3,
+      "brief": "📌 內容重點：外電報導指出，由於 1.6T 光模組關鍵零組件 DSP（數位訊號處理器）供應持續吃緊，模組製造商已將產品價格調漲 25% 至 30%。分析認為，作為 DSP 市場的主導供應商，Marvell 在議價能力與營收成長上將直接受惠，反映出高階光互連市場的供需失衡。\n\n🔍 產業鏈影響：DSP 短缺將推升 1.6T 模組成本，可能加速客戶轉向採用 CPO 或其他低功耗替代方案，同時也凸顯了上游晶片供應商在光通訊產業鏈中的絕對定價權。\n\n⭐ 閱讀建議：必看。此消息直接揭示了高階光模組市場的供需現況與成本結構變化，對於評估 Marvell 及下游模組廠的毛利率走勢具有關鍵參考價值。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_cab0650e9b96",
+      "title": "熱門股／中國光通訊模組傳漲價！波若威、上詮強鎖漲停華星光放量走高| 產經",
+      "bullet": "中國光通訊模組傳漲價，台廠波若威、上詮、華星光股價強勢反應。",
+      "snippet": "熱門股／中國光通訊模組傳漲價！波若威、上詮強鎖漲停華星光放量走高| 產經 非凡新聞台",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBVbTdUM1UxR29uSldLNEhvZHZNbnZ1WllLTHVEbWltVWt2RTFWWEdWN3E1UWdLUm5iajhQRnJmZDNyR1BfVkxHbHdMUXlld21Bb3I0VnBPTFdSdUhiU0ln?oc=5",
+      "source": "非凡新聞台",
+      "lang": "zh-TW",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-30 23:15:04",
+      "published_date": "2026-12-30",
+      "collected_at": "2026-12-31 04:24:55",
+      "entities": [
+        "華星光",
+        "上詮",
+        "波若威"
+      ],
+      "tickers": [
+        "4979.TW",
+        "3363.TW",
+        "3163.TW"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 12,
+      "brief": "📌 內容重點：受中國光通訊模組市場傳出漲價消息影響，台股相關供應鏈如波若威、上詮、華星光等個股出現強勁漲勢。此報導整理了市場對漲價題材的反應，並連結至近期光通訊產業在 AI 需求帶動下的出貨熱度，屬於市場動態觀察類新聞。\n\n🔍 產業鏈影響：模組漲價反映了終端需求強勁與供應鏈產能吃緊，這對台廠而言意味著短期營收動能增強，但需持續觀察漲價能否有效轉嫁至終端客戶並維持毛利率。\n\n⭐ 閱讀建議：參考。此文主要為市場情緒與股價表現的即時報導，對於了解產業基本面長線趨勢幫助有限，適合關注短期股價波動與市場資金流向的投資人閱讀。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
       "id": "opt_7f33e3d2439f",
       "title": "The top optical networking stories of 2026 – Lumentum, Ciena, Nokia, Cisco and Corning",
       "bullet": "2026年光通訊產業回顧：Lumentum、Ciena等巨頭的技術與市場佈局總結",
@@ -422,6 +513,31 @@
       "brief_version": 2
     },
     {
+      "id": "opt_47cd66f109c4",
+      "title": "Less power, less complexity, less latency: Lambda sings praise for CPO switching",
+      "bullet": "Lambda 發表技術觀點，強調 CPO 交換技術具備低功耗與低延遲優勢。",
+      "snippet": "Less power, less complexity, less latency: Lambda sings praise for CPO switching The Register",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNN0dUczZ4VWw4cERPZ0NvOEladjVVZ1lwWE1tY2ZZSzVLV25yS29xbUZtdTlyNndmMi1ORC13RWR5MXBaZ3hVWjIxWXRvN0xYd0hzY2RoaHBRSktnTlJJM0YtcVFoQnhDbVFVaDZOQlFyeTZwTTlxQnRkelVNbGNmRkd5SmlFNy1DT1NMT3ZRZmpWRmJkR0RWSndMMzVkaXhfeWc4VE9kTE5vR1RBYkxMRm1RWUVicHJvS2s2azNVRm9TekZ2X2Z1MDRzdEhBZw?oc=5",
+      "source": "The Register",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-30 21:11:00",
+      "published_date": "2026-12-30",
+      "collected_at": "2026-12-31 04:24:55",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [],
+      "relevance": 3,
+      "brief": "📌 內容重點：本篇技術專文由 Lambda 發布，深入探討了 CPO（共同封裝光學）技術在交換器架構中的應用優勢。文中指出，透過將光引擎直接整合至交換晶片旁，能顯著降低系統功耗、簡化電路複雜度並減少訊號延遲，是解決下一代超大規模資料中心傳輸瓶頸的關鍵技術。\n\n🔍 產業鏈影響：CPO 技術的推廣將重塑光模組與交換器產業的競爭格局，對 InP 雷射、矽光子 PIC 以及高階封裝技術的需求將大幅提升，是未來 1.6T/3.2T 世代的技術風向球。\n\n⭐ 閱讀建議：值得看。適合對光通訊技術演進有興趣的專業人士，文中對於 CPO 如何解決資料中心傳輸痛點有清晰的技術論述，有助於理解未來硬體架構的變革方向。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
       "id": "opt_d82e80eb894d",
       "title": "城堡投資CEO：AI泡沫難避免 破裂後倖存者將主導市場數十年",
       "bullet": "城堡投資CEO示警AI泡沫風險，GPU供給過剩恐衝擊產業鏈",
@@ -475,6 +591,35 @@
       "metrics": [],
       "relevance": 3,
       "brief": "📌 內容重點：根據最新股票行情快報，光通訊廠商太辰光（300570）於12月30日遭主力資金淨賣出約7159.05萬元。此數據反映短期市場籌碼流動與資金面動態，屬於股市交易資訊。\n\n🔍 產業鏈影響：資金面的短期波動通常不直接影響公司基本面與技術競爭力，但需觀察此賣壓是否與市場對光通訊板塊短期漲幅過大的獲利了結心態有關。\n\n⭐ 閱讀建議：略過。純粹的資金流向數據，對產業分析與技術趨勢判斷無實質參考價值。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_f2d7042c46ee",
+      "title": "Microsoft Seeks Southampton Approval for Hollow-Core Fiber Research Center and 36.5-Meter Tower",
+      "bullet": "微軟擬於南安普敦建立空芯光纖研究中心，推動下一代光傳輸技術。",
+      "snippet": "Microsoft Seeks Southampton Approval for Hollow-Core Fiber Research Center and 36.5-Meter Tower Windows Forum",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQRF85eE9BZVI2VTBUbHQ5SGdqdnNDRnMyREhQVUI3NktDLUZ2em1DU2NjV09SN2NCZV93Ym9VaGlUdWFWSmFJTHRDR1ZWVnh1Tmh3ZERrSDIwd3ZvSzlBVmZfOXRoQkN4emozc2w2MkNXMUprQ3NYTTNPN0RYZi1oNE56c3dRSE9icXo1N0QtenBJaVNXaUtiNXl4MVFyWWdXaVNUYU1iYm1ucy1LSFNUQnBWeGRHMC1pRlU3enE3ZEUzNEQ5eXZzdzBaY2tRUQ?oc=5",
+      "source": "Windows Forum",
+      "lang": "en-US",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-30 19:02:02",
+      "published_date": "2026-12-30",
+      "collected_at": "2026-12-31 04:24:56",
+      "entities": [
+        "Microsoft 微軟"
+      ],
+      "tickers": [
+        "MSFT (US)"
+      ],
+      "tech_tags": [
+        "空芯光纖/OCS"
+      ],
+      "metrics": [],
+      "relevance": 3,
+      "brief": "📌 內容重點：微軟計畫在英國南安普敦建立一座空芯光纖（Hollow-Core Fiber）研究中心，並申請興建一座 36.5 公尺高的塔樓進行相關實驗。此舉顯示微軟正積極投入研發，旨在透過空芯光纖技術降低訊號傳輸延遲，提升資料中心內部的網路效能。\n\n🔍 產業鏈影響：空芯光纖若能商業化，將對現有的光纖與光模組供應鏈產生重大影響，特別是在超低延遲需求的 AI 運算環境中，可能成為未來光互連架構的關鍵技術路徑。\n\n⭐ 閱讀建議：值得看。此為產業前瞻技術動態，雖然短期內對營收貢獻有限，但對於追蹤雲端巨頭（CSP）在光傳輸領域的長期技術佈局與研發方向具有重要參考價值。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -582,6 +727,35 @@
       ],
       "relevance": 8,
       "brief": "📌 內容重點：受美債殖利率攀升與AI監管疑慮影響，美股科技股走弱，台股同步面臨修正壓力。外資轉為賣超，但市場仍關注台積電擴大美國布局，以及上詮、波若威等CPO相關供應鏈的後續表現。\n\n🔍 產業鏈影響：美股科技股估值修正可能壓抑台股AI供應鏈的短線漲幅，但CPO與800G/1.6T技術路徑明確，台廠在矽光子封裝與光模組端的技術卡位仍是長線支撐點。\n\n⭐ 閱讀建議：參考。內容多為總體經濟與市場情緒分析，對光通訊產業鏈的實質技術進展資訊較為有限，適合觀察大盤資金動向。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_d4851f7d8100",
+      "title": "12月29日源杰科技涨6.10%，科创50ETF华夏基金重仓该股",
+      "bullet": "源杰科技股價上漲 6.1%，獲科創 50 ETF 重倉配置。",
+      "snippet": "12月29日源杰科技涨6.10%，科创50ETF华夏基金重仓该股 新浪网",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPNTFtMEltTnppOVNVUDJNcElxNUFfWUVneURxQTJ5UVB2eE1CVjZYLU9qX2FraDZzQnlBX2pweFhTV05tbTJhYUNIWXNacHNHaExVNWFXaE1aam9sRWZFZGwzQ2VWUGp6Nm03MVVQLTVFRlpxdVR1bWx4XzktaWRRbVV3?oc=5",
+      "source": "新浪网",
+      "lang": "zh-CN",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-30 17:37:00",
+      "published_date": "2026-12-30",
+      "collected_at": "2026-12-31 04:24:55",
+      "entities": [
+        "源杰科技"
+      ],
+      "tickers": [
+        "688498.SH"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "6.10%"
+      ],
+      "relevance": 3,
+      "brief": "📌 內容重點：中國光通訊晶片廠源杰科技近期股價表現強勁，單日上漲 6.1%。報導指出，該公司已獲得科創 50 ETF 的重倉配置，顯示機構投資人對其在光通訊主動元件領域的技術實力與市場地位給予高度肯定，屬於財經市場動態報導。\n\n🔍 產業鏈影響：源杰科技作為光通訊雷射晶片供應商，其獲資金青睞反映了市場對上游關鍵零組件國產化與 AI 需求成長的信心，對中下游模組廠的供應鏈穩定性具有一定影響力。\n\n⭐ 閱讀建議：參考。此文主要為股價與資金流向分析，對於了解公司具體技術突破或訂單細節幫助有限，適合關注中國半導體與光通訊板塊資金動向的投資人閱讀。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -830,37 +1004,6 @@
       "metrics": [],
       "relevance": 12,
       "brief": "📌 內容重點：市場整理矽光子國家隊20家名單，重點關注上詮、波若威與穩懋在技術認證、訂單獲取及量產進度上的表現。目前各廠在矽光子封裝與PIC元件端的布局，已成為市場評估其未來營收成長的核心依據。\n\n🔍 產業鏈影響：國家隊名單的確立有助於整合台灣在矽光子領域的上下游資源，特別是在SiPh/PIC技術的標準化與量產化進程上，將加速台廠與國際AI大廠的供應鏈對接。\n\n⭐ 閱讀建議：值得看。文中整理了關鍵廠商的進度清單，適合快速掌握矽光子產業鏈的競爭格局與各廠技術卡位現況。",
-      "ai_polished": true,
-      "brief_ai": true,
-      "brief_version": 2
-    },
-    {
-      "id": "opt_4b2a93295712",
-      "title": "熱門股／中國光通訊模組傳漲價！波若威、上詮強鎖漲停華星光放量走高| 產經",
-      "bullet": "中國光模組漲價效應擴散，台廠波若威、上詮、華星光股價強勢",
-      "snippet": "熱門股／中國光通訊模組傳漲價！波若威、上詮強鎖漲停華星光放量走高| 產經 非凡新聞台",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBVa1BRVklTbkRDVjUzUDBhR3FiX19tNkJBVGdmeUlrSFNodkhMaERvX2RqblFGMTlZMDBlRU1KYXZ2TnNPV3VRNVhRR1c5eThrak84aFVtbTVMY1ZXejY4bw?oc=5",
-      "source": "非凡新聞台",
-      "lang": "zh-TW",
-      "category": "passive",
-      "category_name": "被動元件",
-      "published_at": "2026-12-30 13:03:00",
-      "published_date": "2026-12-30",
-      "collected_at": "2026-12-31 01:16:37",
-      "entities": [
-        "華星光",
-        "上詮",
-        "波若威"
-      ],
-      "tickers": [
-        "4979.TW",
-        "3363.TW",
-        "3163.TW"
-      ],
-      "tech_tags": [],
-      "metrics": [],
-      "relevance": 12,
-      "brief": "📌 內容重點：受中國光通訊模組傳出漲價消息激勵，台股相關概念股如波若威、上詮、華星光表現強勢，部分個股甚至觸及漲停。此現象反映市場對光通訊產業供需吃緊的預期，屬於市場交易動態報導。\n\n🔍 產業鏈影響：漲價效應若能持續，將有利於台廠光模組供應鏈的毛利率提升，但也需關注漲價是否源於上游元件缺貨導致的成本轉嫁，而非終端需求強勁帶動。\n\n⭐ 閱讀建議：參考。主要反映市場情緒與短期股價波動，對於產業基本面趨勢的判斷需結合實際訂單與財報數據進行交叉驗證。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -1193,6 +1336,35 @@
       ],
       "relevance": 9,
       "brief": "📌 內容重點：網通與光通訊族群持續強勢，波若威與華星光成為市場焦點。本文整理分析師觀點，探討光通訊產業在AI需求帶動下的成長邏輯，並強調技術升級帶來的毛利改善空間，屬市場評論性質。\n\n🔍 產業鏈影響：光通訊產業正處於從傳統模組向矽光子與CPO轉型的過渡期，分析師觀點多聚焦於訂單能見度與技術領先優勢，對中下游模組廠的評價具有參考價值。\n\n⭐ 閱讀建議：參考。分析師觀點多為市場預期，建議投資人自行驗證相關個股的營收成長率與毛利率變化，確認是否符合市場預期。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_c4b03c5ddd68",
+      "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
+      "bullet": "中國光通訊模組漲價 10% 至 30%，華星光、眾達-KY 營運受關注。",
+      "snippet": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
+      "source": "經濟日報",
+      "lang": "zh-TW",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-30 10:00:00",
+      "published_date": "2026-12-30",
+      "collected_at": "2026-12-31 04:24:55",
+      "entities": [
+        "華星光",
+        "眾達-KY"
+      ],
+      "tickers": [
+        "4979.TW",
+        "4977.TW"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 9,
+      "brief": "📌 內容重點：報導指出中國光通訊模組市場出現 10% 至 30% 的漲價潮，主要受惠於 AI 資料中心需求爆發帶動。市場預期華星光、眾達-KY 等台廠將因產業供需轉緊而受惠，營運表現有望隨之熱轉，屬於產業供需與營運展望類新聞。\n\n🔍 產業鏈影響：漲價潮顯示光模組產能供不應求，這對台系光通訊供應鏈而言是利多，但需留意漲價是否僅限於特定高階產品，以及對整體毛利率的實際挹注程度。\n\n⭐ 閱讀建議：值得看。此消息涉及產業供需結構的實質變化，對於評估相關台廠的營收成長動能與市場議價能力具有參考價值，建議關注後續財報數據驗證。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -1596,35 +1768,6 @@
       "metrics": [],
       "relevance": 3,
       "brief": "📌 內容重點：意法半導體 (STMicroelectronics) 宣布與 AWS 展開策略合作，目標鎖定 AI 資料中心內部的光互連技術開發。此合作旨在結合 ST 的矽光子製程能力與 AWS 的雲端架構需求，優化資料中心內部的數據傳輸效率，屬外電實訊。\n\n🔍 產業鏈影響：此舉顯示 IDM 大廠正加速介入矽光子生態系，將對現有光模組供應鏈造成結構性競爭，特別是針對 800G/1.6T 等高階傳輸規格的技術標準制定與成本控制產生深遠影響。\n\n⭐ 閱讀建議：必看。此合作案涉及矽光子技術在雲端巨頭端的實際落地，對於觀察 CPO 與光互連技術的市場滲透速度及 IDM 廠的競爭策略具有高度指標意義。",
-      "ai_polished": true,
-      "brief_ai": true,
-      "brief_version": 2
-    },
-    {
-      "id": "opt_c4b03c5ddd68",
-      "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
-      "bullet": "中國光通訊模組需求強勁，價格調漲10%至30%，台廠華星光、眾達受惠。",
-      "snippet": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
-      "source": "經濟日報",
-      "lang": "zh-TW",
-      "category": "active",
-      "category_name": "主動元件",
-      "published_at": "2026-12-30 02:50:55",
-      "published_date": "2026-12-30",
-      "collected_at": "2026-12-30 04:56:27",
-      "entities": [
-        "華星光",
-        "眾達-KY"
-      ],
-      "tickers": [
-        "4979.TW",
-        "4977.TW"
-      ],
-      "tech_tags": [],
-      "metrics": [],
-      "relevance": 9,
-      "brief": "📌 內容重點：受惠於 AI 資料中心建設需求持續擴張，中國市場光通訊模組出現供需吃緊，報價普遍調漲 10% 至 30%。市場分析指出，此波漲價潮反映了高階光模組產能不足，特別是針對 400G/800G 產品的缺貨現象，屬產業動態分析。\n\n🔍 產業鏈影響：中國模組廠漲價將帶動整體光通訊產業鏈的毛利率改善，台廠如華星光、眾達-KY 若能順勢轉嫁成本並提升高階產品出貨比重，將直接挹注營收與獲利表現。\n\n⭐ 閱讀建議：值得看。報導點出具體的漲價幅度與市場供需現況，對於評估台系光通訊廠在 2027 年的營收動能與獲利空間有實質參考價值。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -2643,34 +2786,6 @@
       ],
       "relevance": 6,
       "brief": "📌 內容重點：市場資金湧入矽光子封測領域，帶動聯鈞、訊芯-KY等個股強勢上漲。此為盤面熱門股動態分析，反映市場對AI光互連技術的追捧。\n\n🔍 產業鏈影響：封測廠是矽光子模組量產的關鍵，聯鈞與訊芯在光引擎封裝的技術布局，直接對應資料中心對高密度光互連的需求。\n\n⭐ 閱讀建議：【參考】此類報導多為市場情緒面分析，若非尋找短線交易標的，可略過不看，建議關注公司法說會釋出的實際訂單數據。",
-      "ai_polished": true,
-      "brief_ai": true,
-      "brief_version": 2
-    },
-    {
-      "id": "opt_bcbb3650066b",
-      "title": "矽光子國家隊成軍：20 檔站台概念股名單、CPO 量產時程，誰有望先受惠？｜股市話題｜豐雲學堂2026 年 12 月",
-      "bullet": "矽光子國家隊成軍，整理 20 檔概念股名單與 CPO 量產時程，剖析受惠路徑。",
-      "snippet": "矽光子國家隊成軍：20 檔站台概念股名單、CPO 量產時程，誰有望先受惠？｜股市話題｜豐雲學堂2026 年 12 月 永豐金證券",
-      "link": "https://news.google.com/rss/articles/CBMi9ANBVV95cUxQRDBFZTJkZXBNcUU0ZmhEV3JCd3cwcC0tV05YLVYzS05oNTBnNl9Xam5BSTVsbUxJdDFYWm5DX2s2MDdMR1F4YnhJZ1kwX0NYM0xqQ2FBU2hMSG5KVWNnMTlWemNMLXJMZG5KUFRpcTlMYjlZWmNSbjl5dy1waG9aWUtBMGN6T0R0aWtWaFZucldSZTlDTGRZclAxTFdMZXBkcTVfcDJiYjdxNGdPQk56Z1pKSElaSTkzdWo1UG1hQzFaODJzc2xuUVZnd2tZcTIwNVE5VVFtR1JoZGVtNmozMlJJV2o1SF9PU3ppcDIwMWJuc0ZHNzd0SlNOQ1BBTHVkQl9UQWFLNDBPOGtmRjNNX3k2ZjlWMEJBZGQ5UkN5c3VNN0YtVDluVlNFYklIdnNaeDBoTWQ1X0NCZlZkMUxjeU5GRGZQTGNNNXJ0dmYxLXdUd3lGanF0OC0wWVFvbU1xNmRWX2hSWXpEeTJKdVcwUXoyckJuOElJVGlYenVxUkJ6VW9xeWJEck1telFhOElYSV9ObkRhcWRLNnMzRXlwcEgzeU5VZVMwc1RJVWNDbUZBQWhwOEtYSkdHd2RqcXBlRWI3Q1c1U0RTdUVNcFkwSU9BSzZhNTBkUzhPemJwbk9iM0ZvcWJ1Z0tOQ29CckhpRE5saA?oc=5",
-      "source": "永豐金證券",
-      "lang": "zh-TW",
-      "category": "module",
-      "category_name": "光引擎與光模組",
-      "published_at": "2026-12-29 11:17:47",
-      "published_date": "2026-12-29",
-      "collected_at": "2026-12-29 20:05:07",
-      "entities": [],
-      "tickers": [],
-      "tech_tags": [
-        "CPO",
-        "SiPh/PIC"
-      ],
-      "metrics": [
-        "2026 年"
-      ],
-      "relevance": 9,
-      "brief": "📌 內容重點：本文為券商整理的產業專題，系統性梳理了台灣矽光子國家隊的 20 檔概念股名單，並針對 CPO 技術的量產時程進行預測。內容涵蓋了從上游磊晶、中游晶片到下游封裝的完整供應鏈布局。\n\n🔍 產業鏈影響：透過國家隊的整合，台灣供應鏈在矽光子 PIC 與 CPO 封裝的技術標準化與量產能力將大幅提升，對於爭取美系 AI 資料中心訂單具有關鍵的戰略意義。\n\n⭐ 閱讀建議：【必看】這是一份極具價值的產業地圖，適合想完整掌握台灣矽光子供應鏈架構、各廠商技術定位及量產時程表的投資人與分析師。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -6342,6 +6457,35 @@
       "relevance": 3,
       "ai_polished": true,
       "brief": "📌 內容重點：本文針對 Ciena 與 Lumentum 兩家光通訊大廠進行投資價值比較分析。內容涵蓋兩者在光網路設備與光元件市場的技術優勢、客戶結構及未來成長潛力，探討在 AI 資料中心需求驅動下，誰能更有效提升獲利能力。\n\n🔍 產業鏈影響：兩家公司的市場表現反映了光傳輸設備與光元件市場的供需狀況，其策略調整將影響全球光通訊供應鏈的採購偏好與技術標準選擇。\n\n⭐ 參考。此為投資分析評論，對於產業技術趨勢的分析較少，適合關注美股光通訊板塊配置的投資人閱讀。",
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_330c47140770",
+      "title": "Lumentum (LITE) Stock Could Be 35% Undervalued Despite Deal Scrutiny",
+      "bullet": "Lumentum 儘管面臨併購審查，分析認為股價仍有 35% 低估空間。",
+      "snippet": "Lumentum (LITE) Stock Could Be 35% Undervalued Despite Deal Scrutiny Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQQzhsaTJOQkc0eHBlcFZvTGMwd0Z3UzdVZkh6VElfdzh3U0VIamVWc3J5TE1TVmItU0t1NmFlbEhmQ2YzRDZrcFVzY2RhWmJfbU9IU0J6OC1SNVBZb3V5MW8wNTdmQ3hfZExsd1VjWUkyZW9lSmlwUUpjZHd5TGhLOGIyNk9RWG1mX1JPSFNmMnZ3QmZIZUx0NQ?oc=5",
+      "source": "Yahoo Finance",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-25 02:09:18",
+      "published_date": "2026-12-25",
+      "collected_at": "2026-12-31 04:24:55",
+      "entities": [
+        "Lumentum"
+      ],
+      "tickers": [
+        "LITE (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "35%"
+      ],
+      "relevance": 3,
+      "brief": "📌 內容重點：華爾街分析師針對 Lumentum（LITE）發布評論，儘管公司近期面臨併購案的監管審查壓力，但分析師認為其核心業務價值被市場低估，預估股價仍有 35% 的上漲空間。文中主要基於公司在光通訊與雷射技術的長期競爭力進行估值分析。\n\n🔍 產業鏈影響：Lumentum 作為光通訊關鍵元件供應商，其估值變化反映了市場對光通訊產業長線成長的看法，對於觀察全球光通訊龍頭股的投資情緒具有指標意義。\n\n⭐ 閱讀建議：略過。此文為典型的美股估值評論，內容多為分析師觀點與財務模型推論，缺乏具體的產業技術進展或實質訂單資訊，對產業鏈分析的參考價值較低。",
+      "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
     },
