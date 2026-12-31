@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2026-12-31 19:31:22",
+  "updated_at": "2027-01-01 01:30:21",
   "schedule_note": "每日 08:00 固定更新前一日新聞摘要・每週一 08:00 自動彙整上週重點",
   "latest_daily_digest_date": "2026-12-30",
   "daily_digests": [
@@ -10530,10 +10530,10 @@
     "end_date": "2027-01-03",
     "status": "in_progress",
     "used_fallback_window": false,
-    "generated_at": "2026-12-31 19:31:22",
+    "generated_at": "2027-01-01 01:30:21",
     "highlight_count": 10,
     "max_highlights": 10,
-    "total_news_count": 182,
+    "total_news_count": 192,
     "sections": [
       {
         "id": "end_customer",
@@ -11419,7 +11419,7 @@
         "name": "主動元件",
         "subtitle": "高功率光源與VCSEL",
         "icon": "chip",
-        "total_count": 22,
+        "total_count": 23,
         "highlights": [
           {
             "id": "opt_53d63bc2b753",
@@ -11651,6 +11651,35 @@
             "brief_version": 2
           },
           {
+            "id": "opt_b523852e2793",
+            "title": "Lumentum 財報炸裂、供需缺口持續擴大——台股光通訊三劍客，你抓到幾檔？｜豐雲學堂2026 年 12 月",
+            "bullet": "Lumentum財報亮眼帶動需求，台股光通訊供應鏈受惠分析",
+            "snippet": "Lumentum 財報炸裂、供需缺口持續擴大——台股光通訊三劍客，你抓到幾檔？｜豐雲學堂2026 年 12 月 永豐金證券",
+            "link": "https://news.google.com/rss/articles/CBMi0ANBVV95cUxNVGtEYWk5ZWYxX2dNdzVnT1dmNjllZ3M4V1ppNUVtWUp6WGhBcjlXWm9mU1pmUDByU3BCSS1wQkxlLVBoQTNxZ0RYOTR1N0NHRDEzUEptN3lvZnFRdnVDeWlpQ2NuMEdkUHpoWFlidlBoTV9LYXRBSUxCUjdIOTdkVWRXS1d6WEdCbGtOd0Fkdm1FXzVGU0hNckVCb1dTZ2ZEV3BkNHhwUHFEUk02MFRLMl9zSXlRQjJ4WkhWTm5KWUZiMTIyUTVsMHNzMkV4M0gwQjJoY3BBYzRSeHpCbW9FQ0ZXZk5pWlg3OUVyQ0tVWVg1elp5WU9qdnNoSVBnaG9ReVFPTlYtNjRTTURjdFdjSlhRblFzLW1BVHFzeXBxZFJNNm1xWlhtUVZUS3NtcXBsRFdxMVo2aXB2X1NmUWlybVBkWnVOMzdVSnJrLVUtVnFISDRCNGVyeld4eWplQ25xcWczY3hPOEJyRTJuTFhpUm1Fa21XbU11bzFRN1piOU8xT2szWnB6RERoZmp1dTVmd3FnTnpxRTZTbDhtckpodERhbUp3V0ZJLVJGUElveEdFRW11VS12b1IyRC1RRnJ3UTB4LWNYcjdQQVJVdGp6Mw?oc=5",
+            "source": "永豐金證券",
+            "lang": "zh-TW",
+            "category": "active",
+            "category_name": "主動元件",
+            "published_at": "2027-01-01 00:15:12",
+            "published_date": "2027-01-01",
+            "collected_at": "2027-01-01 01:29:05",
+            "entities": [
+              "Lumentum"
+            ],
+            "tickers": [
+              "LITE (US)"
+            ],
+            "tech_tags": [],
+            "metrics": [
+              "2026 年"
+            ],
+            "relevance": 6,
+            "brief": "📌 內容重點：本文為券商針對Lumentum財報後的產業觀察，指出光通訊市場供需缺口持續擴大，核心在於AI資料中心對高階光元件需求強勁。文章屬財報法說後的市場分析，強調Lumentum作為上游關鍵供應商的獲利表現，反映了整體光通訊產業的景氣循環向上。\n\n🔍 產業鏈影響：Lumentum的供需緊張直接影響下游光模組廠的備料進度，對台系光通訊供應鏈而言，意味著上游關鍵零組件的議價權與交期將成為影響營收的關鍵變數。\n\n⭐ 閱讀建議：值得看。適合想了解上游元件大廠動態如何傳導至台股供應鏈，並評估後續訂單能見度的投資人。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
+          {
             "id": "opt_33001769a5c7",
             "title": "每週五分鐘看懂一個產業｜磷化銦InP缺貨逾三成，輝達40億美元搶什麼？",
             "bullet": "磷化銦InP缺貨逾三成，輝達重金搶料背後的產業危機",
@@ -11713,16 +11742,16 @@
           {
             "id": "opt_c4b03c5ddd68",
             "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
-            "bullet": "大陸光通訊模組漲價10%至30%，華星光與眾達營運受矚",
+            "bullet": "大陸光通訊模組漲價10-30%，華星光、眾達營運看俏",
             "snippet": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉 經濟日報",
             "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
             "source": "經濟日報",
             "lang": "zh-TW",
             "category": "active",
             "category_name": "主動元件",
-            "published_at": "2026-12-30 16:00:00",
-            "published_date": "2026-12-30",
-            "collected_at": "2026-12-31 19:29:56",
+            "published_at": "2026-12-31 07:00:00",
+            "published_date": "2026-12-31",
+            "collected_at": "2027-01-01 01:29:05",
             "entities": [
               "華星光",
               "眾達-KY"
@@ -11734,7 +11763,7 @@
             "tech_tags": [],
             "metrics": [],
             "relevance": 9,
-            "brief": "📌 內容重點：受上游零組件成本推升，大陸光通訊模組價格調漲10%至30%。華星光、眾達-KY等台廠因具備相關技術與產能，市場預期其營運將隨漲價效應而熱轉，獲利空間有望擴大。\n\n🔍 產業鏈影響：模組漲價反映了AI需求帶來的供需失衡，有利於具備成本轉嫁能力的模組廠，但也可能壓縮下游系統整合商的利潤空間。\n\n⭐ 閱讀建議：值得看。漲價訊息是短期營收成長的催化劑，建議追蹤後續財報中毛利率是否確實改善。",
+            "brief": "📌 內容重點：報導指出大陸光通訊模組因需求強勁與零組件短缺，報價調漲10%至30%，市場預期華星光、眾達-KY等台廠營運將受惠。此為產業新聞，強調漲價效應對台廠獲利的正面挹注。\n\n🔍 產業鏈影響：報價調漲將顯著改善光模組廠的毛利率，對於已進入量產階段的800G/1.6T產品線，將帶來顯著的獲利增長動能。\n\n⭐ 閱讀建議：值得看。適合評估漲價題材對台系光通訊廠營收與獲利貢獻度的投資人，可作為觀察後續財報表現的指標。",
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
@@ -12025,29 +12054,6 @@
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
-          },
-          {
-            "id": "opt_06a69468f75c",
-            "title": "How Fast Can We Grow?",
-            "bullet": "光通訊產業成長極限探討：技術演進與產能擴張的平衡點",
-            "snippet": "How Fast Can We Grow? Photonics Spectra",
-            "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1PS2xLYW1xWU12SU1MOWwtd25hREozODJpdF9TLTZKNzY0RzRzMHN2TWdjOHVyUzZWUk1EUUVoVEFtdmhodWFWWTdOTkJMSjRmYlhld2tWblVGNHNxbWxERmxRNVBkOFhLOWxRZ1RNZVRNbms?oc=5",
-            "source": "Photonics Spectra",
-            "lang": "en-US",
-            "category": "active",
-            "category_name": "主動元件",
-            "published_at": "2026-12-29 17:52:00",
-            "published_date": "2026-12-29",
-            "collected_at": "2026-12-31 01:16:37",
-            "entities": [],
-            "tickers": [],
-            "tech_tags": [],
-            "metrics": [],
-            "relevance": 1,
-            "brief": "📌 內容重點：本文探討光通訊產業在AI需求驅動下的成長速度極限，分析技術迭代速度與製造產能擴張之間的矛盾。文章深入討論了供應鏈在面對高階模組需求時的瓶頸，屬於技術與產業發展深度專文。\n\n🔍 產業鏈影響：產業成長的瓶頸不僅在於封裝產能，更在於上游光電晶片與測試設備的供應能力，這將決定台廠在800G/1.6T世代的市佔率與獲利能力。\n\n⭐ 閱讀建議：值得看。適合深入理解產業結構性問題，對於評估供應鏈長期成長的可持續性具有高度參考價值。",
-            "ai_polished": true,
-            "brief_ai": true,
-            "brief_version": 2
           }
         ]
       },
@@ -12056,7 +12062,7 @@
         "name": "被動元件",
         "subtitle": "FAU 與高精度光學件",
         "icon": "fiber",
-        "total_count": 37,
+        "total_count": 39,
         "highlights": [
           {
             "id": "opt_5a7e7f2fab98",
@@ -12182,32 +12188,6 @@
             "metrics": [],
             "relevance": 12,
             "brief": "📌 內容重點：針對近期光通訊漲價利多，投顧分析指出部分台廠可能因技術門檻或供應鏈地位問題，難以實質受惠。漲價效應背後存在結構性陷阱，投資人需審慎評估各廠的實際技術競爭力與訂單能見度。\n\n🔍 產業鏈影響：提醒市場關注光通訊供應鏈的技術分層，並非所有廠商皆能從漲價潮中獲利，具備矽光子與高階封裝技術的廠商才具備議價權。\n\n⭐ 閱讀建議：值得看。提供反向思考觀點，有助於投資人冷靜分析光通訊產業的真實獲利結構，避免盲目追逐題材股。",
-            "ai_polished": true,
-            "brief_ai": true,
-            "brief_version": 2
-          },
-          {
-            "id": "opt_6d806675f86c",
-            "title": "亨通光电 60.52 亿定增上限：FAU 6,300 万片，CPO 研发",
-            "bullet": "亨通光電定增投入FAU與CPO研發，強化光互連核心技術佈局",
-            "snippet": "亨通光电 60.52 亿定增上限：FAU 6,300 万片，CPO 研发 光通信Pro",
-            "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9vWW13cWRJcml1M1RmLUpxem5ZUEozczlVWnNjd2preUJPNVQyaTloWDJLaDBhQjdUNnVaSjBtaFEtWDVCcDNLclRpbDdwaWpOSGZabQ?oc=5",
-            "source": "光通信Pro",
-            "lang": "zh-CN",
-            "category": "passive",
-            "category_name": "被動元件",
-            "published_at": "2026-12-31 14:20:34",
-            "published_date": "2026-12-31",
-            "collected_at": "2026-12-31 19:29:56",
-            "entities": [],
-            "tickers": [],
-            "tech_tags": [
-              "CPO",
-              "FAU/V-Groove"
-            ],
-            "metrics": [],
-            "relevance": 7,
-            "brief": "📌 內容重點：亨通光電宣布定增計畫，資金將投入6300萬片FAU（光纖陣列）產能擴充及CPO技術研發。此舉顯示光通訊大廠正積極從傳統光纖轉向矽光子與光互連領域，以應對AI算力中心對高密度光連接的需求。\n\n🔍 產業鏈影響：FAU是CPO封裝中光纖與晶片耦合的關鍵被動元件，亨通的大規模擴產將加劇市場競爭，並可能帶動相關精密加工設備與材料的需求。\n\n⭐ 閱讀建議：值得看。了解中國大廠在CPO關鍵零組件的資本投入方向，有助於分析全球光互連供應鏈的競爭格局變化。",
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
@@ -12368,6 +12348,32 @@
             "brief_version": 2
           },
           {
+            "id": "opt_6d806675f86c",
+            "title": "亨通光电 60.52 亿定增上限：FAU 6,300 万片，CPO 研发",
+            "bullet": "亨通光電定增上限60億，加碼FAU與CPO研發",
+            "snippet": "亨通光电 60.52 亿定增上限：FAU 6,300 万片，CPO 研发 光通信Pro",
+            "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9vWW13cWRJcml1M1RmLUpxem5ZUEozczlVWnNjd2preUJPNVQyaTloWDJLaDBhQjdUNnVaSjBtaFEtWDVCcDNLclRpbDdwaWpOSGZabQ?oc=5",
+            "source": "光通信Pro",
+            "lang": "zh-CN",
+            "category": "passive",
+            "category_name": "被動元件",
+            "published_at": "2026-12-31 14:30:34",
+            "published_date": "2026-12-31",
+            "collected_at": "2027-01-01 01:29:05",
+            "entities": [],
+            "tickers": [],
+            "tech_tags": [
+              "CPO",
+              "FAU/V-Groove"
+            ],
+            "metrics": [],
+            "relevance": 7,
+            "brief": "📌 內容重點：亨通光電公告定增計畫，擬投入資金於FAU（光纖陣列）產能擴充及CPO（共同封裝光學）技術研發。此為公司公告，顯示中國大廠正積極布局下一代光互連核心技術。\n\n🔍 產業鏈影響：亨通光電的大規模投入將加速CPO與FAU技術的商業化進程，對台系相關供應鏈如波若威、聯鈞等在FAU領域的競爭格局產生直接影響。\n\n⭐ 閱讀建議：值得看。適合關注CPO技術路徑與中國廠商在光互連領域資本支出動向的投資人。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
+          {
             "id": "opt_651eeedfe7c5",
             "title": "眾達搶攻 PQC 商機 明年營運可期",
             "bullet": "眾達-KY搶攻PQC商機，佈局後量子密碼技術，明年營運成長可期。",
@@ -12421,6 +12427,36 @@
             ],
             "relevance": 6,
             "brief": "📌 內容重點：中國股市 CPO 板塊表現強勁，中際旭創、天孚通信等龍頭股漲幅超過 5%。市場資金持續追捧光通訊與 AI 基礎設施相關標的，反映出產業對 2027 年高階光模組需求的高度樂觀，屬市場動態報導。\n\n🔍 產業鏈影響：中際旭創與天孚通信作為全球光模組與光元件龍頭，其股價表現直接反映了全球 AI 資料中心對光互連產品的採購需求，對台系供應鏈的訂單預期具連動效應。\n\n⭐ 閱讀建議：參考。此類報導主要為市場情緒與股價表現的快報，若對中國光通訊龍頭的財務基本面有興趣，建議進一步查閱其財報或法說會內容。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
+          {
+            "id": "opt_d5b7491d19cc",
+            "title": "〈焦點股〉中國光通訊模組2027報價喊漲！ 波若威、東典聯袂飆漲逾8%",
+            "bullet": "中國光通訊模組報價喊漲，波若威、東典股價聯袂飆漲",
+            "snippet": "〈焦點股〉中國光通訊模組2027報價喊漲！ 波若威、東典聯袂飆漲逾8% TradingView",
+            "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5VUVU1UW1yT2lZZ0dWWkhWc0dWaHpDUXcxVmllUnVCX3RZTl9WdVNJX1IwTThIRzRlQTE2M3liZzBmMW9GQWd2bVlNUk9CcXRISl9BOFotRTNFbmVzVDFKV3BpV1A?oc=5",
+            "source": "TradingView",
+            "lang": "zh-TW",
+            "category": "passive",
+            "category_name": "被動元件",
+            "published_at": "2026-12-31 13:28:08",
+            "published_date": "2026-12-31",
+            "collected_at": "2027-01-01 01:29:05",
+            "entities": [
+              "波若威"
+            ],
+            "tickers": [
+              "3163.TW"
+            ],
+            "tech_tags": [],
+            "metrics": [
+              "2027",
+              "8%"
+            ],
+            "relevance": 6,
+            "brief": "📌 內容重點：受中國光通訊模組報價喊漲消息激勵，台股相關概念股波若威、東典股價大漲。此為市場動態報導，反映市場對漲價題材的敏感度與資金追捧效應。\n\n🔍 產業鏈影響：漲價題材直接提升台系光通訊零組件廠的市場預期，特別是具備FAU與光纖元件技術的廠商，將直接受惠於報價調升帶來的獲利改善空間。\n\n⭐ 閱讀建議：參考。此類新聞多為市場情緒反應，建議關注漲價是否能落實於實際財報營收，而非僅是短期股價波動。",
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
@@ -12654,39 +12690,6 @@
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
-          },
-          {
-            "id": "opt_86b1dfbf17d4",
-            "title": "光聖、聯亞、IET、惠特…CPO股再添黑馬！它10月悄悄轉盈、股價連2日攻漲停 明年砸15億拚營收翻倍",
-            "bullet": "CPO 概念股再添黑馬，惠特轉盈且明年營收看增，聯亞與光聖同步受市場關注。",
-            "snippet": "光聖、聯亞、IET、惠特…CPO股再添黑馬！它10月悄悄轉盈、股價連2日攻漲停 明年砸15億拚營收翻倍 旺得富理財網",
-            "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5OXzI4VFFGeGYxV05SQ0hGSEs4Nlp4WWZwSGo4SHdVdmtoRy1scnZsVWhsN1VkUlV6MHRWTTR2aXVPTnJLNEwwc1pNZGdCd3dVVDQwOFRnQVo2TVZCeHg5Vk9CX1VMNGgwTFE?oc=5",
-            "source": "旺得富理財網",
-            "lang": "zh-TW",
-            "category": "passive",
-            "category_name": "被動元件",
-            "published_at": "2026-12-29 11:44:49",
-            "published_date": "2026-12-29",
-            "collected_at": "2026-12-29 20:05:07",
-            "entities": [
-              "聯亞",
-              "光聖",
-              "惠特"
-            ],
-            "tickers": [
-              "3081.TW",
-              "6442.TW",
-              "6706.TW"
-            ],
-            "tech_tags": [
-              "CPO"
-            ],
-            "metrics": [],
-            "relevance": 9,
-            "brief": "📌 內容重點：本篇為財經新聞，報導惠特等公司在 CPO 領域的進展，提到惠特 10 月轉盈且明年營收目標翻倍，並盤點聯亞、光聖等相關個股的市場表現。內容聚焦於個股營運轉折與資本市場的題材發酵。\n\n🔍 產業鏈影響：惠特切入 CPO 檢測設備與代工，聯亞與光聖則在雷射晶片與封裝端布局，這些廠商的動態直接影響台灣在矽光子供應鏈的競爭力，特別是從設備到模組的垂直整合能力。\n\n⭐ 閱讀建議：【值得看】適合關注 CPO 供應鏈中具備營運轉折潛力個股的讀者，文中提及的營收目標與轉盈數據可作為後續追蹤公司基本面的基礎。",
-            "ai_polished": true,
-            "brief_ai": true,
-            "brief_version": 2
           }
         ]
       },
@@ -12695,7 +12698,7 @@
         "name": "光引擎與光模組",
         "subtitle": "3.2T / 6.4T 進展",
         "icon": "module",
-        "total_count": 81,
+        "total_count": 87,
         "highlights": [
           {
             "id": "opt_18d706412457",
@@ -13458,7 +13461,7 @@
         "name": "製造與檢測",
         "subtitle": "高功測試與晶粒測試",
         "icon": "testing",
-        "total_count": 10,
+        "total_count": 11,
         "highlights": [
           {
             "id": "opt_ebc89ebb7be2",
@@ -13806,6 +13809,31 @@
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
+          },
+          {
+            "id": "opt_192c10fb84b8",
+            "title": "國研院研發無人艇載具下潛超過千米 為海洋研究締造新里程碑",
+            "bullet": "國研院ROV成功下潛千米，台灣深海探測技術重大突破",
+            "snippet": "國科會轄下國研院海洋中心近期於本(12)月底於小琉球西南方海域附近，將自主研發設計、作業深度2,000公尺的「Explorer-2000」水下遙控無人載具(ROV)，並成功下潛至水深1,059公尺處，克服極端深海重壓，並拍錄到深海生物的近距離影像，是台灣海洋科學界首度以自製的ROV完成千米級的實際海下測試，也國內的海洋研究締造新里程碑。 在海水中，每下潛10公尺會增加一個大氣壓，物體表面每平方公分要多承受1公斤重壓。 海洋中心表示，潛入海洋要戰勝深度帶來的壓力，加上海底暗流洶湧，突發變故多，水面上的操作人員僅能透過影像及數據來推斷與控制ROV，困難度比想像高上許多，面對這樣的嚴苛考驗，此次能排除萬難順利達標，為台灣海洋科學界的重大突破，基於本次的成功，海洋中心進一步訂定目標，希望明(2027)年能挑戰1,500公尺的深度。 ROV是科學家探索深海的重要工具，廣泛應用於海洋生態觀測、海底資源探勘、海底電纜與管線檢測，以及海難搜尋與打撈等工作。 海洋中心曾於2019年以「勵進」研究船搭載的深海工作級ROV，成功尋獲失事幻象2000戰機的黑盒子，展現水下載具在重大海事任務中的關鍵價值，此次國內自主研製的ROV成功突破千米深度，不僅是海洋科研技術的重大進展，更為臺灣自主探索深海及執行水下任務開啟新篇章。 國研院海洋中心機電團隊自2008年起自主研製海底地震儀、資料浮標等科研儀器，2016年成功研發觀察型ROV，2021年進一步推出首款輕型工作級ROV。 如今團隊已能自行設計並整合水下電源、光纖通訊、控制系統和感測設備，據以加強ROV載具本體，提升水下作業的能力，未來為了讓ROV於貼近海床處能穩定操控，團隊正在研發電纜管理系統，以期能自動收放纜線，提高載具的靈活移動能力。",
+            "link": "https://news.cnyes.com/news/id/6710711",
+            "source": "鉅亨網",
+            "lang": "zh-TW",
+            "category": "testing",
+            "category_name": "製造與檢測",
+            "published_at": "2026-12-31 20:58:12",
+            "published_date": "2026-12-31",
+            "collected_at": "2027-01-01 01:29:06",
+            "entities": [],
+            "tickers": [],
+            "tech_tags": [],
+            "metrics": [
+              "2027"
+            ],
+            "relevance": 3,
+            "brief": "📌 內容重點：國研院海洋中心自主研發的「Explorer-2000」水下無人載具成功下潛至1,059公尺，克服極端深海重壓。此為科研技術新聞，展現台灣在精密機械與水下作業載具的自主研發實力。\n\n🔍 產業鏈影響：雖然與光通訊核心業務關聯度低，但其涉及的精密感測與水下通訊技術，未來或可延伸至海底電纜檢測與相關光纖感測應用領域。\n\n⭐ 閱讀建議：參考。若關注台灣精密製造與特殊環境感測技術的跨領域應用，可瀏覽其技術突破點。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
           }
         ]
       },
@@ -13977,29 +14005,29 @@
       {
         "id": "demand",
         "label": "需求面",
-        "headline": "AI自主研發與衛星通訊需求爆發",
-        "body": "OpenAI推動ASIC與矽光子研發，帶動高階CCL與衛星通訊需求爆發。儘管面臨地緣政治與晶片法案變數，終端客戶對AI算力基礎設施的長期投入依然強勁。",
+        "headline": "AI自主研發與衛星通訊驅動需求",
+        "body": "OpenAI推動AI自主研發晶片，帶動ASIC與矽光子族群成長。同時，高階CCL受惠於AI與衛星市場爆發，聯茂與騰輝擴產因應，顯示終端應用對高速傳輸需求強勁。",
         "icon": "trend"
       },
       {
         "id": "product",
         "label": "產品面",
         "headline": "矽光子邁向3.2T與Micro LED商用",
-        "body": "產業技術聚焦3.2T高頻寬方案，聯發科與供應鏈協作推進。Micro LED光通訊進入商用倒數，北美客戶預計明年投產，顯示產品正由傳統模組轉向高度整合架構。",
+        "body": "台灣矽光子技術朝3.2T演進，聯發科與供應鏈加速布局。Micro LED光通訊進入商用倒數，北美客戶預計明年投產；眾達則定調CPO量產時程至2028年。",
         "icon": "layers"
       },
       {
         "id": "manufacturing",
         "label": "製造面",
-        "headline": "CPO設備國產化與產能擴張加速",
-        "body": "惠特CPO設備成功打入十餘家客戶，預示明年營收翻倍。聯茂與騰輝積極擴產CCL以應對AI需求，製造端正透過併購與技術升級，強化機構件與高階材料供應能力。",
+        "headline": "CPO設備放量與CCL產能持續擴張",
+        "body": "惠特CPO設備成功打入逾10家客戶，預估明年營收翻倍。製造端除聚焦高階CCL擴產外，業者透過併購機構件廠商，強化CPO模組垂直整合與量產能力。",
         "icon": "factory"
       },
       {
         "id": "supply_chain",
         "label": "供應鏈",
-        "headline": "矽光子國家隊成軍強化生態系佈局",
-        "body": "矽光子國家隊聚焦上詮、波若威等業者認證進度，上詮成功切入台積電CPO生態系。眾達透過併購完善佈局，供應鏈各司其職，共同應對2028年CPO量產時程。",
+        "headline": "矽光子國家隊成軍與台積電生態系",
+        "body": "矽光子國家隊名單揭曉，上詮、波若威與穩懋加速認證。上詮成功打入台積電CPO生態系，供應鏈各司其職，力求在2027年地緣政治變數下穩固AI供應鏈地位。",
         "icon": "globe"
       }
     ],
