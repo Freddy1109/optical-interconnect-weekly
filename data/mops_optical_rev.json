@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "updated_at": "2026-12-30 04:58:15",
+  "updated_at": "2026-12-31 11:51:40",
   "latest_ym": "2026-11",
-  "count": 24,
+  "count": 13,
   "sources": [
     {
       "title": "臺灣證券交易所 TWSE OpenAPI 上市公司每月營業收入彙總表 (t187ap05_L)",
@@ -14,40 +14,6 @@
     }
   ],
   "items": [
-    {
-      "code": "3081",
-      "ticker": "3081.TWO",
-      "market": "TPEx",
-      "name": "聯亞",
-      "official_name": "聯亞",
-      "cat": "active",
-      "cat_name": "主動元件",
-      "role": "InP 矽光雷射磊晶片核心廠",
-      "ym": "2026-11",
-      "rev_ntd_billion": 6.36,
-      "cum_rev_ntd_billion": 48.94,
-      "mom_pct": 11.55,
-      "yoy_pct": 202.44,
-      "cum_yoy_pct": 148.15,
-      "note": "數據中心產品出貨量較同期增加"
-    },
-    {
-      "code": "3234",
-      "ticker": "3234.TWO",
-      "market": "TPEx",
-      "name": "光環",
-      "official_name": "光環",
-      "cat": "active",
-      "cat_name": "主動元件",
-      "role": "CW Laser / VCSEL / PCSEL 光源廠",
-      "ym": "2026-11",
-      "rev_ntd_billion": 1.4,
-      "cum_rev_ntd_billion": 9.78,
-      "mom_pct": 5.93,
-      "yoy_pct": 146.48,
-      "cum_yoy_pct": 57.34,
-      "note": "主要受客戶訂單需求增加影響"
-    },
     {
       "code": "2455",
       "ticker": "2455.TW",
@@ -66,40 +32,6 @@
       "note": "客戶需求增加"
     },
     {
-      "code": "4991",
-      "ticker": "4991.TWO",
-      "market": "TPEx",
-      "name": "環宇-KY",
-      "official_name": "環宇-KY",
-      "cat": "active",
-      "cat_name": "主動元件",
-      "role": "高速 PD / 光電化合物代工",
-      "ym": "2026-11",
-      "rev_ntd_billion": 3.92,
-      "cum_rev_ntd_billion": 30.31,
-      "mom_pct": 24.95,
-      "yoy_pct": 92.54,
-      "cum_yoy_pct": 54.39,
-      "note": "因自有光電元件產品的客戶需求持續成長、基板供應穩定、並晶圓代工訂單需求持續穩健，致本月銷量較去年同期增加93%。"
-    },
-    {
-      "code": "4979",
-      "ticker": "4979.TWO",
-      "market": "TPEx",
-      "name": "華星光",
-      "official_name": "華星光",
-      "cat": "active",
-      "cat_name": "主動元件",
-      "role": "CW Laser 封裝與 800G 光引擎代工",
-      "ym": "2026-11",
-      "rev_ntd_billion": 5.72,
-      "cum_rev_ntd_billion": 52.43,
-      "mom_pct": 2.43,
-      "yoy_pct": 37.88,
-      "cum_yoy_pct": 32.26,
-      "note": ""
-    },
-    {
       "code": "6442",
       "ticker": "6442.TW",
       "market": "TWSE",
@@ -115,74 +47,6 @@
       "yoy_pct": 100.88,
       "cum_yoy_pct": 58.08,
       "note": "市場需求增加"
-    },
-    {
-      "code": "3363",
-      "ticker": "3363.TWO",
-      "market": "TPEx",
-      "name": "上詮",
-      "official_name": "上詮",
-      "cat": "passive",
-      "cat_name": "被動元件",
-      "role": "台積電 CPO 聯盟 ReLFACon FAU 夥伴",
-      "ym": "2026-11",
-      "rev_ntd_billion": 2.14,
-      "cum_rev_ntd_billion": 18.54,
-      "mom_pct": -6.26,
-      "yoy_pct": 70.95,
-      "cum_yoy_pct": 5.28,
-      "note": "客戶需求增加"
-    },
-    {
-      "code": "3163",
-      "ticker": "3163.TWO",
-      "market": "TPEx",
-      "name": "波若威",
-      "official_name": "波若威",
-      "cat": "passive",
-      "cat_name": "被動元件",
-      "role": "FAU / 光分歧器與 CPO 光學套件",
-      "ym": "2026-11",
-      "rev_ntd_billion": 3.11,
-      "cum_rev_ntd_billion": 24.24,
-      "mom_pct": 50.2,
-      "yoy_pct": 45.83,
-      "cum_yoy_pct": 21.05,
-      "note": ""
-    },
-    {
-      "code": "4903",
-      "ticker": "4903.TWO",
-      "market": "TPEx",
-      "name": "聯光通",
-      "official_name": "聯光通",
-      "cat": "passive",
-      "cat_name": "被動元件",
-      "role": "客製化 FAU（工研院合作）與光纖元件",
-      "ym": "2026-11",
-      "rev_ntd_billion": 2.27,
-      "cum_rev_ntd_billion": 16.27,
-      "mom_pct": 56.99,
-      "yoy_pct": 58.71,
-      "cum_yoy_pct": 29.47,
-      "note": "本月合併營收較去年增加，主係本期合約收入較去年同期增加所致。"
-    },
-    {
-      "code": "3362",
-      "ticker": "3362.TWO",
-      "market": "TPEx",
-      "name": "先進光",
-      "official_name": "先進光",
-      "cat": "passive",
-      "cat_name": "被動元件",
-      "role": "高精度光學件與 V-Groove 切入",
-      "ym": "2026-11",
-      "rev_ntd_billion": 2.04,
-      "cum_rev_ntd_billion": 33.43,
-      "mom_pct": 3.82,
-      "yoy_pct": -39.42,
-      "cum_yoy_pct": -15.3,
-      "note": ""
     },
     {
       "code": "2330",
@@ -287,57 +151,6 @@
       "note": "營收持續提升，主要係因市場需求遠超供給，產能持續滿載。"
     },
     {
-      "code": "6223",
-      "ticker": "6223.TWO",
-      "market": "TPEx",
-      "name": "旺矽",
-      "official_name": "旺矽",
-      "cat": "testing",
-      "cat_name": "製造與檢測",
-      "role": "矽光子晶圓測試探針卡與光電探針系統",
-      "ym": "2026-11",
-      "rev_ntd_billion": 23.13,
-      "cum_rev_ntd_billion": 196.15,
-      "mom_pct": 3.64,
-      "yoy_pct": 79.64,
-      "cum_yoy_pct": 63.72,
-      "note": "本月合併營收較去年同期大幅成長，主要受惠客戶 AI 及高效能運算晶片相關測試需求持續強勁，帶動公司出貨動能提升。"
-    },
-    {
-      "code": "7728",
-      "ticker": "7728.TWO",
-      "market": "TPEx",
-      "name": "光焱科技",
-      "official_name": "光焱科技",
-      "cat": "testing",
-      "cat_name": "製造與檢測",
-      "role": "矽光晶粒級（Die-Level）光電測試光源",
-      "ym": "2026-11",
-      "rev_ntd_billion": 0.61,
-      "cum_rev_ntd_billion": 4.33,
-      "mom_pct": 17.91,
-      "yoy_pct": 27.34,
-      "cum_yoy_pct": 41.93,
-      "note": ""
-    },
-    {
-      "code": "3587",
-      "ticker": "3587.TWO",
-      "market": "TPEx",
-      "name": "閎康",
-      "official_name": "閎康",
-      "cat": "testing",
-      "cat_name": "製造與檢測",
-      "role": "材料分析與 200G/lane 光電測試平台",
-      "ym": "2026-11",
-      "rev_ntd_billion": 3.72,
-      "cum_rev_ntd_billion": 37.56,
-      "mom_pct": 10.09,
-      "yoy_pct": 23.44,
-      "cum_yoy_pct": 17.57,
-      "note": "以上不含停業部門營收:115年11月202,334仟元暨114年11月186,629仟元;115年1~11月2,116,306仟元暨114年1~11月1,849,335仟元。"
-    },
-    {
       "code": "6515",
       "ticker": "6515.TW",
       "market": "TWSE",
@@ -423,5 +236,7 @@
       "note": ""
     }
   ],
-  "errors": []
+  "errors": [
+    "TPEx: TimeoutError"
+  ]
 }
