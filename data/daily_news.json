@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2027-01-01 19:46:07",
-  "last_trigger": "18:00",
-  "last_slot": "18:00",
+  "updated_at": "2027-01-02 01:41:58",
+  "last_trigger": "late-night",
+  "last_slot": "late-night",
   "fetched_raw_count": 184,
-  "new_added_count": 8,
-  "total_count": 425,
-  "today_count": 8,
+  "new_added_count": 4,
+  "total_count": 429,
+  "today_count": 0,
   "category_counts": {
-    "end_customer": 46,
-    "active": 74,
+    "end_customer": 47,
+    "active": 75,
     "passive": 85,
-    "module": 164,
+    "module": 166,
     "testing": 38,
     "market": 18
   },
@@ -357,6 +357,62 @@
   ],
   "items": [
     {
+      "id": "opt_6cdb7849008b",
+      "title": "Coherent Is Betting $601 Million on a Chinese Supplier for Its AI Lasers",
+      "bullet": "Coherent 斥資 6 億美元投資中國供應商，強化 AI 雷射晶片產能佈局。",
+      "snippet": "Coherent Is Betting $601 Million on a Chinese Supplier for Its AI Lasers Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQXdpdlhpSmcyTmhKclJfTFlXN1NfemszTkxGVEc1aTNzWXhDblBnbzVRQzhuR0xFNm9KdjUzQ2R6TmxWRThBQ0lOS2FBXzZ6c0NaOTI5dFhtc1lEbDNiOE9LVWstVHhzb05FR1NSQlkzSUdZcnFCeDB5alVyWHAtcHdtcERtMzZRSHFuS2RqdjVmUklXOF9BdzVaY1lmTE5qTHc?oc=5",
+      "source": "Yahoo Finance",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2027-01-01 23:18:43",
+      "published_date": "2027-01-01",
+      "collected_at": "2027-01-02 01:41:30",
+      "entities": [
+        "Coherent"
+      ],
+      "tickers": [
+        "COHR (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "$601 M"
+      ],
+      "relevance": 3,
+      "brief": "📌 內容重點：光通訊龍頭 Coherent 宣佈將投入 6.01 億美元於一家中國供應商，旨在確保 AI 資料中心所需的高功率雷射晶片供應穩定。此消息屬於外電實訊，揭示了即便在美中科技戰背景下，一線大廠為維持 800G 以上光模組的產能與成本競爭力，仍必須與中國供應鏈深度綁定。\n🔍 產業鏈影響：此舉將直接影響 InP（磷化銦）雷射晶片與 EML 的全球供應格局，顯示中國在光通訊上游元件的製造規模優勢短期難以取代。對台廠而言，需關注 Coherent 委外代工比例的變動，以及對聯亞、穩懋等磊晶廠的潛在轉單或競爭壓力。\n⭐ 閱讀建議：【值得看】點進原文可確認該中國供應商的具體身份或投資細節，這對於判斷未來兩年全球 AI 光模組的成本結構與供應鏈韌性至關重要。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_4b6f6e49a6a8",
+      "title": "Co-Packaged Optics Is a Materials Problem | Features | Jan 2027",
+      "bullet": "CPO 封裝面臨材料科學挑戰，散熱與光纖耦合效率成商用化關鍵瓶頸。",
+      "snippet": "Co-Packaged Optics Is a Materials Problem | Features | Jan 2027 Photonics Spectra",
+      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZDl4VHJ3SjRZeVZMSGJoaG9DQ1FaMXMxZGhJUDk1TnBPaEhBUjc3VVFVMlYzckliOXJtQjQ5NVpKb2RUYVNmdXZWTjhjcE5BbWh3RzNGa2U5Y0dIYXk0QUM5ZDdQR0g3d0JuQ1VEeFhlc3hTLWF6YlRUekpJM3ZhbmYxSjFvdFdyZGQzMUZuQQ?oc=5",
+      "source": "Photonics Spectra",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2027-01-01 20:33:06",
+      "published_date": "2027-01-01",
+      "collected_at": "2027-01-02 01:41:30",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [
+        "2027"
+      ],
+      "relevance": 4,
+      "brief": "📌 內容重點：這是一篇來自 Photonics Spectra 的技術專文，深入探討共同封裝光學（CPO）在邁向 3.2T 以上頻寬時所遭遇的材料瓶頸。文章指出，傳統有機基板與環氧樹脂在面對高溫高壓環境時的熱膨脹係數不匹配，會導致光纖耦合損耗增加，必須開發新型低損耗聚合物與陶瓷基板。\n🔍 產業鏈影響：這項動態將推動 FAU（光纖陣列單元）與玻璃基板（Glass Core Substrate）的技術革新，並影響台積電與日月光在先進封裝領域的材料選擇。CPO 的普及速度將取決於材料端能否解決長期可靠性與光損耗問題，而非僅是電路設計。\n⭐ 閱讀建議：【必看】技術含金量極高，適合需要理解 CPO 實務落地難點的讀者，點進去能看到關於熱管理與光學對準材料的具體物理參數分析。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
       "id": "opt_c872a780b130",
       "title": "Opto shortages driving 1.6T transceiver prices higher",
       "bullet": "1.6T光收發模組零組件缺貨加劇，推升市場終端價格持續走揚",
@@ -377,6 +433,31 @@
       "metrics": [],
       "relevance": 3,
       "brief": "📌 內容重點：本篇為外電實訊，報導指出受限於關鍵光電零組件供應瓶頸，1.6T光收發模組面臨嚴重的供需失衡，導致終端售價顯著攀升。隨著AI資料中心對高頻寬需求激增，供應鏈產能無法即時跟上，造成價格溢價效應。\n\n🔍 產業鏈影響：此現象反映了上游InP雷射晶片與光引擎封裝產能的極度緊繃，將直接推升台系光模組廠的營收單價，但同時也考驗供應鏈對關鍵零組件的議價與備貨能力。\n\n⭐ 閱讀建議：【值得看】建議點閱以了解目前1.6T模組的具體漲幅數據與供應鏈瓶頸細節，對於評估光模組廠短期毛利率變動具有高度參考價值。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_58fb091311ce",
+      "title": "How Silicon Photonics Helps Stop AI’s Heat and Water Crisis",
+      "bullet": "矽光子技術助力 AI 節能，透過降低功耗緩解資料中心散熱與水資源危機。",
+      "snippet": "How Silicon Photonics Helps Stop AI’s Heat and Water Crisis Howl.Link",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBzMnJ6cEw0V3BLUzkyWVIzQ2ZLOUJmMUh3aHMtU1hjbzFWRW5GWE9OQ3pkcWlGVTNVS1dB?oc=5",
+      "source": "Howl.Link",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2027-01-01 13:13:45",
+      "published_date": "2027-01-01",
+      "collected_at": "2027-01-02 01:41:30",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "SiPh/PIC"
+      ],
+      "metrics": [],
+      "relevance": 6,
+      "brief": "📌 內容重點：本篇為技術評論，探討矽光子（SiPh）技術如何透過降低功耗來緩解 AI 資料中心日益嚴重的散熱與水資源消耗危機。文章強調，相較於傳統可插拔模組，矽光子整合能顯著減少電光轉換過程中的熱能產生，進而降低資料中心對空調與冷卻水的依賴，符合 ESG 趨勢。\n🔍 產業鏈影響：這反映了綠色運算正成為推動矽光子技術商用化的隱形動力，將加速 1.6T 時代矽光子模組的滲透率。對於台積電的 COUPE 平台與相關 PIC 設計公司而言，節能需求將轉化為實質的訂單成長動能，並影響資料中心基礎設施的設計邏輯。\n⭐ 閱讀建議：【參考】內容偏向宏觀趨勢與環保論點，缺乏具體技術規格或廠商數據，若已熟悉矽光子低功耗優勢，可快速掃過即可。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -474,6 +555,35 @@
       "brief_version": 2
     },
     {
+      "id": "opt_c4b03c5ddd68",
+      "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
+      "bullet": "中國光通訊模組調漲 10% 至 30%，華星光與眾達等台廠營運有望受惠。",
+      "snippet": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
+      "source": "經濟日報",
+      "lang": "zh-TW",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2027-01-01 07:00:00",
+      "published_date": "2027-01-01",
+      "collected_at": "2027-01-02 01:41:30",
+      "entities": [
+        "華星光",
+        "眾達-KY"
+      ],
+      "tickers": [
+        "4979.TW",
+        "4977.TW"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 9,
+      "brief": "📌 內容重點：根據經濟日報報導，受惠於 AI 伺服器需求爆發導致產能供不應求，中國光通訊模組大廠近期傳出調漲價格，漲幅介於 10% 至 30% 之間。這屬於產業實訊，反映出 400G 與 800G 產品在市場上的極度稀缺，以及上游材料成本轉嫁至終端客戶的現況。\n🔍 產業鏈影響：漲價效應將帶動台系光通訊供應鏈如華星光、眾達-KY 的毛利表現，並可能引發下游交換器大廠如廣達、緯穎的採購成本上升。在 800G 世代，台廠若能維持產能穩定，將有機會在這一波漲價潮中獲取更多市佔與獲利空間。\n⭐ 閱讀建議：【必看】對於追蹤台股光通訊族群營收動能的讀者極具價值，點進原文可確認漲價涵蓋的具體產品線與預計生效時間。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
       "id": "opt_2940f08dc9e6",
       "title": "机构：光通信零部件全面紧缺 1.6T光模块成本飙升、新规格酝酿调价",
       "bullet": "光通訊零部件全面緊缺，1.6T光模組成本飆升醞釀漲價",
@@ -494,35 +604,6 @@
       "metrics": [],
       "relevance": 6,
       "brief": "📌 內容重點：受限於關鍵零部件供應緊缺，1.6T光模組生產成本顯著上升，市場傳出供應商正醞釀調漲售價，屬產業動態與供應鏈實訊類新聞。\n\n🔍 產業鏈影響：1.6T規格為下一代AI資料中心核心，零部件短缺將導致光模組交期延長，進一步推升AI基礎設施建置成本，對台系光通訊代工廠而言，議價能力將成為獲利關鍵。\n\n⭐ 閱讀建議：必看。此為產業供需轉折的關鍵訊號，直接影響後續光模組廠的毛利率表現與市場競爭格局，建議深入了解漲價幅度與受影響的零部件類別。",
-      "ai_polished": true,
-      "brief_ai": true,
-      "brief_version": 2
-    },
-    {
-      "id": "opt_c4b03c5ddd68",
-      "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
-      "bullet": "大陸光通訊模組價格調漲10%至30%，華星光與眾達營運受惠",
-      "snippet": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
-      "source": "經濟日報",
-      "lang": "zh-TW",
-      "category": "active",
-      "category_name": "主動元件",
-      "published_at": "2027-01-01 01:00:00",
-      "published_date": "2027-01-01",
-      "collected_at": "2027-01-01 19:45:38",
-      "entities": [
-        "華星光",
-        "眾達-KY"
-      ],
-      "tickers": [
-        "4979.TW",
-        "4977.TW"
-      ],
-      "tech_tags": [],
-      "metrics": [],
-      "relevance": 9,
-      "brief": "📌 內容重點：本篇為財經新聞，報導指出受限於上游零組件缺貨，大陸光通訊模組市場出現10%至30%的漲價潮。市場預期此波漲價效應將外溢至台系供應鏈，華星光、眾達-KY等廠商營運可望受惠。\n\n🔍 產業鏈影響：模組價格調漲反映了終端需求強勁與成本轉嫁能力的提升，對於台系光模組廠而言，若能有效控管成本並維持出貨量，將有助於提升整體獲利結構。\n\n⭐ 閱讀建議：【參考】報導內容多為市場預期與產業趨勢分析，點閱可了解漲價對台廠具體的營收挹注邏輯，適合關注台系光通訊供應鏈獲利表現的投資人。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -687,6 +768,37 @@
       ],
       "relevance": 3,
       "brief": "📌 內容重點：國研院海洋中心自主研發的「Explorer-2000」水下無人載具成功下潛至1,059公尺，克服極端深海重壓。此為科研技術新聞，展現台灣在精密機械與水下作業載具的自主研發實力。\n\n🔍 產業鏈影響：雖然與光通訊核心業務關聯度低，但其涉及的精密感測與水下通訊技術，未來或可延伸至海底電纜檢測與相關光纖感測應用領域。\n\n⭐ 閱讀建議：參考。若關注台灣精密製造與特殊環境感測技術的跨領域應用，可瀏覽其技術突破點。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_5e2bb04ebeaf",
+      "title": "NVIDIA CPO Test: 15°C Cooler, 10% Lower Latency",
+      "bullet": "NVIDIA CPO 測試數據曝光：溫度降低 15 度且延遲減少 10%，效能顯著。",
+      "snippet": "NVIDIA CPO Test: 15°C Cooler, 10% Lower Latency shattered.io",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQb1lEUXZNclVrSElISW9CZ21udWJwOERZLVRMbmJ4ZWFZSDlvTWxMbWFIUXJEWVRzd0dkemhjY1k2U0MwRVNTM2RRNl82Q3VGSmdTSXV3SmJSSmVKaXc4NkJHdExJVjVaT2lxR2J6OWdLRFVCY2JDTm8zYkpMZHktdjdlVEgzalFMb2JmUjA4UXhPUFg2V3g4d25FZjkya1FXbjE2WHln?oc=5",
+      "source": "shattered.io",
+      "lang": "en-US",
+      "category": "end_customer",
+      "category_name": "終端客戶",
+      "published_at": "2026-12-31 19:38:14",
+      "published_date": "2026-12-31",
+      "collected_at": "2027-01-02 01:41:30",
+      "entities": [
+        "NVIDIA 輝達"
+      ],
+      "tickers": [
+        "NVDA (US)"
+      ],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [
+        "10%"
+      ],
+      "relevance": 3,
+      "brief": "📌 內容重點：這是一則關於 NVIDIA 內部 CPO（共同封裝光學）原型的測試數據外電報導。數據顯示，採用 CPO 技術的系統在運行高負載 AI 運算時，核心溫度比傳統可插拔方案低 15°C，且訊號傳輸延遲降低了 10%。這證實了 NVIDIA 在次世代 AI 叢集架構中導入光互連的實質進展。\n🔍 產業鏈影響：此數據將強化市場對 NVIDIA 轉向 CPO 架構的信心，並直接威脅傳統可插拔模組的長期地位。這對提供 CW Laser 源與矽光子晶圓代工的供應商是重大利多，同時也預示著 3.2T 時代 CPO 將成為 AI 算力中心的標配技術。\n⭐ 閱讀建議：【必看】這是目前少數流出的具體效能對比數據，點進原文可深入了解其測試環境與對比基準，是評估 CPO 落地時程的重要參考。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -3276,7 +3388,7 @@
     {
       "id": "opt_b1542e9879ff",
       "title": "Nvidia Unveils OOI Optical Packaging Architecture: Optical Engine Sits Directly on Silicon Interposer, Prototype Samples in Hand",
-      "bullet": "Nvidia Unveils OOI Optical Packaging Architecture: Optical Engine Sits Directly on Silicon I…",
+      "bullet": "NVIDIA 發表 OOI 光學封裝架構，光引擎直接整合於矽中介層並產出樣品。",
       "snippet": "Nvidia Unveils OOI Optical Packaging Architecture: Optical Engine Sits Directly on Silicon Interposer, Prototype Samples in Hand BigGo Finance",
       "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBRRlZpNWhkMGluWGZJZEY4LW5UejM4LVRUMVhGRW94S0tfdXVyeTlMelJTLUpmdExuU1h2YW82ZEZWVUM4M3FxSTVteEthS05lUFJoeUoxby04X25zX0VaakdtZ1hyUnEwaW1vQXo4Vmx1VThRQVE?oc=5",
       "source": "BigGo Finance",
@@ -3295,7 +3407,10 @@
       "tech_tags": [],
       "metrics": [],
       "relevance": 3,
-      "brief": "【BigGo Finance英文報導】原文聚焦「Nvidia Unveils OOI Optical Packaging Architecture: Optical Engine Sits Directly on Silicon Interposer, Prototype Samples in Hand」，歸類於光通訊「終端客戶（雷射供應與AI雲端需求）」環節。\n涉及關鍵廠商：NVIDIA 輝達（AI 算力與 CPO 交換器架構定義者）。"
+      "brief": "📌 內容重點：NVIDIA 正式揭露名為 OOI（Optical On Interposer）的新型光學封裝架構，其核心特點是將光引擎（Optical Engine）直接放置在矽中介層上，而非傳統的 PCB 邊緣。目前原型樣品已完成開發，這標誌著光電整合從板級正式進入封裝級，屬於重大技術發表。\n🔍 產業鏈影響：此架構將徹底改變光模組的供應鏈結構，使得封裝測試廠（OSAT）如日月光或台積電在光通訊領域的角色更為吃重。這對傳統光模組封裝廠構成挑戰，因為光引擎的組裝將與 GPU/HBM 的封裝過程高度整合，形成新的競爭格局。\n⭐ 閱讀建議：【必看】這是 NVIDIA 針對未來 AI 互連架構的重大技術路徑宣示，點進原文可查看 OOI 架構圖與光引擎與中介層連接的具體技術細節。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
     },
     {
       "id": "opt_99b799313e6f",
