@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2027-01-01 11:59:34",
+  "updated_at": "2027-01-01 19:46:31",
   "schedule_note": "每日 08:00 固定更新前一日新聞摘要・每週一 08:00 自動彙整上週重點",
   "latest_daily_digest_date": "2026-12-31",
   "daily_digests": [
@@ -11839,17 +11839,17 @@
     "end_date": "2027-01-03",
     "status": "in_progress",
     "used_fallback_window": false,
-    "generated_at": "2027-01-01 11:59:34",
+    "generated_at": "2027-01-01 19:46:31",
     "highlight_count": 10,
     "max_highlights": 10,
-    "total_news_count": 203,
+    "total_news_count": 212,
     "sections": [
       {
         "id": "end_customer",
         "name": "終端客戶",
         "subtitle": "雷射供應與AI雲端需求",
         "icon": "server",
-        "total_count": 29,
+        "total_count": 30,
         "highlights": [
           {
             "id": "opt_747df891577c",
@@ -12730,49 +12730,68 @@
         "name": "主動元件",
         "subtitle": "高功率光源與VCSEL",
         "icon": "chip",
-        "total_count": 26,
+        "total_count": 28,
         "highlights": [
           {
-            "id": "opt_53d63bc2b753",
-            "title": "台系Micro LED光通訊商用倒數 北美客戶最快明年下半年投產",
-            "bullet": "Micro LED光通訊商用倒數，北美客戶最快明年投產。",
-            "snippet": "AI資料中心帶動光進銅退，Micro LED光通訊最快2027年下半年量產，Wide and Slow架構市場占比可達10%至20%。 Avicena募資逾1億美元並與台灣業者合作；錼創參與開發，TrendForce估2030年CPO模組產值8.48億美元。\n隨著AI資料中心高速傳輸需求持續攀升，光進銅退趨勢逐步從機櫃間延伸至晶片間，Micro LED光通訊也迎來商業化關鍵期，業內人士指出，北美Micro LED光通訊廠商最快有望於2027年下半年開始產出相關產品，另一項採用平行傳輸架構的Micro VCSEL技術，則有機會於2028年接棒，台廠供應鏈可望受惠。 目前光通訊市場仍以高速雷射光源為主流，不過，隨著AI運算規模持續擴大，功耗及傳輸成本逐漸成為資料中心業者的考量。在相關技術平台順利邁入量產的前提下，採用多通道、低速平行傳輸的Wide and Slow架構，未來潛在市場占比有機會達10%至20%。 相較於現行光通訊透過提高單一通道傳輸速率增加頻寬，Micro LED主要藉由大量微型光源同步傳輸資料，降低單一通道的傳輸負擔及功耗。由於單顆光源輸出功率較低，初期應用將以晶片間、記憶體間等極短距離傳輸為主，並有機會切入主動式光纜AOC市場。 從供應鏈來看，Micro LED光通訊現階段的量產瓶頸主要集中在系統整合端。由於平行傳輸架構需要大量光纖通道，除了多芯光纖模組及透鏡精密對位外，還須搭配驅動晶片、光偵測器及接收端光電訊號轉換，待主要平台業者完成整體解決方案後，上游光源廠才能進一步擴大供貨。 反觀光源供應端，受惠過去數年Micro LED顯示技術發展，台廠已累積磊晶、晶粒微縮及巨量移轉等製程經驗，加上單片4吋晶圓可產出大量微型晶粒，既有產能具備支應初期市場需求的條件，短期擴產壓力相對有限。 國際大廠方面，美國光互連業者Avicena今年11月完成逾1億美元C輪募資，旗下LightBundle光互連平台已開始出貨1Tbps評估套件，並於12月進一步與富采(3714-TW)建立策略合作關係，合作範圍涵蓋Micro LED製程開發、委託製造及量產。 台廠方面，錼創科技-K",
-            "link": "https://news.cnyes.com/news/id/6707992",
-            "source": "鉅亨網",
+            "id": "opt_ba3efc09aa01",
+            "title": "AI 光模組缺的光從哪裡來？聯亞、英特磊與全球 InP 雷射擴產戰",
+            "bullet": "AI光模組缺貨潮引發InP雷射擴產戰，聯亞與英特磊布局關鍵技術",
+            "snippet": "AI 光模組缺的光從哪裡來？聯亞、英特磊與全球 InP 雷射擴產戰 vocus.cc",
+            "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5PUHJaV1h0WnNTVWE3bTVJMi1DWS1LRDdmczYxSmk1N01vVTVQVkxlYnNZMVFIOEdkQndXQVJSeWpiMVNITjItT1lELXFfYUxlN2g3WTJBSUJRRmpUWnfSAWNBVV95cUxOeXZOMHMtM1BCSnRUTU1EMG9QRjBna0VlN3FvOXh2NXF5YVJaeVpuQjZBSG9EcW9BUEF5SUtRdjlQeFRQOC1mdVc1TzdpRmlMeGJmTFZpXzhrMi1BTUVGU2pZX3M?oc=5",
+            "source": "vocus.cc",
             "lang": "zh-TW",
             "category": "active",
             "category_name": "主動元件",
-            "published_at": "2026-12-29 17:37:44",
-            "published_date": "2026-12-29",
-            "collected_at": "2026-12-29 20:05:08",
+            "published_at": "2026-12-31 19:16:22",
+            "published_date": "2026-12-31",
+            "collected_at": "2027-01-01 19:45:38",
             "entities": [
-              "TrendForce 集邦"
+              "聯亞"
             ],
             "tickers": [
-              "Research"
+              "3081.TW"
             ],
             "tech_tags": [
-              "CPO",
-              "1.6T",
-              "3.2T",
-              "VCSEL/PCSEL"
+              "EML/InP"
             ],
-            "metrics": [
-              "2027年",
-              "2028年",
-              "10%",
-              "20%",
-              "1億美元",
-              "8.48億美元"
-            ],
-            "relevance": 11,
-            "brief": "📌 內容重點：AI資料中心推動「光進銅退」，Micro LED光通訊技術預計最快2027年下半年量產。Avicena與台廠合作開發，採用Wide and Slow平行傳輸架構，初期鎖定晶片間短距離傳輸，TrendForce預估2030年CPO模組產值達8.48億美元。\n\n🔍 產業鏈影響：Micro LED光通訊技術若能成功導入，將改變現行VCSEL光源的競爭格局，並對多芯光纖模組與精密對位封裝技術提出新的供應鏈需求。\n\n⭐ 閱讀建議：【值得看】此文揭示了光通訊技術的潛在破壞式創新，對於關注未來3-5年技術演進與供應鏈變化的分析師而言，是重要的前瞻性資訊。",
+            "metrics": [],
+            "relevance": 9,
+            "brief": "📌 內容重點：本篇為產業分析專文，探討AI資料中心對光模組需求激增導致的InP雷射晶片缺貨現象。文章分析了聯亞、英特磊等廠商在InP材料與EML雷射技術的擴產策略與競爭優勢。\n\n🔍 產業鏈影響：InP雷射作為高速光模組的核心，其產能擴張直接影響800G/1.6T模組的交付能力，是決定台系光通訊供應鏈能否在AI浪潮中獲利的關鍵環節。\n\n⭐ 閱讀建議：【必看】文章精準點出上游材料端的供需瓶頸，對於理解光通訊產業鏈最上游的技術門檻與擴產動態具有極高價值，建議深入閱讀。",
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
           }
         ],
         "all_items": [
+          {
+            "id": "opt_ba3efc09aa01",
+            "title": "AI 光模組缺的光從哪裡來？聯亞、英特磊與全球 InP 雷射擴產戰",
+            "bullet": "AI光模組缺貨潮引發InP雷射擴產戰，聯亞與英特磊布局關鍵技術",
+            "snippet": "AI 光模組缺的光從哪裡來？聯亞、英特磊與全球 InP 雷射擴產戰 vocus.cc",
+            "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5PUHJaV1h0WnNTVWE3bTVJMi1DWS1LRDdmczYxSmk1N01vVTVQVkxlYnNZMVFIOEdkQndXQVJSeWpiMVNITjItT1lELXFfYUxlN2g3WTJBSUJRRmpUWnfSAWNBVV95cUxOeXZOMHMtM1BCSnRUTU1EMG9QRjBna0VlN3FvOXh2NXF5YVJaeVpuQjZBSG9EcW9BUEF5SUtRdjlQeFRQOC1mdVc1TzdpRmlMeGJmTFZpXzhrMi1BTUVGU2pZX3M?oc=5",
+            "source": "vocus.cc",
+            "lang": "zh-TW",
+            "category": "active",
+            "category_name": "主動元件",
+            "published_at": "2026-12-31 19:16:22",
+            "published_date": "2026-12-31",
+            "collected_at": "2027-01-01 19:45:38",
+            "entities": [
+              "聯亞"
+            ],
+            "tickers": [
+              "3081.TW"
+            ],
+            "tech_tags": [
+              "EML/InP"
+            ],
+            "metrics": [],
+            "relevance": 9,
+            "brief": "📌 內容重點：本篇為產業分析專文，探討AI資料中心對光模組需求激增導致的InP雷射晶片缺貨現象。文章分析了聯亞、英特磊等廠商在InP材料與EML雷射技術的擴產策略與競爭優勢。\n\n🔍 產業鏈影響：InP雷射作為高速光模組的核心，其產能擴張直接影響800G/1.6T模組的交付能力，是決定台系光通訊供應鏈能否在AI浪潮中獲利的關鍵環節。\n\n⭐ 閱讀建議：【必看】文章精準點出上游材料端的供需瓶頸，對於理解光通訊產業鏈最上游的技術門檻與擴產動態具有極高價值，建議深入閱讀。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
           {
             "id": "opt_53d63bc2b753",
             "title": "台系Micro LED光通訊商用倒數 北美客戶最快明年下半年投產",
@@ -12991,6 +13010,39 @@
             "brief_version": 2
           },
           {
+            "id": "opt_eefc6bb050dd",
+            "title": "LITE, COHR, AAOI, POET Rise Overnight After Lumentum CEO Says Optical Parts Are ‘Completely Sold Out’ Through Early 2029",
+            "bullet": "Lumentum執行長示警光通訊零件缺貨至2029年，引發美股供應鏈大漲",
+            "snippet": "LITE, COHR, AAOI, POET Rise Overnight After Lumentum CEO Says Optical Parts Are ‘Completely Sold Out’ Through Early 2029 Stocktwits",
+            "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOWERiSVNGRjA3ZV90ekFHUlQyS3RYeTdQbmk4YnYwV2xZTGIwNjh2YVBGMlg5SjJDOEg2Z1lLZHhkQ05VaGZVQ2JLWDJILVA1LUtjaGR4OWQtem1XbDVFMUV2RE1zRGhvZC05dmdNcDVuN2JqbkhiMlotaFBaeG83ZXlnZk5KeFdqSUZrUm9uQnJ5N054cnMza3AzbGViLUp5T0FjTzBHR1Nic3BVcU5INjAyM3BaZWY0RnpRYWFZRjItaFpGa1N4T3cxOENVeUVPTjFLcjVyTHd0UVdtcC1VdGlLbHpJZGxIeVJoWE91M2dXMzlrQzBLUC1wczB3c3RCRUpPSnlzVDk5WVU?oc=5",
+            "source": "Stocktwits",
+            "lang": "en-US",
+            "category": "active",
+            "category_name": "主動元件",
+            "published_at": "2027-01-01 09:26:41",
+            "published_date": "2027-01-01",
+            "collected_at": "2027-01-01 19:45:38",
+            "entities": [
+              "Lumentum",
+              "Coherent",
+              "AAOI"
+            ],
+            "tickers": [
+              "LITE (US)",
+              "COHR (US)",
+              "AAOI (US)"
+            ],
+            "tech_tags": [],
+            "metrics": [
+              "2029"
+            ],
+            "relevance": 6,
+            "brief": "📌 內容重點：本篇為社群觀點與市場動態，引述Lumentum執行長公開談話，指出光通訊關鍵零件產能已全數售罄至2029年初。此消息引發市場對供應鏈長期短缺的擔憂，帶動Lumentum、Coherent及AAOI等相關個股盤後走強。\n\n🔍 產業鏈影響：此長週期缺貨預警證實了AI基礎設施擴張對上游元件的剛性需求，將加速光通訊產業鏈的資本支出與產能擴張，特別是針對高階雷射與光引擎的產能爭奪。\n\n⭐ 閱讀建議：【必看】此為產業供需轉折的關鍵訊號，點閱可確認該言論對各家廠商的具體影響範圍，是判斷未來兩年光通訊產業景氣循環的重要依據。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
+          {
             "id": "opt_33001769a5c7",
             "title": "每週五分鐘看懂一個產業｜磷化銦InP缺貨逾三成，輝達40億美元搶什麼？",
             "bullet": "磷化銦InP缺貨逾三成，輝達重金搶料背後的產業危機",
@@ -13053,16 +13105,16 @@
           {
             "id": "opt_c4b03c5ddd68",
             "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
-            "bullet": "大陸光通訊模組傳漲價10-30%，華星光、眾達受惠",
+            "bullet": "大陸光通訊模組價格調漲10%至30%，華星光與眾達營運受惠",
             "snippet": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉 經濟日報",
             "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
             "source": "經濟日報",
             "lang": "zh-TW",
             "category": "active",
             "category_name": "主動元件",
-            "published_at": "2026-12-31 19:00:00",
-            "published_date": "2026-12-31",
-            "collected_at": "2027-01-01 11:58:29",
+            "published_at": "2027-01-01 01:00:00",
+            "published_date": "2027-01-01",
+            "collected_at": "2027-01-01 19:45:38",
             "entities": [
               "華星光",
               "眾達-KY"
@@ -13074,7 +13126,7 @@
             "tech_tags": [],
             "metrics": [],
             "relevance": 9,
-            "brief": "📌 內容重點：市場傳出中國光通訊模組因需求強勁與成本壓力，調漲售價10%至30%，預期將帶動華星光、眾達-KY等台廠營運表現，屬產業動態與市場傳聞類新聞。\n\n🔍 產業鏈影響：漲價潮反映光模組市場供需失衡，台廠若能同步調漲售價或轉嫁成本，將有助於改善獲利結構，並在與中國同業的競爭中取得價格優勢。\n\n⭐ 閱讀建議：值得看。漲價訊息直接關聯台系光通訊廠的營收動能，建議點閱以確認漲價範圍是否涵蓋台廠主力產品線，以及對後續毛利率的具體影響。",
+            "brief": "📌 內容重點：本篇為財經新聞，報導指出受限於上游零組件缺貨，大陸光通訊模組市場出現10%至30%的漲價潮。市場預期此波漲價效應將外溢至台系供應鏈，華星光、眾達-KY等廠商營運可望受惠。\n\n🔍 產業鏈影響：模組價格調漲反映了終端需求強勁與成本轉嫁能力的提升，對於台系光模組廠而言，若能有效控管成本並維持出貨量，將有助於提升整體獲利結構。\n\n⭐ 閱讀建議：【參考】報導內容多為市場預期與產業趨勢分析，點閱可了解漲價對台廠具體的營收挹注邏輯，適合關注台系光通訊供應鏈獲利表現的投資人。",
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
@@ -13305,64 +13357,6 @@
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
-          },
-          {
-            "id": "opt_d4851f7d8100",
-            "title": "12月29日源杰科技涨6.10%，科创50ETF华夏基金重仓该股",
-            "bullet": "源杰科技股價上漲 6.1%，獲科創 50 ETF 重倉配置。",
-            "snippet": "12月29日源杰科技涨6.10%，科创50ETF华夏基金重仓该股 新浪网",
-            "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPNTFtMEltTnppOVNVUDJNcElxNUFfWUVneURxQTJ5UVB2eE1CVjZYLU9qX2FraDZzQnlBX2pweFhTV05tbTJhYUNIWXNacHNHaExVNWFXaE1aam9sRWZFZGwzQ2VWUGp6Nm03MVVQLTVFRlpxdVR1bWx4XzktaWRRbVV3?oc=5",
-            "source": "新浪网",
-            "lang": "zh-CN",
-            "category": "active",
-            "category_name": "主動元件",
-            "published_at": "2026-12-30 17:37:00",
-            "published_date": "2026-12-30",
-            "collected_at": "2026-12-31 04:24:55",
-            "entities": [
-              "源杰科技"
-            ],
-            "tickers": [
-              "688498.SH"
-            ],
-            "tech_tags": [],
-            "metrics": [
-              "6.10%"
-            ],
-            "relevance": 3,
-            "brief": "📌 內容重點：中國光通訊晶片廠源杰科技近期股價表現強勁，單日上漲 6.1%。報導指出，該公司已獲得科創 50 ETF 的重倉配置，顯示機構投資人對其在光通訊主動元件領域的技術實力與市場地位給予高度肯定，屬於財經市場動態報導。\n\n🔍 產業鏈影響：源杰科技作為光通訊雷射晶片供應商，其獲資金青睞反映了市場對上游關鍵零組件國產化與 AI 需求成長的信心，對中下游模組廠的供應鏈穩定性具有一定影響力。\n\n⭐ 閱讀建議：參考。此文主要為股價與資金流向分析，對於了解公司具體技術突破或訂單細節幫助有限，適合關注中國半導體與光通訊板塊資金動向的投資人閱讀。",
-            "ai_polished": true,
-            "brief_ai": true,
-            "brief_version": 2
-          },
-          {
-            "id": "opt_c9e724140bbd",
-            "title": "Lumentum (LITE) Gained 11 Hedge Fund Holders in Q3 Before Marvell’s Buyout Offer",
-            "bullet": "Lumentum在Marvell收購要約前，第三季獲11家避險基金增持。",
-            "snippet": "Lumentum (LITE) Gained 11 Hedge Fund Holders in Q3 Before Marvell’s Buyout Offer Yahoo Finance",
-            "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMEtvbGpNTUdWZXVtMU9mcHlMaG05Tm5zR3VFeGw5eHdNMzZQU3Uta1A4MzJ4VE5PMjhtUmdhVVpXdjFNSUUwZ2tIUUtDWkloeEI5Mlc1XzA3V1luQVRFdFk1TW1GUkpKd3Q1dmpwMjQtNTZwUlFzWjVVamI3aHJzRjVUVzdVV0JZN0taamR3NjlCZHNBcXdCSzhR?oc=5",
-            "source": "Yahoo Finance",
-            "lang": "en-US",
-            "category": "active",
-            "category_name": "主動元件",
-            "published_at": "2026-12-31 03:42:36",
-            "published_date": "2026-12-31",
-            "collected_at": "2027-01-01 04:39:38",
-            "entities": [
-              "Lumentum",
-              "Marvell"
-            ],
-            "tickers": [
-              "LITE (US)",
-              "MRVL (US)"
-            ],
-            "tech_tags": [],
-            "metrics": [],
-            "relevance": 3,
-            "brief": "📌 內容重點：本篇為美股市場動態，報導Lumentum在面臨Marvell收購要約前，於第三季獲得11家避險基金增持股份。此舉顯示機構投資人對於Lumentum在光通訊領域的技術價值與併購溢價空間抱持高度信心。\n\n🔍 產業鏈影響：此併購案若成局，將大幅重塑矽光子與光收發模組市場的競爭格局，特別是Marvell在資料中心互連技術的整合能力將進一步強化。\n\n⭐ 閱讀建議：【參考】此文側重於資本市場籌碼分析，對於技術面或產業供應鏈細節著墨較少，適合關注併購進展與股權結構的投資人閱讀。",
-            "ai_polished": true,
-            "brief_ai": true,
-            "brief_version": 2
           }
         ]
       },
@@ -13371,7 +13365,7 @@
         "name": "被動元件",
         "subtitle": "FAU 與高精度光學件",
         "icon": "fiber",
-        "total_count": 43,
+        "total_count": 44,
         "highlights": [
           {
             "id": "opt_5a7e7f2fab98",
@@ -14005,7 +13999,7 @@
         "name": "光引擎與光模組",
         "subtitle": "3.2T / 6.4T 進展",
         "icon": "module",
-        "total_count": 90,
+        "total_count": 94,
         "highlights": [
           {
             "id": "opt_18d706412457",
@@ -14777,7 +14771,7 @@
         "name": "製造與檢測",
         "subtitle": "高功測試與晶粒測試",
         "icon": "testing",
-        "total_count": 11,
+        "total_count": 12,
         "highlights": [
           {
             "id": "opt_ebc89ebb7be2",
@@ -15127,6 +15121,33 @@
             "brief_version": 2
           },
           {
+            "id": "opt_806536f890e1",
+            "title": "外网雄文! ficonTEC：构建硅光产业背后的工厂体系",
+            "bullet": "深度解析ficonTEC：打造矽光子產業背後的自動化封裝工廠體系",
+            "snippet": "外网雄文! ficonTEC：构建硅光产业背后的工厂体系 雪球",
+            "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBqNWVvY1VnMVJpUFVkZnlIY2dyamE0NVktc2FYSmRiLTB0SzhWeUJ4ak91cElseDRYellOaFB4VVVDWFdRQ0VrZl9oRFBNQ2dpRnVDVWF3?oc=5",
+            "source": "雪球",
+            "lang": "zh-CN",
+            "category": "testing",
+            "category_name": "製造與檢測",
+            "published_at": "2026-12-31 23:40:45",
+            "published_date": "2026-12-31",
+            "collected_at": "2027-01-01 19:45:38",
+            "entities": [
+              "ficonTEC"
+            ],
+            "tickers": [
+              "Private (EU)"
+            ],
+            "tech_tags": [],
+            "metrics": [],
+            "relevance": 3,
+            "brief": "📌 內容重點：本篇為技術專文，深入剖析ficonTEC在矽光子自動化封裝與測試設備領域的關鍵地位。文章詳細介紹了其如何透過高精度對準與封裝技術，解決矽光子量產過程中的良率與成本痛點。\n\n🔍 產業鏈影響：ficonTEC的設備能力直接決定了矽光子與CPO量產的成敗，其技術演進將影響全球光引擎製造商的生產效率，是矽光子產業鏈中不可或缺的設備核心。\n\n⭐ 閱讀建議：【必看】對於深入研究矽光子量產技術與設備供應鏈的專業人士而言，此文提供了極具價值的技術細節與產業觀點，值得細讀。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
+          {
             "id": "opt_192c10fb84b8",
             "title": "國研院研發無人艇載具下潛超過千米 為海洋研究締造新里程碑",
             "bullet": "國研院ROV成功下潛千米，台灣深海探測技術重大突破",
@@ -15321,29 +15342,29 @@
       {
         "id": "demand",
         "label": "需求面",
-        "headline": "AI自主研發與衛星通訊驅動需求",
-        "body": "OpenAI推動AI晶片自主化，帶動ASIC與矽光子族群成長。同時，高階CCL受惠於AI伺服器與衛星市場擴張，需求呈現爆發式增長，成為支撐產業長期發展的核心動能。",
+        "headline": "AI自主晶片帶動矽光子長線需求",
+        "body": "OpenAI推動AI晶片自主化，聚焦ASIC與矽光子技術，帶動高階CCL與光模組需求爆發。儘管地緣政治與晶片法案增添變數，終端大廠對CPO技術的長期投入趨勢明確。",
         "icon": "trend"
       },
       {
         "id": "product",
         "label": "產品面",
-        "headline": "矽光子邁向3.2T與Micro LED商用",
-        "body": "台灣供應鏈加速研發3.2T產品，聯發科等大廠各司其職。Micro LED光通訊商用進入倒數，北美客戶預計明年投產；眾達則定調CPO量產時程至2028年，產品迭代路徑明確。",
+        "headline": "矽光子邁向3.2T與CPO技術整合",
+        "body": "聯發科領軍供應鏈攻堅3.2T技術，眾達定調CPO量產時程並透過併購強化機構件布局。InP雷射因應AI光模組缺貨潮啟動擴產，成為支撐高頻傳輸的關鍵元件。",
         "icon": "layers"
       },
       {
         "id": "manufacturing",
         "label": "製造面",
-        "headline": "CPO檢測設備與材料產能雙擴張",
-        "body": "惠特CPO設備成功打入逾10家客戶，預期明年營收翻倍。聯茂與騰輝則針對高階CCL進行擴產，強化AI應用供給。製造端正透過設備升級與產能佈局，應對矽光子技術轉型。",
+        "headline": "CPO檢測設備與關鍵材料產能擴張",
+        "body": "惠特CPO設備成功打入逾十家客戶，預期明年營收翻倍。聯茂與騰輝針對高階CCL積極擴產，反映製造端正加速優化製程，以滿足AI與衛星通訊的嚴苛規格要求。",
         "icon": "factory"
       },
       {
         "id": "supply_chain",
         "label": "供應鏈",
-        "headline": "矽光子國家隊成軍，深化生態系",
-        "body": "矽光子國家隊聚焦上詮、波若威等廠認證進度，上詮更成功打入台積電CPO生態系。眾達透過併購品固強化機構件能力，顯示供應鏈正透過垂直整合與策略聯盟鞏固競爭優勢。",
+        "headline": "矽光子國家隊成軍強化台廠生態系",
+        "body": "矽光子國家隊聚焦上詮、波若威與穩懋，上詮成功切入台積電CPO生態系。台廠透過技術認證與策略結盟，在InP雷射、被動元件及封裝測試領域構築完整競爭壁壘。",
         "icon": "globe"
       }
     ],
