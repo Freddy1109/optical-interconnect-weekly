@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2027-01-02 01:42:23",
+  "updated_at": "2027-01-02 05:00:02",
   "schedule_note": "每日 08:00 固定更新前一日新聞摘要・每週一 08:00 自動彙整上週重點",
   "latest_daily_digest_date": "2026-12-31",
   "daily_digests": [
@@ -11839,10 +11839,10 @@
     "end_date": "2027-01-03",
     "status": "in_progress",
     "used_fallback_window": false,
-    "generated_at": "2027-01-02 01:42:23",
+    "generated_at": "2027-01-02 05:00:02",
     "highlight_count": 10,
     "max_highlights": 10,
-    "total_news_count": 216,
+    "total_news_count": 218,
     "sections": [
       {
         "id": "end_customer",
@@ -12730,7 +12730,7 @@
         "name": "主動元件",
         "subtitle": "高功率光源與VCSEL",
         "icon": "chip",
-        "total_count": 29,
+        "total_count": 30,
         "highlights": [
           {
             "id": "opt_ba3efc09aa01",
@@ -12981,35 +12981,6 @@
             "brief_version": 2
           },
           {
-            "id": "opt_c4b03c5ddd68",
-            "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
-            "bullet": "中國光通訊模組調漲 10% 至 30%，華星光與眾達等台廠營運有望受惠。",
-            "snippet": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉 經濟日報",
-            "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
-            "source": "經濟日報",
-            "lang": "zh-TW",
-            "category": "active",
-            "category_name": "主動元件",
-            "published_at": "2027-01-01 07:00:00",
-            "published_date": "2027-01-01",
-            "collected_at": "2027-01-02 01:41:30",
-            "entities": [
-              "華星光",
-              "眾達-KY"
-            ],
-            "tickers": [
-              "4979.TW",
-              "4977.TW"
-            ],
-            "tech_tags": [],
-            "metrics": [],
-            "relevance": 9,
-            "brief": "📌 內容重點：根據經濟日報報導，受惠於 AI 伺服器需求爆發導致產能供不應求，中國光通訊模組大廠近期傳出調漲價格，漲幅介於 10% 至 30% 之間。這屬於產業實訊，反映出 400G 與 800G 產品在市場上的極度稀缺，以及上游材料成本轉嫁至終端客戶的現況。\n🔍 產業鏈影響：漲價效應將帶動台系光通訊供應鏈如華星光、眾達-KY 的毛利表現，並可能引發下游交換器大廠如廣達、緯穎的採購成本上升。在 800G 世代，台廠若能維持產能穩定，將有機會在這一波漲價潮中獲取更多市佔與獲利空間。\n⭐ 閱讀建議：【必看】對於追蹤台股光通訊族群營收動能的讀者極具價值，點進原文可確認漲價涵蓋的具體產品線與預計生效時間。",
-            "ai_polished": true,
-            "brief_ai": true,
-            "brief_version": 2
-          },
-          {
             "id": "opt_b523852e2793",
             "title": "Lumentum 財報炸裂、供需缺口持續擴大——台股光通訊三劍客，你抓到幾檔？｜豐雲學堂2026 年 12 月",
             "bullet": "Lumentum財報亮眼帶動需求，台股光通訊供應鏈受惠分析",
@@ -13127,6 +13098,35 @@
             "metrics": [],
             "relevance": 9,
             "brief": "📌 內容重點：報導指出光聖、聯亞等光通訊個股遭法人大幅下調目標價，反映市場對其磊晶技術與獲利能力的擔憂。此為市場分析與個股評論。\n\n🔍 產業鏈影響：法人降評可能導致相關個股股價波動，並影響市場對光通訊族群的投資信心，進而影響供應鏈的資金募集與擴產計畫。\n\n⭐ 閱讀建議：【參考】此文反映了市場對部分光通訊個股的負面看法，建議讀者交叉比對公司基本面與法人報告，以釐清降評的具體理由。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
+          {
+            "id": "opt_c4b03c5ddd68",
+            "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
+            "bullet": "大陸光通訊模組調漲10%至30%，華星光與眾達等台廠營運受惠看漲",
+            "snippet": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉 經濟日報",
+            "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
+            "source": "經濟日報",
+            "lang": "zh-TW",
+            "category": "active",
+            "category_name": "主動元件",
+            "published_at": "2027-01-01 11:00:00",
+            "published_date": "2027-01-01",
+            "collected_at": "2027-01-02 04:58:57",
+            "entities": [
+              "華星光",
+              "眾達-KY"
+            ],
+            "tickers": [
+              "4979.TW",
+              "4977.TW"
+            ],
+            "tech_tags": [],
+            "metrics": [],
+            "relevance": 9,
+            "brief": "📌 內容重點：本則報導出自《經濟日報》，指出受惠於 AI 資料中心需求爆發，大陸光通訊模組市場出現供不應求，報價全面調漲 10% 至 30%。文中點名華星光、眾達-KY 等台系供應鏈，因具備技術領先與產能調度優勢，有望承接轉單或同步受惠於產業漲價循環。這屬於典型的產業景氣循環實訊，反映出 400G 與 800G 高階模組在市場上的稀缺性。\n🔍 產業鏈影響：此動態顯示 AI 算力基礎設施對光互連的需求已從量變轉為質變，直接推升上游 EML 雷射晶片與中游光模組的議價權。對於台廠而言，這不僅是營收增長的機會，更代表在 800G 甚至 1.6T 世代的競爭格局中，具備穩定供貨能力的廠商將獲得更高毛利，並加速 CPO 封裝技術的研發投入。\n⭐ 閱讀建議：【值得看】點進原文可確認漲價的具體產品線與台廠受惠程度。雖然漲價幅度可能因客戶合約而異，但此訊息是判斷光通訊族群短期營收動能的重要指標。",
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
@@ -13995,7 +13995,7 @@
         "name": "光引擎與光模組",
         "subtitle": "3.2T / 6.4T 進展",
         "icon": "module",
-        "total_count": 96,
+        "total_count": 97,
         "highlights": [
           {
             "id": "opt_18d706412457",
@@ -15338,29 +15338,29 @@
       {
         "id": "demand",
         "label": "需求面",
-        "headline": "AI自主研發晶片與衛星通訊驅動高階需求",
-        "body": "OpenAI推動ASIC與矽光子自主研發，帶動高階CCL需求爆發。儘管地緣政治與晶片法案增添變數，但AI光模組缺貨潮持續，促使供應鏈積極擴產以應對強勁的終端市場需求。",
+        "headline": "AI自主研發與衛星通訊驅動需求",
+        "body": "OpenAI推動ASIC與矽光子研發，帶動高階CCL與光模組需求。雖有地緣政治變數，AI供應鏈仍為核心，衛星通訊應用亦同步擴張，支撐長期成長動能。",
         "icon": "trend"
       },
       {
         "id": "product",
         "label": "產品面",
-        "headline": "矽光子邁向3.2T時代，CPO量產時程明確化",
-        "body": "台灣矽光子技術朝3.2T演進，聯發科與國家隊成員各司其職。眾達定調CPO量產時程至2028年，並透過併購強化機構件布局，顯示產品正從技術研發轉向規模化生產準備。",
+        "headline": "矽光子邁向3.2T與CPO生態整合",
+        "body": "台灣供應鏈聚焦3.2T技術，聯發科與上詮切入台積電CPO生態系。眾達-KY透過併購強化機構件，定調量產時程，顯示產品朝向高頻寬與高度整合發展。",
         "icon": "layers"
       },
       {
         "id": "manufacturing",
         "label": "製造面",
-        "headline": "關鍵雷射技術擴產，CPO檢測設備需求倍增",
-        "body": "聯亞與英特磊針對InP雷射進行技術布局與擴產，解決AI光模組缺口。惠特CPO設備已打入逾10家客戶，預估明年營收翻倍，反映製造端正加速自動化與檢測產能建置。",
+        "headline": "InP雷射擴產與CPO檢測設備激增",
+        "body": "因應光模組缺貨，聯亞與英特磊加速InP雷射布局。惠特CPO設備打入多家客戶，預期營收翻倍，反映製造端正由傳統封裝轉向高階CPO自動化檢測。",
         "icon": "factory"
       },
       {
         "id": "supply_chain",
         "label": "供應鏈",
-        "headline": "矽光子國家隊成軍，台積電CPO生態系成形",
-        "body": "矽光子國家隊聚焦上詮、波若威與穩懋之認證進度，上詮成功打入台積電CPO生態系。供應鏈透過併購與跨領域協作，強化在ASIC、光引擎及被動元件的垂直整合競爭力。",
+        "headline": "矽光子國家隊成軍強化垂直整合",
+        "body": "矽光子國家隊成軍，上詮、波若威與穩懋加速認證。台廠透過跨領域協作，從磊晶、被動元件到模組封裝，建構完整CPO體系，應對全球AI晶片自主化趨勢。",
         "icon": "globe"
       }
     ],

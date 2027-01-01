@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02 01:41:58",
+  "updated_at": "2027-01-02 04:59:36",
   "last_trigger": "late-night",
   "last_slot": "late-night",
   "schedule_slots": [
@@ -13,6 +13,15 @@
     "slots": {}
   },
   "history": [
+    {
+      "time": "2027-01-02 04:59:36",
+      "started_at": "2027-01-02 04:58:57",
+      "trigger": "late-night",
+      "slot": "late-night",
+      "fetched": 185,
+      "new_added": 2,
+      "total": 431
+    },
     {
       "time": "2027-01-02 01:41:58",
       "started_at": "2027-01-02 01:41:30",

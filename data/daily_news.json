@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2027-01-02 01:41:58",
+  "updated_at": "2027-01-02 04:59:36",
   "last_trigger": "late-night",
   "last_slot": "late-night",
-  "fetched_raw_count": 184,
-  "new_added_count": 4,
-  "total_count": 429,
+  "fetched_raw_count": 185,
+  "new_added_count": 2,
+  "total_count": 431,
   "today_count": 0,
   "category_counts": {
     "end_customer": 47,
-    "active": 75,
+    "active": 76,
     "passive": 85,
-    "module": 166,
+    "module": 167,
     "testing": 38,
     "market": 18
   },
@@ -495,6 +495,35 @@
       "brief_version": 2
     },
     {
+      "id": "opt_c4b03c5ddd68",
+      "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
+      "bullet": "大陸光通訊模組調漲10%至30%，華星光與眾達等台廠營運受惠看漲",
+      "snippet": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉 經濟日報",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
+      "source": "經濟日報",
+      "lang": "zh-TW",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2027-01-01 11:00:00",
+      "published_date": "2027-01-01",
+      "collected_at": "2027-01-02 04:58:57",
+      "entities": [
+        "華星光",
+        "眾達-KY"
+      ],
+      "tickers": [
+        "4979.TW",
+        "4977.TW"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 9,
+      "brief": "📌 內容重點：本則報導出自《經濟日報》，指出受惠於 AI 資料中心需求爆發，大陸光通訊模組市場出現供不應求，報價全面調漲 10% 至 30%。文中點名華星光、眾達-KY 等台系供應鏈，因具備技術領先與產能調度優勢，有望承接轉單或同步受惠於產業漲價循環。這屬於典型的產業景氣循環實訊，反映出 400G 與 800G 高階模組在市場上的稀缺性。\n🔍 產業鏈影響：此動態顯示 AI 算力基礎設施對光互連的需求已從量變轉為質變，直接推升上游 EML 雷射晶片與中游光模組的議價權。對於台廠而言，這不僅是營收增長的機會，更代表在 800G 甚至 1.6T 世代的競爭格局中，具備穩定供貨能力的廠商將獲得更高毛利，並加速 CPO 封裝技術的研發投入。\n⭐ 閱讀建議：【值得看】點進原文可確認漲價的具體產品線與台廠受惠程度。雖然漲價幅度可能因客戶合約而異，但此訊息是判斷光通訊族群短期營收動能的重要指標。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
       "id": "opt_eefc6bb050dd",
       "title": "LITE, COHR, AAOI, POET Rise Overnight After Lumentum CEO Says Optical Parts Are ‘Completely Sold Out’ Through Early 2029",
       "bullet": "Lumentum執行長示警光通訊零件缺貨至2029年，引發美股供應鏈大漲",
@@ -555,30 +584,28 @@
       "brief_version": 2
     },
     {
-      "id": "opt_c4b03c5ddd68",
-      "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
-      "bullet": "中國光通訊模組調漲 10% 至 30%，華星光與眾達等台廠營運有望受惠。",
-      "snippet": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉 經濟日報",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
-      "source": "經濟日報",
-      "lang": "zh-TW",
+      "id": "opt_5caa2c9641bc",
+      "title": "Lumentum Holdings Inc. Common Stock (LITE) Stock Price and Data",
+      "bullet": "Lumentum (LITE) 美股即時行情與財務數據更新，反映光通訊元件市場估值",
+      "snippet": "Lumentum Holdings Inc. Common Stock (LITE) Stock Price and Data Business Insider",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5FOGNRUE5wLUg2ZFpRQ3VUQlpzV0VhUUJkeXRJdnVjN2pFY09lb2dlZnFKN3dmLUx5VkdxYVJtS0x1dWxpR2RBSmxkWGxzQTJrU3pvWVlRczN4a25Xb01lUmkxRXNHUTV4?oc=5",
+      "source": "Business Insider",
+      "lang": "en-US",
       "category": "active",
       "category_name": "主動元件",
-      "published_at": "2027-01-01 07:00:00",
+      "published_at": "2027-01-01 05:15:01",
       "published_date": "2027-01-01",
-      "collected_at": "2027-01-02 01:41:30",
+      "collected_at": "2027-01-02 04:58:57",
       "entities": [
-        "華星光",
-        "眾達-KY"
+        "Lumentum"
       ],
       "tickers": [
-        "4979.TW",
-        "4977.TW"
+        "LITE (US)"
       ],
       "tech_tags": [],
       "metrics": [],
-      "relevance": 9,
-      "brief": "📌 內容重點：根據經濟日報報導，受惠於 AI 伺服器需求爆發導致產能供不應求，中國光通訊模組大廠近期傳出調漲價格，漲幅介於 10% 至 30% 之間。這屬於產業實訊，反映出 400G 與 800G 產品在市場上的極度稀缺，以及上游材料成本轉嫁至終端客戶的現況。\n🔍 產業鏈影響：漲價效應將帶動台系光通訊供應鏈如華星光、眾達-KY 的毛利表現，並可能引發下游交換器大廠如廣達、緯穎的採購成本上升。在 800G 世代，台廠若能維持產能穩定，將有機會在這一波漲價潮中獲取更多市佔與獲利空間。\n⭐ 閱讀建議：【必看】對於追蹤台股光通訊族群營收動能的讀者極具價值，點進原文可確認漲價涵蓋的具體產品線與預計生效時間。",
+      "relevance": 3,
+      "brief": "📌 內容重點：本連結導向 Business Insider 的 Lumentum (LITE) 股票行情頁面，提供即時股價、成交量、市值及基礎財務指標。Lumentum 作為全球領先的磷化銦 (InP) 與垂直共振腔面射型雷射 (VCSEL) 供應商，其股價波動直接反映市場對 AI 資料中心與電信基礎設施支出的預期。此為純粹的美股估值數據頁面，缺乏深度的產業分析或技術評論。\n🔍 產業鏈影響：Lumentum 的市場表現是觀察 CW Laser 與高階光通訊元件需求的風向球。其在 800G 模組所需的雷射晶片供應中佔有核心地位，股價走勢往往領先於台系代工廠如穩懋或光環的表現，對於判斷全球光通訊上游供應鏈的景氣熱度具有參考價值。\n⭐ 閱讀建議：【略過】除非您需要即時查詢美股報價或基礎財務比率，否則此頁面並無提供關於矽光子或 CPO 技術進展的實質新聞內容或分析觀點。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -1647,6 +1674,33 @@
       "brief_version": 2
     },
     {
+      "id": "opt_be83e440f0fd",
+      "title": "Coherent Corp. (COHR) stock price, news, quote and history",
+      "bullet": "Coherent (COHR) 股價行情與歷史數據，追蹤全球光通訊材料與模組龍頭動態",
+      "snippet": "Coherent Corp. (COHR) stock price, news, quote and history Yahoo Finance Australia",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5RdEl0N0JQVkpCUWkyc1lHYzNJbW44eFduTDR0ZXZVT3FhT2ZGSl9YcW1UdDFhSlBraDloQU4xeVhYQWs0QXFZaTdRRWF0THdROGc?oc=5",
+      "source": "Yahoo Finance Australia",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-31 02:05:45",
+      "published_date": "2026-12-31",
+      "collected_at": "2027-01-02 04:58:57",
+      "entities": [
+        "Coherent"
+      ],
+      "tickers": [
+        "COHR (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3,
+      "brief": "📌 內容重點：此為 Yahoo Finance 針對 Coherent (COHR) 提供的個股資訊頁面，包含股價走勢圖、歷史交易紀錄及相關新聞彙整。Coherent 作為全球最大的光通訊元件與材料供應商之一，其產品涵蓋從碳化矽 (SiC) 到 800G 光模組的完整鏈條。本頁面屬財經數據資訊，主要呈現市場對該公司財務表現的即時評價，並無特定技術規格的揭露。\n🔍 產業鏈影響：Coherent 的營運狀況直接影響全球 AI 資料中心光互連的供應穩定性。身為 800G 模組的主要供應商，其與 NVIDIA 等 AI 巨頭的合作關係緊密。觀察其股價與財報數據，有助於分析師研判 1.6T 模組的導入進度以及 CPO 技術在商業化進程中的資本支出分配。\n⭐ 閱讀建議：【略過】此連結僅為標準的財經行情頁面，若非為了確認特定交易日的股價波動或尋找過往新聞存檔，點入後無法獲得額外的產業技術洞察或供應鏈細節。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
       "id": "opt_bcbb3650066b",
       "title": "矽光子國家隊成軍：20 檔站台概念股名單、CPO 量產時程，誰有望先受惠？｜股市話題｜豐雲學堂2026 年 12 月",
       "bullet": "矽光子國家隊成軍：盤點 20 檔概念股與 CPO 量產時程，解析產業受惠順序。",
@@ -1766,6 +1820,35 @@
       ],
       "relevance": 5,
       "brief": "📌 內容重點：特斯拉今年股價累計下跌約15%，市場對其AI與自動駕駛業務的熱情降溫，且與SpaceX合併計畫告吹，導致投資人對其願景與實際獲利落差產生疑慮。華爾街已下修2027年獲利預估，此為財經市場評論。\n\n🔍 產業鏈影響：特斯拉作為AI與機器人領域的指標性終端客戶，其資本支出與技術路線的調整，將間接影響相關光通訊與感測元件供應鏈的長期訂單穩定性。\n\n⭐ 閱讀建議：參考。本文主要探討特斯拉財務與市場估值，與光通訊產業核心技術關聯度較低，僅需關注其對AI基礎設施投資意願的變化。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_69bc6d1cdc68",
+      "title": "Corning Unveils Glass Formula Withstanding 110°C Heat, Escalating the Materials Battle in CPO Co-Packaged Optics",
+      "bullet": "康寧發表耐高溫 110°C 全新玻璃配方，突破 CPO 共同封裝光學材料瓶頸",
+      "snippet": "Corning Unveils Glass Formula Withstanding 110°C Heat, Escalating the Materials Battle in CPO Co-Packaged Optics BigGo Finance",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9IOGZHRkNMNnBlYnlqSUZXei1QdTBTcVk3ODRLU2lUMlNTTXRBSkdtS202emJJSEVzeTlsalIwbFFUMHJmbVpGZ1lxb2Q0ek5nRXZHUnRCR2t2VFd2NUxYTnhPanlWNlZ6bXBkdGhyV20tMUZXTVE?oc=5",
+      "source": "BigGo Finance",
+      "lang": "en-US",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2026-12-30 21:20:49",
+      "published_date": "2026-12-30",
+      "collected_at": "2027-01-02 04:58:57",
+      "entities": [
+        "Corning 康寧"
+      ],
+      "tickers": [
+        "GLW (US)"
+      ],
+      "tech_tags": [
+        "CPO"
+      ],
+      "metrics": [],
+      "relevance": 9,
+      "brief": "📌 內容重點：本則技術專文報導康寧 (Corning) 發表了專為共同封裝光學 (CPO) 設計的新型玻璃配方，該材料能承受高達 110°C 的高溫環境而不變質。在 CPO 架構中，光引擎與交換器晶片高度整合，散熱與材料穩定性是最大挑戰。康寧此舉旨在解決高功率 AI 運算下的熱管理問題，確保光訊號在極端溫度下仍能保持低損耗傳輸。\n🔍 產業鏈影響：此材料突破將加速 CPO 技術從實驗室走向量產，直接影響 FAU (光纖陣列單元) 與玻璃基板供應鏈。對於台廠如上詮、波若威等從事光纖對準與封裝的廠商而言，新型耐高溫材料的導入將改變製程參數，並可能重新定義 3.2T 以上超高頻寬時代的材料競爭格局。\n⭐ 閱讀建議：【必看】點進原文可深入了解該玻璃材料的物理特性與熱膨脹係數等關鍵數據。這對於追蹤 CPO 技術路徑、評估未來材料更迭對封裝良率影響的專業讀者極具參考價值。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -2256,33 +2339,6 @@
       "metrics": [],
       "relevance": 3,
       "brief": "📌 內容重點：面板廠群創傳出成功打入輝達與Google供應鏈，成為關鍵光通訊元件代工夥伴，顯示面板廠轉型矽光子與光模組封裝的進展，屬產業實訊類新聞。\n\n🔍 產業鏈影響：面板廠擁有成熟的玻璃基板與封裝技術，若能成功切入光通訊領域，將對現有的光模組封裝供應鏈帶來新的競爭變數，特別是在CPO封裝技術上。\n\n⭐ 閱讀建議：值得看。面板廠轉型光通訊是近年重要趨勢，此新聞證實了群創在AI巨頭供應鏈的進展，建議關注其後續量產規模與技術良率表現。",
-      "ai_polished": true,
-      "brief_ai": true,
-      "brief_version": 2
-    },
-    {
-      "id": "opt_be83e440f0fd",
-      "title": "Coherent Corp. (COHR) stock price, news, quote and history",
-      "bullet": "Coherent公司股價與市場動態追蹤，關注其光通訊業務表現",
-      "snippet": "Coherent Corp. (COHR) stock price, news, quote and history Yahoo Finance Australia",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5RdEl0N0JQVkpCUWkyc1lHYzNJbW44eFduTDR0ZXZVT3FhT2ZGSl9YcW1UdDFhSlBraDloQU4xeVhYQWs0QXFZaTdRRWF0THdROGc?oc=5",
-      "source": "Yahoo Finance Australia",
-      "lang": "en-US",
-      "category": "active",
-      "category_name": "主動元件",
-      "published_at": "2026-12-30 15:57:07",
-      "published_date": "2026-12-30",
-      "collected_at": "2027-01-01 19:45:38",
-      "entities": [
-        "Coherent"
-      ],
-      "tickers": [
-        "COHR (US)"
-      ],
-      "tech_tags": [],
-      "metrics": [],
-      "relevance": 3,
-      "brief": "📌 內容重點：本篇為美股個股資訊頁面，提供Coherent的股價走勢、最新新聞與歷史數據。Coherent作為光通訊與雷射技術的龍頭，其動態直接反映了全球光通訊市場的景氣度。\n\n🔍 產業鏈影響：作為全球光通訊供應鏈的指標性企業，Coherent的技術布局與產能狀況，直接影響全球資料中心光互連技術的發展路徑與競爭格局。\n\n⭐ 閱讀建議：【略過】此為公開的股價資訊頁面，缺乏深度產業分析或獨家觀點，僅適合需要即時股價與新聞彙整的投資人參考。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
