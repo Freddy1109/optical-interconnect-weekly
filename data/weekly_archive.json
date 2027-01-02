@@ -1,9 +1,739 @@
 {
   "ok": true,
-  "updated_at": "2027-01-02 05:00:02",
+  "updated_at": "2027-01-02 11:41:08",
   "schedule_note": "每日 08:00 固定更新前一日新聞摘要・每週一 08:00 自動彙整上週重點",
-  "latest_daily_digest_date": "2026-12-31",
+  "latest_daily_digest_date": "2027-01-01",
   "daily_digests": [
+    {
+      "date_id": "2027-01-01",
+      "week_id": "2027-01-01",
+      "title": "Optical Interconnect Daily | Previous Day Summary",
+      "zh_title": "前一日光通訊新聞摘要",
+      "date_range": "2027/01/01 (五)",
+      "start_date": "2027-01-01",
+      "end_date": "2027-01-01",
+      "status": "daily_finalized",
+      "scheduled_slot": "08:00",
+      "generated_at": "2027-01-02 11:40:42",
+      "highlight_count": 10,
+      "max_highlights": 10,
+      "total_news_count": 12,
+      "sections": [
+        {
+          "id": "end_customer",
+          "name": "終端客戶",
+          "subtitle": "雷射供應與AI雲端需求",
+          "icon": "server",
+          "total_count": 0,
+          "highlights": [],
+          "all_items": []
+        },
+        {
+          "id": "active",
+          "name": "主動元件",
+          "subtitle": "高功率光源與VCSEL",
+          "icon": "chip",
+          "total_count": 5,
+          "highlights": [
+            {
+              "id": "opt_b523852e2793",
+              "title": "Lumentum 財報炸裂、供需缺口持續擴大——台股光通訊三劍客，你抓到幾檔？｜豐雲學堂2026 年 12 月",
+              "bullet": "Lumentum財報亮眼帶動需求，台股光通訊供應鏈受惠分析",
+              "snippet": "Lumentum 財報炸裂、供需缺口持續擴大——台股光通訊三劍客，你抓到幾檔？｜豐雲學堂2026 年 12 月 永豐金證券",
+              "link": "https://news.google.com/rss/articles/CBMi0ANBVV95cUxNVGtEYWk5ZWYxX2dNdzVnT1dmNjllZ3M4V1ppNUVtWUp6WGhBcjlXWm9mU1pmUDByU3BCSS1wQkxlLVBoQTNxZ0RYOTR1N0NHRDEzUEptN3lvZnFRdnVDeWlpQ2NuMEdkUHpoWFlidlBoTV9LYXRBSUxCUjdIOTdkVWRXS1d6WEdCbGtOd0Fkdm1FXzVGU0hNckVCb1dTZ2ZEV3BkNHhwUHFEUk02MFRLMl9zSXlRQjJ4WkhWTm5KWUZiMTIyUTVsMHNzMkV4M0gwQjJoY3BBYzRSeHpCbW9FQ0ZXZk5pWlg3OUVyQ0tVWVg1elp5WU9qdnNoSVBnaG9ReVFPTlYtNjRTTURjdFdjSlhRblFzLW1BVHFzeXBxZFJNNm1xWlhtUVZUS3NtcXBsRFdxMVo2aXB2X1NmUWlybVBkWnVOMzdVSnJrLVUtVnFISDRCNGVyeld4eWplQ25xcWczY3hPOEJyRTJuTFhpUm1Fa21XbU11bzFRN1piOU8xT2szWnB6RERoZmp1dTVmd3FnTnpxRTZTbDhtckpodERhbUp3V0ZJLVJGUElveEdFRW11VS12b1IyRC1RRnJ3UTB4LWNYcjdQQVJVdGp6Mw?oc=5",
+              "source": "永豐金證券",
+              "lang": "zh-TW",
+              "category": "active",
+              "category_name": "主動元件",
+              "published_at": "2027-01-01 00:15:12",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-01 01:29:05",
+              "entities": [
+                "Lumentum"
+              ],
+              "tickers": [
+                "LITE (US)"
+              ],
+              "tech_tags": [],
+              "metrics": [
+                "2026 年"
+              ],
+              "relevance": 6,
+              "brief": "📌 內容重點：本文為券商針對Lumentum財報後的產業觀察，指出光通訊市場供需缺口持續擴大，核心在於AI資料中心對高階光元件需求強勁。文章屬財報法說後的市場分析，強調Lumentum作為上游關鍵供應商的獲利表現，反映了整體光通訊產業的景氣循環向上。\n\n🔍 產業鏈影響：Lumentum的供需緊張直接影響下游光模組廠的備料進度，對台系光通訊供應鏈而言，意味著上游關鍵零組件的議價權與交期將成為影響營收的關鍵變數。\n\n⭐ 閱讀建議：值得看。適合想了解上游元件大廠動態如何傳導至台股供應鏈，並評估後續訂單能見度的投資人。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_eefc6bb050dd",
+              "title": "LITE, COHR, AAOI, POET Rise Overnight After Lumentum CEO Says Optical Parts Are ‘Completely Sold Out’ Through Early 2029",
+              "bullet": "Lumentum執行長示警光通訊零件缺貨至2029年，引發美股供應鏈大漲",
+              "snippet": "LITE, COHR, AAOI, POET Rise Overnight After Lumentum CEO Says Optical Parts Are ‘Completely Sold Out’ Through Early 2029 Stocktwits",
+              "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOWERiSVNGRjA3ZV90ekFHUlQyS3RYeTdQbmk4YnYwV2xZTGIwNjh2YVBGMlg5SjJDOEg2Z1lLZHhkQ05VaGZVQ2JLWDJILVA1LUtjaGR4OWQtem1XbDVFMUV2RE1zRGhvZC05dmdNcDVuN2JqbkhiMlotaFBaeG83ZXlnZk5KeFdqSUZrUm9uQnJ5N054cnMza3AzbGViLUp5T0FjTzBHR1Nic3BVcU5INjAyM3BaZWY0RnpRYWFZRjItaFpGa1N4T3cxOENVeUVPTjFLcjVyTHd0UVdtcC1VdGlLbHpJZGxIeVJoWE91M2dXMzlrQzBLUC1wczB3c3RCRUpPSnlzVDk5WVU?oc=5",
+              "source": "Stocktwits",
+              "lang": "en-US",
+              "category": "active",
+              "category_name": "主動元件",
+              "published_at": "2027-01-01 09:26:41",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-01 19:45:38",
+              "entities": [
+                "Lumentum",
+                "Coherent",
+                "AAOI"
+              ],
+              "tickers": [
+                "LITE (US)",
+                "COHR (US)",
+                "AAOI (US)"
+              ],
+              "tech_tags": [],
+              "metrics": [
+                "2029"
+              ],
+              "relevance": 6,
+              "brief": "📌 內容重點：本篇為社群觀點與市場動態，引述Lumentum執行長公開談話，指出光通訊關鍵零件產能已全數售罄至2029年初。此消息引發市場對供應鏈長期短缺的擔憂，帶動Lumentum、Coherent及AAOI等相關個股盤後走強。\n\n🔍 產業鏈影響：此長週期缺貨預警證實了AI基礎設施擴張對上游元件的剛性需求，將加速光通訊產業鏈的資本支出與產能擴張，特別是針對高階雷射與光引擎的產能爭奪。\n\n⭐ 閱讀建議：【必看】此為產業供需轉折的關鍵訊號，點閱可確認該言論對各家廠商的具體影響範圍，是判斷未來兩年光通訊產業景氣循環的重要依據。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_c4b03c5ddd68",
+              "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
+              "bullet": "大陸光通訊模組調漲10%至30%，華星光與眾達等台廠營運受惠看漲",
+              "snippet": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉 經濟日報",
+              "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
+              "source": "經濟日報",
+              "lang": "zh-TW",
+              "category": "active",
+              "category_name": "主動元件",
+              "published_at": "2027-01-01 11:00:00",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-02 04:58:57",
+              "entities": [
+                "華星光",
+                "眾達-KY"
+              ],
+              "tickers": [
+                "4979.TW",
+                "4977.TW"
+              ],
+              "tech_tags": [],
+              "metrics": [],
+              "relevance": 9,
+              "brief": "📌 內容重點：本則報導出自《經濟日報》，指出受惠於 AI 資料中心需求爆發，大陸光通訊模組市場出現供不應求，報價全面調漲 10% 至 30%。文中點名華星光、眾達-KY 等台系供應鏈，因具備技術領先與產能調度優勢，有望承接轉單或同步受惠於產業漲價循環。這屬於典型的產業景氣循環實訊，反映出 400G 與 800G 高階模組在市場上的稀缺性。\n🔍 產業鏈影響：此動態顯示 AI 算力基礎設施對光互連的需求已從量變轉為質變，直接推升上游 EML 雷射晶片與中游光模組的議價權。對於台廠而言，這不僅是營收增長的機會，更代表在 800G 甚至 1.6T 世代的競爭格局中，具備穩定供貨能力的廠商將獲得更高毛利，並加速 CPO 封裝技術的研發投入。\n⭐ 閱讀建議：【值得看】點進原文可確認漲價的具體產品線與台廠受惠程度。雖然漲價幅度可能因客戶合約而異，但此訊息是判斷光通訊族群短期營收動能的重要指標。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_6cdb7849008b",
+              "title": "Coherent Is Betting $601 Million on a Chinese Supplier for Its AI Lasers",
+              "bullet": "Coherent 斥資 6 億美元投資中國供應商，強化 AI 雷射晶片產能佈局。",
+              "snippet": "Coherent Is Betting $601 Million on a Chinese Supplier for Its AI Lasers Yahoo Finance",
+              "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQXdpdlhpSmcyTmhKclJfTFlXN1NfemszTkxGVEc1aTNzWXhDblBnbzVRQzhuR0xFNm9KdjUzQ2R6TmxWRThBQ0lOS2FBXzZ6c0NaOTI5dFhtc1lEbDNiOE9LVWstVHhzb05FR1NSQlkzSUdZcnFCeDB5alVyWHAtcHdtcERtMzZRSHFuS2RqdjVmUklXOF9BdzVaY1lmTE5qTHc?oc=5",
+              "source": "Yahoo Finance",
+              "lang": "en-US",
+              "category": "active",
+              "category_name": "主動元件",
+              "published_at": "2027-01-01 23:18:43",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-02 01:41:30",
+              "entities": [
+                "Coherent"
+              ],
+              "tickers": [
+                "COHR (US)"
+              ],
+              "tech_tags": [],
+              "metrics": [
+                "$601 M"
+              ],
+              "relevance": 3,
+              "brief": "📌 內容重點：光通訊龍頭 Coherent 宣佈將投入 6.01 億美元於一家中國供應商，旨在確保 AI 資料中心所需的高功率雷射晶片供應穩定。此消息屬於外電實訊，揭示了即便在美中科技戰背景下，一線大廠為維持 800G 以上光模組的產能與成本競爭力，仍必須與中國供應鏈深度綁定。\n🔍 產業鏈影響：此舉將直接影響 InP（磷化銦）雷射晶片與 EML 的全球供應格局，顯示中國在光通訊上游元件的製造規模優勢短期難以取代。對台廠而言，需關注 Coherent 委外代工比例的變動，以及對聯亞、穩懋等磊晶廠的潛在轉單或競爭壓力。\n⭐ 閱讀建議：【值得看】點進原文可確認該中國供應商的具體身份或投資細節，這對於判斷未來兩年全球 AI 光模組的成本結構與供應鏈韌性至關重要。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            }
+          ],
+          "all_items": [
+            {
+              "id": "opt_b523852e2793",
+              "title": "Lumentum 財報炸裂、供需缺口持續擴大——台股光通訊三劍客，你抓到幾檔？｜豐雲學堂2026 年 12 月",
+              "bullet": "Lumentum財報亮眼帶動需求，台股光通訊供應鏈受惠分析",
+              "snippet": "Lumentum 財報炸裂、供需缺口持續擴大——台股光通訊三劍客，你抓到幾檔？｜豐雲學堂2026 年 12 月 永豐金證券",
+              "link": "https://news.google.com/rss/articles/CBMi0ANBVV95cUxNVGtEYWk5ZWYxX2dNdzVnT1dmNjllZ3M4V1ppNUVtWUp6WGhBcjlXWm9mU1pmUDByU3BCSS1wQkxlLVBoQTNxZ0RYOTR1N0NHRDEzUEptN3lvZnFRdnVDeWlpQ2NuMEdkUHpoWFlidlBoTV9LYXRBSUxCUjdIOTdkVWRXS1d6WEdCbGtOd0Fkdm1FXzVGU0hNckVCb1dTZ2ZEV3BkNHhwUHFEUk02MFRLMl9zSXlRQjJ4WkhWTm5KWUZiMTIyUTVsMHNzMkV4M0gwQjJoY3BBYzRSeHpCbW9FQ0ZXZk5pWlg3OUVyQ0tVWVg1elp5WU9qdnNoSVBnaG9ReVFPTlYtNjRTTURjdFdjSlhRblFzLW1BVHFzeXBxZFJNNm1xWlhtUVZUS3NtcXBsRFdxMVo2aXB2X1NmUWlybVBkWnVOMzdVSnJrLVUtVnFISDRCNGVyeld4eWplQ25xcWczY3hPOEJyRTJuTFhpUm1Fa21XbU11bzFRN1piOU8xT2szWnB6RERoZmp1dTVmd3FnTnpxRTZTbDhtckpodERhbUp3V0ZJLVJGUElveEdFRW11VS12b1IyRC1RRnJ3UTB4LWNYcjdQQVJVdGp6Mw?oc=5",
+              "source": "永豐金證券",
+              "lang": "zh-TW",
+              "category": "active",
+              "category_name": "主動元件",
+              "published_at": "2027-01-01 00:15:12",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-01 01:29:05",
+              "entities": [
+                "Lumentum"
+              ],
+              "tickers": [
+                "LITE (US)"
+              ],
+              "tech_tags": [],
+              "metrics": [
+                "2026 年"
+              ],
+              "relevance": 6,
+              "brief": "📌 內容重點：本文為券商針對Lumentum財報後的產業觀察，指出光通訊市場供需缺口持續擴大，核心在於AI資料中心對高階光元件需求強勁。文章屬財報法說後的市場分析，強調Lumentum作為上游關鍵供應商的獲利表現，反映了整體光通訊產業的景氣循環向上。\n\n🔍 產業鏈影響：Lumentum的供需緊張直接影響下游光模組廠的備料進度，對台系光通訊供應鏈而言，意味著上游關鍵零組件的議價權與交期將成為影響營收的關鍵變數。\n\n⭐ 閱讀建議：值得看。適合想了解上游元件大廠動態如何傳導至台股供應鏈，並評估後續訂單能見度的投資人。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_eefc6bb050dd",
+              "title": "LITE, COHR, AAOI, POET Rise Overnight After Lumentum CEO Says Optical Parts Are ‘Completely Sold Out’ Through Early 2029",
+              "bullet": "Lumentum執行長示警光通訊零件缺貨至2029年，引發美股供應鏈大漲",
+              "snippet": "LITE, COHR, AAOI, POET Rise Overnight After Lumentum CEO Says Optical Parts Are ‘Completely Sold Out’ Through Early 2029 Stocktwits",
+              "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOWERiSVNGRjA3ZV90ekFHUlQyS3RYeTdQbmk4YnYwV2xZTGIwNjh2YVBGMlg5SjJDOEg2Z1lLZHhkQ05VaGZVQ2JLWDJILVA1LUtjaGR4OWQtem1XbDVFMUV2RE1zRGhvZC05dmdNcDVuN2JqbkhiMlotaFBaeG83ZXlnZk5KeFdqSUZrUm9uQnJ5N054cnMza3AzbGViLUp5T0FjTzBHR1Nic3BVcU5INjAyM3BaZWY0RnpRYWFZRjItaFpGa1N4T3cxOENVeUVPTjFLcjVyTHd0UVdtcC1VdGlLbHpJZGxIeVJoWE91M2dXMzlrQzBLUC1wczB3c3RCRUpPSnlzVDk5WVU?oc=5",
+              "source": "Stocktwits",
+              "lang": "en-US",
+              "category": "active",
+              "category_name": "主動元件",
+              "published_at": "2027-01-01 09:26:41",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-01 19:45:38",
+              "entities": [
+                "Lumentum",
+                "Coherent",
+                "AAOI"
+              ],
+              "tickers": [
+                "LITE (US)",
+                "COHR (US)",
+                "AAOI (US)"
+              ],
+              "tech_tags": [],
+              "metrics": [
+                "2029"
+              ],
+              "relevance": 6,
+              "brief": "📌 內容重點：本篇為社群觀點與市場動態，引述Lumentum執行長公開談話，指出光通訊關鍵零件產能已全數售罄至2029年初。此消息引發市場對供應鏈長期短缺的擔憂，帶動Lumentum、Coherent及AAOI等相關個股盤後走強。\n\n🔍 產業鏈影響：此長週期缺貨預警證實了AI基礎設施擴張對上游元件的剛性需求，將加速光通訊產業鏈的資本支出與產能擴張，特別是針對高階雷射與光引擎的產能爭奪。\n\n⭐ 閱讀建議：【必看】此為產業供需轉折的關鍵訊號，點閱可確認該言論對各家廠商的具體影響範圍，是判斷未來兩年光通訊產業景氣循環的重要依據。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_c4b03c5ddd68",
+              "title": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉",
+              "bullet": "大陸光通訊模組調漲10%至30%，華星光與眾達等台廠營運受惠看漲",
+              "snippet": "大陸光通訊模組漲價 上漲10％至30％ 華星光、眾達等營運可望熱轉 經濟日報",
+              "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PQkVRa0EzQ0htYVdHd2p4Qkw5RjBUMkliOE1jMkxrMmd6ZXBTS0JFdTdZYXFYWTNmazQ2U1NQTVBHV0ozWUZ5ZFJIUENDZGNkQjdsd0ZfVUVIUdIBX0FVX3lxTE9NVXRJdW5EckZYNWpnNnNDdlFXbG9XZzlEektQZTFQOVlhRDN5QVo3bzFiZDR4bUpFRFNCdlBGY3lKSHd5VkNJdUtFUE1UUXNHWHpUWlhGbkdya3gwZG9v?oc=5",
+              "source": "經濟日報",
+              "lang": "zh-TW",
+              "category": "active",
+              "category_name": "主動元件",
+              "published_at": "2027-01-01 11:00:00",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-02 04:58:57",
+              "entities": [
+                "華星光",
+                "眾達-KY"
+              ],
+              "tickers": [
+                "4979.TW",
+                "4977.TW"
+              ],
+              "tech_tags": [],
+              "metrics": [],
+              "relevance": 9,
+              "brief": "📌 內容重點：本則報導出自《經濟日報》，指出受惠於 AI 資料中心需求爆發，大陸光通訊模組市場出現供不應求，報價全面調漲 10% 至 30%。文中點名華星光、眾達-KY 等台系供應鏈，因具備技術領先與產能調度優勢，有望承接轉單或同步受惠於產業漲價循環。這屬於典型的產業景氣循環實訊，反映出 400G 與 800G 高階模組在市場上的稀缺性。\n🔍 產業鏈影響：此動態顯示 AI 算力基礎設施對光互連的需求已從量變轉為質變，直接推升上游 EML 雷射晶片與中游光模組的議價權。對於台廠而言，這不僅是營收增長的機會，更代表在 800G 甚至 1.6T 世代的競爭格局中，具備穩定供貨能力的廠商將獲得更高毛利，並加速 CPO 封裝技術的研發投入。\n⭐ 閱讀建議：【值得看】點進原文可確認漲價的具體產品線與台廠受惠程度。雖然漲價幅度可能因客戶合約而異，但此訊息是判斷光通訊族群短期營收動能的重要指標。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_6cdb7849008b",
+              "title": "Coherent Is Betting $601 Million on a Chinese Supplier for Its AI Lasers",
+              "bullet": "Coherent 斥資 6 億美元投資中國供應商，強化 AI 雷射晶片產能佈局。",
+              "snippet": "Coherent Is Betting $601 Million on a Chinese Supplier for Its AI Lasers Yahoo Finance",
+              "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQXdpdlhpSmcyTmhKclJfTFlXN1NfemszTkxGVEc1aTNzWXhDblBnbzVRQzhuR0xFNm9KdjUzQ2R6TmxWRThBQ0lOS2FBXzZ6c0NaOTI5dFhtc1lEbDNiOE9LVWstVHhzb05FR1NSQlkzSUdZcnFCeDB5alVyWHAtcHdtcERtMzZRSHFuS2RqdjVmUklXOF9BdzVaY1lmTE5qTHc?oc=5",
+              "source": "Yahoo Finance",
+              "lang": "en-US",
+              "category": "active",
+              "category_name": "主動元件",
+              "published_at": "2027-01-01 23:18:43",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-02 01:41:30",
+              "entities": [
+                "Coherent"
+              ],
+              "tickers": [
+                "COHR (US)"
+              ],
+              "tech_tags": [],
+              "metrics": [
+                "$601 M"
+              ],
+              "relevance": 3,
+              "brief": "📌 內容重點：光通訊龍頭 Coherent 宣佈將投入 6.01 億美元於一家中國供應商，旨在確保 AI 資料中心所需的高功率雷射晶片供應穩定。此消息屬於外電實訊，揭示了即便在美中科技戰背景下，一線大廠為維持 800G 以上光模組的產能與成本競爭力，仍必須與中國供應鏈深度綁定。\n🔍 產業鏈影響：此舉將直接影響 InP（磷化銦）雷射晶片與 EML 的全球供應格局，顯示中國在光通訊上游元件的製造規模優勢短期難以取代。對台廠而言，需關注 Coherent 委外代工比例的變動，以及對聯亞、穩懋等磊晶廠的潛在轉單或競爭壓力。\n⭐ 閱讀建議：【值得看】點進原文可確認該中國供應商的具體身份或投資細節，這對於判斷未來兩年全球 AI 光模組的成本結構與供應鏈韌性至關重要。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_5caa2c9641bc",
+              "title": "Lumentum Holdings Inc. Common Stock (LITE) Stock Price and Data",
+              "bullet": "Lumentum (LITE) 美股即時行情與財務數據更新，反映光通訊元件市場估值",
+              "snippet": "Lumentum Holdings Inc. Common Stock (LITE) Stock Price and Data Business Insider",
+              "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5FOGNRUE5wLUg2ZFpRQ3VUQlpzV0VhUUJkeXRJdnVjN2pFY09lb2dlZnFKN3dmLUx5VkdxYVJtS0x1dWxpR2RBSmxkWGxzQTJrU3pvWVlRczN4a25Xb01lUmkxRXNHUTV4?oc=5",
+              "source": "Business Insider",
+              "lang": "en-US",
+              "category": "active",
+              "category_name": "主動元件",
+              "published_at": "2027-01-01 05:15:01",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-02 04:58:57",
+              "entities": [
+                "Lumentum"
+              ],
+              "tickers": [
+                "LITE (US)"
+              ],
+              "tech_tags": [],
+              "metrics": [],
+              "relevance": 3,
+              "brief": "📌 內容重點：本連結導向 Business Insider 的 Lumentum (LITE) 股票行情頁面，提供即時股價、成交量、市值及基礎財務指標。Lumentum 作為全球領先的磷化銦 (InP) 與垂直共振腔面射型雷射 (VCSEL) 供應商，其股價波動直接反映市場對 AI 資料中心與電信基礎設施支出的預期。此為純粹的美股估值數據頁面，缺乏深度的產業分析或技術評論。\n🔍 產業鏈影響：Lumentum 的市場表現是觀察 CW Laser 與高階光通訊元件需求的風向球。其在 800G 模組所需的雷射晶片供應中佔有核心地位，股價走勢往往領先於台系代工廠如穩懋或光環的表現，對於判斷全球光通訊上游供應鏈的景氣熱度具有參考價值。\n⭐ 閱讀建議：【略過】除非您需要即時查詢美股報價或基礎財務比率，否則此頁面並無提供關於矽光子或 CPO 技術進展的實質新聞內容或分析觀點。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            }
+          ]
+        },
+        {
+          "id": "passive",
+          "name": "被動元件",
+          "subtitle": "FAU 與高精度光學件",
+          "icon": "fiber",
+          "total_count": 1,
+          "highlights": [
+            {
+              "id": "opt_86639ea07688",
+              "title": "Is Corning (GLW) Undervalued As AI Data Center Deals Lift Its Growth Story?",
+              "bullet": "康寧受惠AI資料中心光纖需求，市場評估其成長潛力",
+              "snippet": "Is Corning (GLW) Undervalued As AI Data Center Deals Lift Its Growth Story? Yahoo Finance",
+              "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTjZxelJhUTVxSkZfZFFQOTJ3WW5hc1pNOVZMdVhUbUtVRElheXpEb1JCS3E4dWN2WXdBVThwZlJyNE05emRBalNOTnFXclVYLUxiN2YwNTBkMFhnMnh2VzJ6YkdOUThJNGFPMHFqc1JRMzRGRk5KZkdHU011LUZpSEZ3V1VqaC15S29uVlFRWENvM2RiUnJPYkN1cHk?oc=5",
+              "source": "Yahoo Finance",
+              "lang": "en-US",
+              "category": "passive",
+              "category_name": "被動元件",
+              "published_at": "2027-01-01 07:13:31",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-01 11:58:29",
+              "entities": [
+                "Corning 康寧"
+              ],
+              "tickers": [
+                "GLW (US)"
+              ],
+              "tech_tags": [],
+              "metrics": [],
+              "relevance": 3,
+              "brief": "📌 內容重點：本文探討康寧（Corning）在AI資料中心擴建潮下的估值與成長前景，分析其光纖與連接解決方案如何受惠於雲端巨頭的基礎設施升級，屬美股估值評論類新聞。\n\n🔍 產業鏈影響：康寧作為光纖基礎設施龍頭，其產能擴張直接影響全球資料中心光互連的佈建速度，對上游光模組與下游系統整合商的供應鏈穩定性至關重要。\n\n⭐ 閱讀建議：參考。內容多為市場分析師對股價與基本面的觀點，若對康寧的財務模型與長期AI佈局感興趣可點閱，否則資訊較為常見。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            }
+          ],
+          "all_items": [
+            {
+              "id": "opt_86639ea07688",
+              "title": "Is Corning (GLW) Undervalued As AI Data Center Deals Lift Its Growth Story?",
+              "bullet": "康寧受惠AI資料中心光纖需求，市場評估其成長潛力",
+              "snippet": "Is Corning (GLW) Undervalued As AI Data Center Deals Lift Its Growth Story? Yahoo Finance",
+              "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTjZxelJhUTVxSkZfZFFQOTJ3WW5hc1pNOVZMdVhUbUtVRElheXpEb1JCS3E4dWN2WXdBVThwZlJyNE05emRBalNOTnFXclVYLUxiN2YwNTBkMFhnMnh2VzJ6YkdOUThJNGFPMHFqc1JRMzRGRk5KZkdHU011LUZpSEZ3V1VqaC15S29uVlFRWENvM2RiUnJPYkN1cHk?oc=5",
+              "source": "Yahoo Finance",
+              "lang": "en-US",
+              "category": "passive",
+              "category_name": "被動元件",
+              "published_at": "2027-01-01 07:13:31",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-01 11:58:29",
+              "entities": [
+                "Corning 康寧"
+              ],
+              "tickers": [
+                "GLW (US)"
+              ],
+              "tech_tags": [],
+              "metrics": [],
+              "relevance": 3,
+              "brief": "📌 內容重點：本文探討康寧（Corning）在AI資料中心擴建潮下的估值與成長前景，分析其光纖與連接解決方案如何受惠於雲端巨頭的基礎設施升級，屬美股估值評論類新聞。\n\n🔍 產業鏈影響：康寧作為光纖基礎設施龍頭，其產能擴張直接影響全球資料中心光互連的佈建速度，對上游光模組與下游系統整合商的供應鏈穩定性至關重要。\n\n⭐ 閱讀建議：參考。內容多為市場分析師對股價與基本面的觀點，若對康寧的財務模型與長期AI佈局感興趣可點閱，否則資訊較為常見。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            }
+          ]
+        },
+        {
+          "id": "module",
+          "name": "光引擎與光模組",
+          "subtitle": "3.2T / 6.4T 進展",
+          "icon": "module",
+          "total_count": 6,
+          "highlights": [
+            {
+              "id": "opt_2ba517ceff3e",
+              "title": "〈熱門股〉匯鑽科把握AI需求加速擴充泰.越新產能 股價周漲19.13%",
+              "bullet": "匯鑽科轉型AI散熱與CPO模組，泰國新廠預計2027年投產",
+              "snippet": "匯鑽科布局AI液冷散熱、CPO光通訊模組與Nearline HDD，泰國廠二期預計2027年開出新產能。 ASIC水冷板鍍鎳、鍍金已獲散熱廠認證，可隨時依客戶通知量產；3C產品占比將由75%降至20%。\nAI 的建置加速對矽光子傳輸及水冷散熱的大量需求，金屬表面處理廠匯鑽科 (8431-TW) 積極布局海外新產能且進行技術升級即將展現成果，營運量能將擴大且目前占比高達 75% 的 3C 產品可能降至 20%，匯鑽科股價本周上漲19.13%並站上短期均線，收在52.3元。 匯鑽科泰國廠二期建廠預計在 2027 年正式開出新產能加入。同時，在泰、越新新產能的持續加入，且產品趨勢迎合市場目前 AI、AI 散熱的龐大的走揚需求，匯鑽科對營運前景看旺。匯鑽科主要的積極轉型，在於跨入 AI 液冷散熱、新世代 CPO 光通訊模組及 AI 資料中心專用高容量硬碟（Nearline HDD）等前瞻性產業布局，以深厚技術底蘊打造多元高毛利產品組合。 匯鑽科ASIC水冷板鍍鎳、鍍金業務上，已取得散熱廠認證，目前已準備好隨時依客戶通知大量產。 匯鑽在本周量能增溫，且股價向上，股價本周上漲19.13%，突破整理區並站上短期均線，收在52.3元，短線股價支撐在5日線49.3元。",
+              "link": "https://news.cnyes.com/news/id/6711082",
+              "source": "鉅亨網",
+              "lang": "zh-TW",
+              "category": "module",
+              "category_name": "光引擎與光模組",
+              "published_at": "2027-01-01 11:17:25",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-01 11:58:30",
+              "entities": [],
+              "tickers": [],
+              "tech_tags": [
+                "CPO",
+                "SiPh/PIC"
+              ],
+              "metrics": [
+                "2027年",
+                "2027 年",
+                "19.13%",
+                "75%",
+                "20%"
+              ],
+              "relevance": 6,
+              "brief": "📌 內容重點：金屬表面處理廠匯鑽科積極轉型，將業務重心由3C產品轉向AI液冷散熱、CPO光通訊模組及高容量硬碟。目前ASIC水冷板鍍鎳、鍍金技術已獲散熱廠認證，隨時可量產，泰國二期新廠預計2027年開出產能，屬財報法說與營運展望類新聞。\n\n🔍 產業鏈影響：匯鑽科切入AI散熱與CPO供應鏈，若能順利量產，將強化台廠在AI資料中心基礎設施的關鍵零組件供應能力，對應下游伺服器與光模組散熱需求。\n\n⭐ 閱讀建議：參考。文中主要為公司營運轉型規劃與股價走勢分析，缺乏具體訂單金額與客戶名稱，建議關注後續產能開出後的實際營收貢獻。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_2940f08dc9e6",
+              "title": "机构：光通信零部件全面紧缺 1.6T光模块成本飙升、新规格酝酿调价",
+              "bullet": "光通訊零部件全面緊缺，1.6T光模組成本飆升醞釀漲價",
+              "snippet": "机构：光通信零部件全面紧缺 1.6T光模块成本飙升、新规格酝酿调价 东方财富",
+              "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA0aFRmX0pMT0t3bkh5d1Y3enNHR3dVdDBwb1JuY1A3NW1yaDdVR1RCeENfLXJMR2E3NGxZWjRXWDRCTlpLUzlpZWlxQXQxRGs0eHhEYy1ISmRKZ2RHTEkyU0FXQ0ZOQQ?oc=5",
+              "source": "东方财富",
+              "lang": "zh-CN",
+              "category": "module",
+              "category_name": "光引擎與光模組",
+              "published_at": "2027-01-01 01:34:20",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-01 11:58:29",
+              "entities": [],
+              "tickers": [],
+              "tech_tags": [
+                "1.6T"
+              ],
+              "metrics": [],
+              "relevance": 6,
+              "brief": "📌 內容重點：受限於關鍵零部件供應緊缺，1.6T光模組生產成本顯著上升，市場傳出供應商正醞釀調漲售價，屬產業動態與供應鏈實訊類新聞。\n\n🔍 產業鏈影響：1.6T規格為下一代AI資料中心核心，零部件短缺將導致光模組交期延長，進一步推升AI基礎設施建置成本，對台系光通訊代工廠而言，議價能力將成為獲利關鍵。\n\n⭐ 閱讀建議：必看。此為產業供需轉折的關鍵訊號，直接影響後續光模組廠的毛利率表現與市場競爭格局，建議深入了解漲價幅度與受影響的零部件類別。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_4b6f6e49a6a8",
+              "title": "Co-Packaged Optics Is a Materials Problem | Features | Jan 2027",
+              "bullet": "CPO 封裝面臨材料科學挑戰，散熱與光纖耦合效率成商用化關鍵瓶頸。",
+              "snippet": "Co-Packaged Optics Is a Materials Problem | Features | Jan 2027 Photonics Spectra",
+              "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZDl4VHJ3SjRZeVZMSGJoaG9DQ1FaMXMxZGhJUDk1TnBPaEhBUjc3VVFVMlYzckliOXJtQjQ5NVpKb2RUYVNmdXZWTjhjcE5BbWh3RzNGa2U5Y0dIYXk0QUM5ZDdQR0g3d0JuQ1VEeFhlc3hTLWF6YlRUekpJM3ZhbmYxSjFvdFdyZGQzMUZuQQ?oc=5",
+              "source": "Photonics Spectra",
+              "lang": "en-US",
+              "category": "module",
+              "category_name": "光引擎與光模組",
+              "published_at": "2027-01-01 20:33:06",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-02 01:41:30",
+              "entities": [],
+              "tickers": [],
+              "tech_tags": [
+                "CPO"
+              ],
+              "metrics": [
+                "2027"
+              ],
+              "relevance": 4,
+              "brief": "📌 內容重點：這是一篇來自 Photonics Spectra 的技術專文，深入探討共同封裝光學（CPO）在邁向 3.2T 以上頻寬時所遭遇的材料瓶頸。文章指出，傳統有機基板與環氧樹脂在面對高溫高壓環境時的熱膨脹係數不匹配，會導致光纖耦合損耗增加，必須開發新型低損耗聚合物與陶瓷基板。\n🔍 產業鏈影響：這項動態將推動 FAU（光纖陣列單元）與玻璃基板（Glass Core Substrate）的技術革新，並影響台積電與日月光在先進封裝領域的材料選擇。CPO 的普及速度將取決於材料端能否解決長期可靠性與光損耗問題，而非僅是電路設計。\n⭐ 閱讀建議：【必看】技術含金量極高，適合需要理解 CPO 實務落地難點的讀者，點進去能看到關於熱管理與光學對準材料的具體物理參數分析。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_2cd9a4f0f696",
+              "title": "TrendForce says component shortages are driving up 1.6T optical transceiver costs",
+              "bullet": "集邦科技：零組件短缺推升1.6T光模組成本，醞釀漲價",
+              "snippet": "TrendForce says component shortages are driving up 1.6T optical transceiver costs Crypto Briefing",
+              "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYVo4MVEwaTZuMXBsYVo0VUp2U2hhSml1QlpEdjlPdmNuZjR4TnVXamFyNGZzRWc0Z1dfTFBjRnAxYUhka24tZWk0VEUySGFNcEV3a2NycU5JZ21odmlzRTM3OHZET3NnbGM1ZzhvMTZLMUlsT00tTThyS05XVDQtSld6NDdOY3dLUHRkYkN3?oc=5",
+              "source": "Crypto Briefing",
+              "lang": "en-US",
+              "category": "module",
+              "category_name": "光引擎與光模組",
+              "published_at": "2027-01-01 00:08:03",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-01 01:29:05",
+              "entities": [
+                "TrendForce 集邦"
+              ],
+              "tickers": [
+                "Research"
+              ],
+              "tech_tags": [
+                "1.6T"
+              ],
+              "metrics": [],
+              "relevance": 6,
+              "brief": "📌 內容重點：TrendForce指出，由於光通訊關鍵零組件供應持續緊缺，導致1.6T光模組生產成本顯著攀升。此為產業研究報告，明確指出供應鏈瓶頸已從單純的產能問題轉向成本結構的壓力，並預告新一代產品將面臨調價壓力。\n\n🔍 產業鏈影響：1.6T規格的成本上揚將迫使終端資料中心客戶重新評估採購策略，這對具備成本轉嫁能力或技術領先的台系光模組廠而言，是毛利率保衛戰的關鍵時刻。\n\n⭐ 閱讀建議：必看。這是掌握1.6T產品週期與價格趨勢的核心報告，對於評估未來幾季光模組廠獲利空間極具參考價值。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_58fb091311ce",
+              "title": "How Silicon Photonics Helps Stop AI’s Heat and Water Crisis",
+              "bullet": "矽光子技術助力 AI 節能，透過降低功耗緩解資料中心散熱與水資源危機。",
+              "snippet": "How Silicon Photonics Helps Stop AI’s Heat and Water Crisis Howl.Link",
+              "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBzMnJ6cEw0V3BLUzkyWVIzQ2ZLOUJmMUh3aHMtU1hjbzFWRW5GWE9OQ3pkcWlGVTNVS1dB?oc=5",
+              "source": "Howl.Link",
+              "lang": "en-US",
+              "category": "module",
+              "category_name": "光引擎與光模組",
+              "published_at": "2027-01-01 13:13:45",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-02 01:41:30",
+              "entities": [],
+              "tickers": [],
+              "tech_tags": [
+                "SiPh/PIC"
+              ],
+              "metrics": [],
+              "relevance": 6,
+              "brief": "📌 內容重點：本篇為技術評論，探討矽光子（SiPh）技術如何透過降低功耗來緩解 AI 資料中心日益嚴重的散熱與水資源消耗危機。文章強調，相較於傳統可插拔模組，矽光子整合能顯著減少電光轉換過程中的熱能產生，進而降低資料中心對空調與冷卻水的依賴，符合 ESG 趨勢。\n🔍 產業鏈影響：這反映了綠色運算正成為推動矽光子技術商用化的隱形動力，將加速 1.6T 時代矽光子模組的滲透率。對於台積電的 COUPE 平台與相關 PIC 設計公司而言，節能需求將轉化為實質的訂單成長動能，並影響資料中心基礎設施的設計邏輯。\n⭐ 閱讀建議：【參考】內容偏向宏觀趨勢與環保論點，缺乏具體技術規格或廠商數據，若已熟悉矽光子低功耗優勢，可快速掃過即可。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            }
+          ],
+          "all_items": [
+            {
+              "id": "opt_2ba517ceff3e",
+              "title": "〈熱門股〉匯鑽科把握AI需求加速擴充泰.越新產能 股價周漲19.13%",
+              "bullet": "匯鑽科轉型AI散熱與CPO模組，泰國新廠預計2027年投產",
+              "snippet": "匯鑽科布局AI液冷散熱、CPO光通訊模組與Nearline HDD，泰國廠二期預計2027年開出新產能。 ASIC水冷板鍍鎳、鍍金已獲散熱廠認證，可隨時依客戶通知量產；3C產品占比將由75%降至20%。\nAI 的建置加速對矽光子傳輸及水冷散熱的大量需求，金屬表面處理廠匯鑽科 (8431-TW) 積極布局海外新產能且進行技術升級即將展現成果，營運量能將擴大且目前占比高達 75% 的 3C 產品可能降至 20%，匯鑽科股價本周上漲19.13%並站上短期均線，收在52.3元。 匯鑽科泰國廠二期建廠預計在 2027 年正式開出新產能加入。同時，在泰、越新新產能的持續加入，且產品趨勢迎合市場目前 AI、AI 散熱的龐大的走揚需求，匯鑽科對營運前景看旺。匯鑽科主要的積極轉型，在於跨入 AI 液冷散熱、新世代 CPO 光通訊模組及 AI 資料中心專用高容量硬碟（Nearline HDD）等前瞻性產業布局，以深厚技術底蘊打造多元高毛利產品組合。 匯鑽科ASIC水冷板鍍鎳、鍍金業務上，已取得散熱廠認證，目前已準備好隨時依客戶通知大量產。 匯鑽在本周量能增溫，且股價向上，股價本周上漲19.13%，突破整理區並站上短期均線，收在52.3元，短線股價支撐在5日線49.3元。",
+              "link": "https://news.cnyes.com/news/id/6711082",
+              "source": "鉅亨網",
+              "lang": "zh-TW",
+              "category": "module",
+              "category_name": "光引擎與光模組",
+              "published_at": "2027-01-01 11:17:25",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-01 11:58:30",
+              "entities": [],
+              "tickers": [],
+              "tech_tags": [
+                "CPO",
+                "SiPh/PIC"
+              ],
+              "metrics": [
+                "2027年",
+                "2027 年",
+                "19.13%",
+                "75%",
+                "20%"
+              ],
+              "relevance": 6,
+              "brief": "📌 內容重點：金屬表面處理廠匯鑽科積極轉型，將業務重心由3C產品轉向AI液冷散熱、CPO光通訊模組及高容量硬碟。目前ASIC水冷板鍍鎳、鍍金技術已獲散熱廠認證，隨時可量產，泰國二期新廠預計2027年開出產能，屬財報法說與營運展望類新聞。\n\n🔍 產業鏈影響：匯鑽科切入AI散熱與CPO供應鏈，若能順利量產，將強化台廠在AI資料中心基礎設施的關鍵零組件供應能力，對應下游伺服器與光模組散熱需求。\n\n⭐ 閱讀建議：參考。文中主要為公司營運轉型規劃與股價走勢分析，缺乏具體訂單金額與客戶名稱，建議關注後續產能開出後的實際營收貢獻。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_2940f08dc9e6",
+              "title": "机构：光通信零部件全面紧缺 1.6T光模块成本飙升、新规格酝酿调价",
+              "bullet": "光通訊零部件全面緊缺，1.6T光模組成本飆升醞釀漲價",
+              "snippet": "机构：光通信零部件全面紧缺 1.6T光模块成本飙升、新规格酝酿调价 东方财富",
+              "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA0aFRmX0pMT0t3bkh5d1Y3enNHR3dVdDBwb1JuY1A3NW1yaDdVR1RCeENfLXJMR2E3NGxZWjRXWDRCTlpLUzlpZWlxQXQxRGs0eHhEYy1ISmRKZ2RHTEkyU0FXQ0ZOQQ?oc=5",
+              "source": "东方财富",
+              "lang": "zh-CN",
+              "category": "module",
+              "category_name": "光引擎與光模組",
+              "published_at": "2027-01-01 01:34:20",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-01 11:58:29",
+              "entities": [],
+              "tickers": [],
+              "tech_tags": [
+                "1.6T"
+              ],
+              "metrics": [],
+              "relevance": 6,
+              "brief": "📌 內容重點：受限於關鍵零部件供應緊缺，1.6T光模組生產成本顯著上升，市場傳出供應商正醞釀調漲售價，屬產業動態與供應鏈實訊類新聞。\n\n🔍 產業鏈影響：1.6T規格為下一代AI資料中心核心，零部件短缺將導致光模組交期延長，進一步推升AI基礎設施建置成本，對台系光通訊代工廠而言，議價能力將成為獲利關鍵。\n\n⭐ 閱讀建議：必看。此為產業供需轉折的關鍵訊號，直接影響後續光模組廠的毛利率表現與市場競爭格局，建議深入了解漲價幅度與受影響的零部件類別。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_4b6f6e49a6a8",
+              "title": "Co-Packaged Optics Is a Materials Problem | Features | Jan 2027",
+              "bullet": "CPO 封裝面臨材料科學挑戰，散熱與光纖耦合效率成商用化關鍵瓶頸。",
+              "snippet": "Co-Packaged Optics Is a Materials Problem | Features | Jan 2027 Photonics Spectra",
+              "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZDl4VHJ3SjRZeVZMSGJoaG9DQ1FaMXMxZGhJUDk1TnBPaEhBUjc3VVFVMlYzckliOXJtQjQ5NVpKb2RUYVNmdXZWTjhjcE5BbWh3RzNGa2U5Y0dIYXk0QUM5ZDdQR0g3d0JuQ1VEeFhlc3hTLWF6YlRUekpJM3ZhbmYxSjFvdFdyZGQzMUZuQQ?oc=5",
+              "source": "Photonics Spectra",
+              "lang": "en-US",
+              "category": "module",
+              "category_name": "光引擎與光模組",
+              "published_at": "2027-01-01 20:33:06",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-02 01:41:30",
+              "entities": [],
+              "tickers": [],
+              "tech_tags": [
+                "CPO"
+              ],
+              "metrics": [
+                "2027"
+              ],
+              "relevance": 4,
+              "brief": "📌 內容重點：這是一篇來自 Photonics Spectra 的技術專文，深入探討共同封裝光學（CPO）在邁向 3.2T 以上頻寬時所遭遇的材料瓶頸。文章指出，傳統有機基板與環氧樹脂在面對高溫高壓環境時的熱膨脹係數不匹配，會導致光纖耦合損耗增加，必須開發新型低損耗聚合物與陶瓷基板。\n🔍 產業鏈影響：這項動態將推動 FAU（光纖陣列單元）與玻璃基板（Glass Core Substrate）的技術革新，並影響台積電與日月光在先進封裝領域的材料選擇。CPO 的普及速度將取決於材料端能否解決長期可靠性與光損耗問題，而非僅是電路設計。\n⭐ 閱讀建議：【必看】技術含金量極高，適合需要理解 CPO 實務落地難點的讀者，點進去能看到關於熱管理與光學對準材料的具體物理參數分析。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_2cd9a4f0f696",
+              "title": "TrendForce says component shortages are driving up 1.6T optical transceiver costs",
+              "bullet": "集邦科技：零組件短缺推升1.6T光模組成本，醞釀漲價",
+              "snippet": "TrendForce says component shortages are driving up 1.6T optical transceiver costs Crypto Briefing",
+              "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPYVo4MVEwaTZuMXBsYVo0VUp2U2hhSml1QlpEdjlPdmNuZjR4TnVXamFyNGZzRWc0Z1dfTFBjRnAxYUhka24tZWk0VEUySGFNcEV3a2NycU5JZ21odmlzRTM3OHZET3NnbGM1ZzhvMTZLMUlsT00tTThyS05XVDQtSld6NDdOY3dLUHRkYkN3?oc=5",
+              "source": "Crypto Briefing",
+              "lang": "en-US",
+              "category": "module",
+              "category_name": "光引擎與光模組",
+              "published_at": "2027-01-01 00:08:03",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-01 01:29:05",
+              "entities": [
+                "TrendForce 集邦"
+              ],
+              "tickers": [
+                "Research"
+              ],
+              "tech_tags": [
+                "1.6T"
+              ],
+              "metrics": [],
+              "relevance": 6,
+              "brief": "📌 內容重點：TrendForce指出，由於光通訊關鍵零組件供應持續緊缺，導致1.6T光模組生產成本顯著攀升。此為產業研究報告，明確指出供應鏈瓶頸已從單純的產能問題轉向成本結構的壓力，並預告新一代產品將面臨調價壓力。\n\n🔍 產業鏈影響：1.6T規格的成本上揚將迫使終端資料中心客戶重新評估採購策略，這對具備成本轉嫁能力或技術領先的台系光模組廠而言，是毛利率保衛戰的關鍵時刻。\n\n⭐ 閱讀建議：必看。這是掌握1.6T產品週期與價格趨勢的核心報告，對於評估未來幾季光模組廠獲利空間極具參考價值。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_58fb091311ce",
+              "title": "How Silicon Photonics Helps Stop AI’s Heat and Water Crisis",
+              "bullet": "矽光子技術助力 AI 節能，透過降低功耗緩解資料中心散熱與水資源危機。",
+              "snippet": "How Silicon Photonics Helps Stop AI’s Heat and Water Crisis Howl.Link",
+              "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBzMnJ6cEw0V3BLUzkyWVIzQ2ZLOUJmMUh3aHMtU1hjbzFWRW5GWE9OQ3pkcWlGVTNVS1dB?oc=5",
+              "source": "Howl.Link",
+              "lang": "en-US",
+              "category": "module",
+              "category_name": "光引擎與光模組",
+              "published_at": "2027-01-01 13:13:45",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-02 01:41:30",
+              "entities": [],
+              "tickers": [],
+              "tech_tags": [
+                "SiPh/PIC"
+              ],
+              "metrics": [],
+              "relevance": 6,
+              "brief": "📌 內容重點：本篇為技術評論，探討矽光子（SiPh）技術如何透過降低功耗來緩解 AI 資料中心日益嚴重的散熱與水資源消耗危機。文章強調，相較於傳統可插拔模組，矽光子整合能顯著減少電光轉換過程中的熱能產生，進而降低資料中心對空調與冷卻水的依賴，符合 ESG 趨勢。\n🔍 產業鏈影響：這反映了綠色運算正成為推動矽光子技術商用化的隱形動力，將加速 1.6T 時代矽光子模組的滲透率。對於台積電的 COUPE 平台與相關 PIC 設計公司而言，節能需求將轉化為實質的訂單成長動能，並影響資料中心基礎設施的設計邏輯。\n⭐ 閱讀建議：【參考】內容偏向宏觀趨勢與環保論點，缺乏具體技術規格或廠商數據，若已熟悉矽光子低功耗優勢，可快速掃過即可。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            },
+            {
+              "id": "opt_c872a780b130",
+              "title": "Opto shortages driving 1.6T transceiver prices higher",
+              "bullet": "1.6T光收發模組零組件缺貨加劇，推升市場終端價格持續走揚",
+              "snippet": "Opto shortages driving 1.6T transceiver prices higher Electronics Weekly",
+              "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9HYjk3aVd6bmh5UExSaFRxVG85NFRvaGQzcjA0VEx6ZkQ3WnY1TzJXMFFYVi1MbmU4QzRyaU9vcVdPcDhYdThvaEF2NXJnUUs5b1YxQnpn?oc=5",
+              "source": "Electronics Weekly",
+              "lang": "en-US",
+              "category": "module",
+              "category_name": "光引擎與光模組",
+              "published_at": "2027-01-01 14:18:09",
+              "published_date": "2027-01-01",
+              "collected_at": "2027-01-01 19:45:38",
+              "entities": [],
+              "tickers": [],
+              "tech_tags": [
+                "1.6T"
+              ],
+              "metrics": [],
+              "relevance": 3,
+              "brief": "📌 內容重點：本篇為外電實訊，報導指出受限於關鍵光電零組件供應瓶頸，1.6T光收發模組面臨嚴重的供需失衡，導致終端售價顯著攀升。隨著AI資料中心對高頻寬需求激增，供應鏈產能無法即時跟上，造成價格溢價效應。\n\n🔍 產業鏈影響：此現象反映了上游InP雷射晶片與光引擎封裝產能的極度緊繃，將直接推升台系光模組廠的營收單價，但同時也考驗供應鏈對關鍵零組件的議價與備貨能力。\n\n⭐ 閱讀建議：【值得看】建議點閱以了解目前1.6T模組的具體漲幅數據與供應鏈瓶頸細節，對於評估光模組廠短期毛利率變動具有高度參考價值。",
+              "ai_polished": true,
+              "brief_ai": true,
+              "brief_version": 2
+            }
+          ]
+        },
+        {
+          "id": "testing",
+          "name": "製造與檢測",
+          "subtitle": "高功測試與晶粒測試",
+          "icon": "testing",
+          "total_count": 0,
+          "highlights": [],
+          "all_items": []
+        },
+        {
+          "id": "market",
+          "name": "市場與技術",
+          "subtitle": "需求預測與供應鏈布局",
+          "icon": "chart",
+          "total_count": 0,
+          "highlights": [],
+          "all_items": []
+        }
+      ],
+      "observations": [
+        {
+          "id": "demand",
+          "label": "需求面",
+          "headline": "AI資料中心驅動，光通訊需求強勁",
+          "body": "受惠於AI資料中心建設加速，康寧光纖需求持續攀升。Lumentum財報表現亮眼，顯示市場對光通訊零件需求極為強勁，且預期缺貨狀態將延續至2029年，顯示長期結構性需求缺口已然形成。",
+          "icon": "trend"
+        },
+        {
+          "id": "product",
+          "label": "產品面",
+          "headline": "1.6T模組成本飆升，CPO技術瓶頸待解",
+          "body": "零組件短缺推升1.6T光模組成本，市場醞釀漲價潮。同時，CPO封裝技術仍面臨散熱與光纖耦合效率等材料科學挑戰，成為商用化進程的關鍵瓶頸，技術迭代與成本控制將是未來焦點。",
+          "icon": "layers"
+        },
+        {
+          "id": "manufacturing",
+          "label": "製造面",
+          "headline": "產能佈局加速，台廠轉型搶攻AI商機",
+          "body": "匯鑽科積極轉型投入AI散熱與CPO模組，泰國新廠預計2027年投產以擴充產能。Coherent亦斥資6億美元強化中國供應鏈，顯示全球大廠正積極透過產能擴張與技術轉型，應對AI時代的製造需求。",
+          "icon": "factory"
+        },
+        {
+          "id": "supply_chain",
+          "label": "供應鏈",
+          "headline": "零件缺貨引發漲價，供應鏈重組加劇",
+          "body": "光通訊零部件全面緊缺，導致大陸模組價格調漲10%至30%，台廠如華星光與眾達受惠於此波漲價效應。美股供應鏈因缺貨警訊大漲，全球供應鏈正因產能瓶頸與成本壓力，進入新一輪的價格與資源重組。",
+          "icon": "globe"
+        }
+      ],
+      "observation_engine": "gemini"
+    },
     {
       "date_id": "2026-12-31",
       "week_id": "2026-12-31",
@@ -11839,10 +12569,10 @@
     "end_date": "2027-01-03",
     "status": "in_progress",
     "used_fallback_window": false,
-    "generated_at": "2027-01-02 05:00:02",
+    "generated_at": "2027-01-02 11:41:08",
     "highlight_count": 10,
     "max_highlights": 10,
-    "total_news_count": 218,
+    "total_news_count": 222,
     "sections": [
       {
         "id": "end_customer",
@@ -12730,7 +13460,7 @@
         "name": "主動元件",
         "subtitle": "高功率光源與VCSEL",
         "icon": "chip",
-        "total_count": 30,
+        "total_count": 32,
         "highlights": [
           {
             "id": "opt_ba3efc09aa01",
@@ -13361,7 +14091,7 @@
         "name": "被動元件",
         "subtitle": "FAU 與高精度光學件",
         "icon": "fiber",
-        "total_count": 44,
+        "total_count": 45,
         "highlights": [
           {
             "id": "opt_5a7e7f2fab98",
@@ -13846,6 +14576,35 @@
             "brief_version": 2
           },
           {
+            "id": "opt_8c4a2566b9b6",
+            "title": "Corning Will “Triple Production” at Harrodsburg and Grow Its Workforce 50%, Says Its CEO",
+            "bullet": "康寧執行長宣布擴大產能：Harrodsburg廠產能將提升至三倍",
+            "snippet": "Corning Will “Triple Production” at Harrodsburg and Grow Its Workforce 50%, Says Its CEO Yahoo Finance",
+            "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNYkxZTlU3VlZna1dPVHNqLXRoM2k0Skhob2xyY0ZiVE94LUpsN2E5SUFWUXk0c09jNk1QMGJGYWZ0czRScnFUVGJmWkQ1Q2Zrb1FxaTRGTkVHTTdPNUx2aVZiT1U5dGZwbWJCRGoxamVXejJJa25nRGwwV0p0YkQwUGg2dFhVbXUwVUpiOXFfd1hCWi1IeTd3VVNtejZleklUVFR1aFZ4dEE4OVE?oc=5",
+            "source": "Yahoo Finance",
+            "lang": "en-US",
+            "category": "passive",
+            "category_name": "被動元件",
+            "published_at": "2027-01-02 08:19:00",
+            "published_date": "2027-01-02",
+            "collected_at": "2027-01-02 11:39:20",
+            "entities": [
+              "Corning 康寧"
+            ],
+            "tickers": [
+              "GLW (US)"
+            ],
+            "tech_tags": [],
+            "metrics": [
+              "50%"
+            ],
+            "relevance": 3,
+            "brief": "📌 內容重點：本則為外電實訊，康寧（Corning）執行長宣布將大幅擴張位於美國Harrodsburg的生產設施，目標將產能提升至現有的三倍，並同步增加50%的勞動力。此舉主要為因應市場對光纖與相關光學元件的強勁需求，顯示康寧對未來光通訊基礎設施成長的樂觀預期。\n\n🔍 產業鏈影響：康寧作為全球光纖龍頭，其產能擴張將緩解AI資料中心光互連所需的基礎光纖供應壓力，對下游光模組與CPO供應鏈的材料成本與交期穩定性具有正面連動效應。\n\n⭐ 閱讀建議：【值得看】建議關注此擴產計畫對光纖供應鏈的價格與供需影響，若您關注光通訊上游材料端的成本結構，此為重要產業指標。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
+          {
             "id": "opt_a5e9613d9643",
             "title": "黃仁勳喊量產、CPO帶頭漲！波若威、上詮等8檔亮燈漲停 旺矽、萬潤漲逾6%",
             "bullet": "黃仁勳喊話量產，CPO概念股波若威、上詮等8檔強勢漲停。",
@@ -13955,35 +14714,6 @@
             "metrics": [],
             "relevance": 6,
             "brief": "📌 內容重點：報導指出光模組產業上半年獲利已超越去年全年，點名天孚通信、新易盛等指標廠，分析其在AI需求帶動下的強勁成長動能，屬社群觀點與市場動態類新聞。\n\n🔍 產業鏈影響：光模組廠獲利能力提升，顯示AI資料中心對高速傳輸模組的剛性需求，這將持續帶動上游光元件（如光引擎、透鏡）與下游封裝測試的投資熱度。\n\n⭐ 閱讀建議：參考。內容多為市場熱度盤點，適合快速瀏覽以掌握市場情緒，若需深入財務細節，建議直接查閱相關公司的財報公告。",
-            "ai_polished": true,
-            "brief_ai": true,
-            "brief_version": 2
-          },
-          {
-            "id": "opt_380eec1225c0",
-            "title": "Corning and Meta Celebrate Start of Construction on Cable Manufacturing Expansion in North Carolina to Support AI Buildout",
-            "bullet": "康寧與Meta合作擴建北卡光纖廠，全力支援AI基礎建設",
-            "snippet": "Corning and Meta Celebrate Start of Construction on Cable Manufacturing Expansion in North Carolina to Support AI Buildout WBOC TV",
-            "link": "https://news.google.com/rss/articles/CBMirAJBVV95cUxQVUFYX2VUOGhyb3NvcGJudHV3MHBOdTZ1elA1X0dsUzFmdmRWdFZ2YnIwRVVTSnVmSVBiOVZnN0RTYnNNT1pYTlBPOUlfZGZVR1BzSGdhZFVzeHlLWVhOUGt2dGJ6STRpSFVUdTlWTTBtenIzaENCaEtTb3lXYW5qZXByTW0zYTY0WDN1TU00S0llS2tEUVBMcFVrVTl6SkR6cnNUdXFNMzVXLXEtRWRGbDhLekZmbWlQRWJzZkllVFhseW90YUd1VU82RWJzdHA3WmJCVDJUTmVJcnpkZE1OQWFCaEVyOTVFRkZPdDQ2UFlTTDVZNms2TkR5MWxVb2hxSURsSWZiVTFDV3VKTVZ2VHNQRkdudUtmdnFrbnN6dWZ1dlFjNFVTYU1vV0k?oc=5",
-            "source": "WBOC TV",
-            "lang": "en-US",
-            "category": "passive",
-            "category_name": "被動元件",
-            "published_at": "2026-12-31 09:37:00",
-            "published_date": "2026-12-31",
-            "collected_at": "2027-01-01 11:58:29",
-            "entities": [
-              "Meta",
-              "Corning 康寧"
-            ],
-            "tickers": [
-              "META (US)",
-              "GLW (US)"
-            ],
-            "tech_tags": [],
-            "metrics": [],
-            "relevance": 3,
-            "brief": "📌 內容重點：康寧與Meta宣布在北卡羅來納州擴建光纖製造廠，旨在滿足AI資料中心對高速光纖連接的龐大需求，屬產業實訊與供應鏈合作類新聞。\n\n🔍 產業鏈影響：Meta作為AI基礎建設的主要推手，與康寧的深度合作將鞏固光纖供應鏈，對全球資料中心光互連架構的標準化與部署速度具有指標性意義。\n\n⭐ 閱讀建議：值得看。此合作案確認了大型雲端服務供應商（CSP）對光纖基礎設施的長期資本支出承諾，有助於評估未來幾年光通訊產業的成長基調。",
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
@@ -15175,40 +15905,90 @@
         "name": "市場與技術",
         "subtitle": "需求預測與供應鏈布局",
         "icon": "chart",
-        "total_count": 4,
+        "total_count": 5,
         "highlights": [
           {
-            "id": "opt_747acafde9d3",
-            "title": "〈2026封關〉高階CCL需求提升 聯茂與騰輝-KY雙雙飆進漲幅前10名",
-            "bullet": "高階CCL需求爆發，聯茂與騰輝-KY擴產搶攻AI與衛星市場",
-            "snippet": "台股2026年今(31)日封關，全年集中市場加權股價指數上漲9871.67點，漲幅達34.08%，而在個股漲幅前10名中，CCL廠聯茂(6213-TW)與騰輝-KY(6672-TW)分別以個股漲幅270.93%及240.73%入榜，也顯示CCL廠加速在高階CCL擴產及獲利的提升引發的漲勢。 聯茂今年盤中最高價達885元，創新高，今天收盤價報421元，全年漲幅爲270.93%；而騰輝-KY今年盤中最高價達677元，今天收盤價報322元，2026全年漲幅爲240.73%。 受惠在高階應用AI伺服器及低軌衛星產品需求旺盛及產品漲價的有利因素，獲利也高速攀升中， 聯茂2026年1-9月財報，稅後純益達46.52億元，每股純益達12.8元。同時，聯茂在2026年11月營收以63.9億元創新高，爲連續2個月營收登上60億元大關 ，月增5.87%，年增1.13倍，1-11月營收爲487.17億元，年增62.78%。 聯茂在高階產品需求強勁帶動下，聯茂積極擴充泰國、江西、無錫及台灣等生產基地產能，預計2026年全球總產能將達每月570萬張。其中，泰國大型生產基地持續推進三期投資計畫，第一期預計於今年底完成，屆時產能將由每月30萬張倍增至60萬張，進一步提升高階材料供應能力。 聯茂泰國第二期擴產計畫也已打樁動工，初期規劃新增每月30萬張產能，公司規劃最快於2026年投產。隨著各地擴產計畫陸續推進，聯茂預估2029年全球總產能將進一步擴大至每月915萬張，持續因應AI及高階電子材料市場需求。 同時，聯茂持續提升泰國廠的技術層次，以因應在地PCB廠的擴廠生產需求，預計聯茂泰國廠於2026年完成M8 CCL的技術轉移，並於2027年完成M9產品技術轉移至泰國。而聯茂本身在M10產品的開發也在認證之中。 而騰輝-KY騰輝電子-KY在2026年11月營收12.89億元，月增9.96%、年增2.6倍；連續月成長達9個月，累計1-11月營收達78.14億元，年增1.02倍，營運維持強勁成長態勢。 騰輝電子-KY在泰國大城府Hi-Tech工業園區舉行新廠已經正式啟用，配合全球供應鏈重組及AI高算力、資料",
-            "link": "https://news.cnyes.com/news/id/6710486",
+            "id": "opt_679f2e404416",
+            "title": "2027機器人＋邊緣AI產業深度研究：台股下一波成長商機與投資布局",
+            "bullet": "2027機器人與Physical AI產業趨勢：台股供應鏈布局關鍵解析",
+            "snippet": "機器人行情聚焦2027，台廠布局上銀、直得、全球傳動、和大、研華、所羅門等供應鏈。 邊緣AI、AI視覺與精密傳動被視為Physical AI關鍵，2026出貨與法人預期升溫。\n注意：以下是合理性模型，不是價格保證，請務必搭配資金管理與停損策略 核心結論： AI 伺服器是現在進行式， Physical AI （實體 AI ）與機器人，則可能是 2027 年起值得提前布局的下一個產業成長引擎。 不過，從專業投資角度來看，我認為這一波機器人行情，不能只看人形機器人出貨量成長，更重要的是辨識三件事： 哪些台廠真正進入國際機器人供應鏈？ 哪些公司能夠將機器人題材轉化為營收、毛利率及EPS？ 哪些股票目前仍有合理的估值空間，而不是已經提前反映2027～2028年的成長預期？ 我會將這次研究分成產業趨勢、關鍵零組件、邊緣AI、台股供應鏈、公司營運、法人觀點及投資策略七個部分。 一、先看產業大方向： AI 正在從雲端走向實體世界 過去AI產業的投資主軸，大致經歷了幾個階段： 第一階段： AI 晶片與算力建設 GPU、ASIC、HBM、先進製程、CoWoS。 第二階段： AI 伺服器與資料中心 ODM、電源、散熱、PCB、CCL、光通訊。 第三階段：邊緣 AI 與智慧設備 工業電腦、AI視覺、感測器、邊緣運算。 第四階段： Physical AI 與機器人 人形機器人、工業機器人、智慧物流、自主移動及服務型機器人。 這裡有一個非常重要的觀念： 未來機器人產業的價值，不只是製造一台機器人，而是將 AI 大腦、視覺感測、精密運動控制及機電系統整合在一起。 因此，台灣的機會不一定只在整機製造，反而可能分布在精密傳動、光學、控制晶片、工業電腦、電源及系統整合等環節。 二、 2027 ～ 2030 年，最值得關注的五大產業趨勢 產業趨勢 成長驅動力 台廠機會 人形機器人 AI模型成熟、製造成本下降 精密傳動、致動器 工業機器人 缺工、自動化及人機協作 馬達、控制器、設備 邊緣AI 即時運算、低延遲、資料隱私 IPC、AI晶片 AI視覺感測 3D辨識、環境感知 光學鏡頭、影像模組 智慧物流 無人搬運",
+            "link": "https://news.cnyes.com/news/id/6710281",
             "source": "鉅亨網",
             "lang": "zh-TW",
             "category": "market",
             "category_name": "市場與技術",
-            "published_at": "2026-12-31 17:49:27",
-            "published_date": "2026-12-31",
-            "collected_at": "2026-12-31 19:29:57",
-            "entities": [],
-            "tickers": [],
-            "tech_tags": [],
-            "metrics": [
-              "2026",
-              "2026年",
-              "2029年",
-              "2027年",
-              "34.08%",
-              "270.93%"
+            "published_at": "2027-01-02 10:00:08",
+            "published_date": "2027-01-02",
+            "collected_at": "2027-01-02 11:39:21",
+            "entities": [
+              "NVIDIA 輝達",
+              "台積電 TSMC",
+              "資策會 MIC / 工研院"
             ],
-            "relevance": 3,
-            "brief": "📌 內容重點：受惠AI伺服器與低軌衛星需求，CCL廠聯茂與騰輝-KY全年股價漲幅驚人。聯茂積極擴充泰國、江西及台灣產能，預計2026年總產能達每月570萬張，泰國廠二期已動工，顯示高階材料供應鏈正加速全球佈局以應對強勁訂單。\n\n🔍 產業鏈影響：高階CCL是高速傳輸與光電整合模組的基板材料，聯茂的產能擴張直接支撐AI伺服器與光通訊模組的硬體需求，是觀察下游模組廠產能瓶頸的關鍵指標。\n\n⭐ 閱讀建議：值得看。文中詳列了聯茂的產能擴張計畫與營收數據，有助於理解高階材料在AI硬體供應鏈中的獲利能力與擴產節奏。",
+            "tickers": [
+              "NVDA (US)",
+              "2330.TW / TSM",
+              "Research"
+            ],
+            "tech_tags": [
+              "CPO"
+            ],
+            "metrics": [
+              "2027",
+              "2026",
+              "2027 年",
+              "2028年",
+              "2027年",
+              "2026年"
+            ],
+            "relevance": 4,
+            "brief": "📌 內容重點：本文為產業趨勢分析，探討AI從雲端算力轉向實體世界（Physical AI）的演進路徑。文中強調機器人行情不應僅關注人形機器人出貨量，更需檢視台廠是否真正進入國際供應鏈，以及其技術能否轉化為實質營收與毛利率，並提醒投資人留意估值是否已過度反映未來成長。\n\n🔍 產業鏈影響：機器人與邊緣AI的發展將帶動精密傳動、AI視覺與感測器需求，與光通訊產業在資料中心光互連技術上有技術重疊，特別是高頻寬傳輸與低延遲感測需求，將進一步推升對先進封裝與矽光子技術的依賴。\n\n⭐ 閱讀建議：【參考】本文適合宏觀了解AI產業下一個成長引擎，但針對光通訊與矽光子細節著墨較少，建議作為總體產業配置的參考資料即可。",
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
           }
         ],
         "all_items": [
+          {
+            "id": "opt_679f2e404416",
+            "title": "2027機器人＋邊緣AI產業深度研究：台股下一波成長商機與投資布局",
+            "bullet": "2027機器人與Physical AI產業趨勢：台股供應鏈布局關鍵解析",
+            "snippet": "機器人行情聚焦2027，台廠布局上銀、直得、全球傳動、和大、研華、所羅門等供應鏈。 邊緣AI、AI視覺與精密傳動被視為Physical AI關鍵，2026出貨與法人預期升溫。\n注意：以下是合理性模型，不是價格保證，請務必搭配資金管理與停損策略 核心結論： AI 伺服器是現在進行式， Physical AI （實體 AI ）與機器人，則可能是 2027 年起值得提前布局的下一個產業成長引擎。 不過，從專業投資角度來看，我認為這一波機器人行情，不能只看人形機器人出貨量成長，更重要的是辨識三件事： 哪些台廠真正進入國際機器人供應鏈？ 哪些公司能夠將機器人題材轉化為營收、毛利率及EPS？ 哪些股票目前仍有合理的估值空間，而不是已經提前反映2027～2028年的成長預期？ 我會將這次研究分成產業趨勢、關鍵零組件、邊緣AI、台股供應鏈、公司營運、法人觀點及投資策略七個部分。 一、先看產業大方向： AI 正在從雲端走向實體世界 過去AI產業的投資主軸，大致經歷了幾個階段： 第一階段： AI 晶片與算力建設 GPU、ASIC、HBM、先進製程、CoWoS。 第二階段： AI 伺服器與資料中心 ODM、電源、散熱、PCB、CCL、光通訊。 第三階段：邊緣 AI 與智慧設備 工業電腦、AI視覺、感測器、邊緣運算。 第四階段： Physical AI 與機器人 人形機器人、工業機器人、智慧物流、自主移動及服務型機器人。 這裡有一個非常重要的觀念： 未來機器人產業的價值，不只是製造一台機器人，而是將 AI 大腦、視覺感測、精密運動控制及機電系統整合在一起。 因此，台灣的機會不一定只在整機製造，反而可能分布在精密傳動、光學、控制晶片、工業電腦、電源及系統整合等環節。 二、 2027 ～ 2030 年，最值得關注的五大產業趨勢 產業趨勢 成長驅動力 台廠機會 人形機器人 AI模型成熟、製造成本下降 精密傳動、致動器 工業機器人 缺工、自動化及人機協作 馬達、控制器、設備 邊緣AI 即時運算、低延遲、資料隱私 IPC、AI晶片 AI視覺感測 3D辨識、環境感知 光學鏡頭、影像模組 智慧物流 無人搬運",
+            "link": "https://news.cnyes.com/news/id/6710281",
+            "source": "鉅亨網",
+            "lang": "zh-TW",
+            "category": "market",
+            "category_name": "市場與技術",
+            "published_at": "2027-01-02 10:00:08",
+            "published_date": "2027-01-02",
+            "collected_at": "2027-01-02 11:39:21",
+            "entities": [
+              "NVIDIA 輝達",
+              "台積電 TSMC",
+              "資策會 MIC / 工研院"
+            ],
+            "tickers": [
+              "NVDA (US)",
+              "2330.TW / TSM",
+              "Research"
+            ],
+            "tech_tags": [
+              "CPO"
+            ],
+            "metrics": [
+              "2027",
+              "2026",
+              "2027 年",
+              "2028年",
+              "2027年",
+              "2026年"
+            ],
+            "relevance": 4,
+            "brief": "📌 內容重點：本文為產業趨勢分析，探討AI從雲端算力轉向實體世界（Physical AI）的演進路徑。文中強調機器人行情不應僅關注人形機器人出貨量，更需檢視台廠是否真正進入國際供應鏈，以及其技術能否轉化為實質營收與毛利率，並提醒投資人留意估值是否已過度反映未來成長。\n\n🔍 產業鏈影響：機器人與邊緣AI的發展將帶動精密傳動、AI視覺與感測器需求，與光通訊產業在資料中心光互連技術上有技術重疊，特別是高頻寬傳輸與低延遲感測需求，將進一步推升對先進封裝與矽光子技術的依賴。\n\n⭐ 閱讀建議：【參考】本文適合宏觀了解AI產業下一個成長引擎，但針對光通訊與矽光子細節著墨較少，建議作為總體產業配置的參考資料即可。",
+            "ai_polished": true,
+            "brief_ai": true,
+            "brief_version": 2
+          },
           {
             "id": "opt_747acafde9d3",
             "title": "〈2026封關〉高階CCL需求提升 聯茂與騰輝-KY雙雙飆進漲幅前10名",
@@ -15338,29 +16118,29 @@
       {
         "id": "demand",
         "label": "需求面",
-        "headline": "AI自主研發與衛星通訊驅動需求",
-        "body": "OpenAI推動ASIC與矽光子研發，帶動高階CCL與光模組需求。雖有地緣政治變數，AI供應鏈仍為核心，衛星通訊應用亦同步擴張，支撐長期成長動能。",
+        "headline": "AI自主研發與機器人應用驅動長線需求",
+        "body": "OpenAI推動AI自主研發晶片，帶動ASIC與矽光子需求。儘管美股震盪與地緣政治變數仍存，但AI光模組缺貨潮及Physical AI趨勢，持續支撐光通訊產業成長動能。",
         "icon": "trend"
       },
       {
         "id": "product",
         "label": "產品面",
-        "headline": "矽光子邁向3.2T與CPO生態整合",
-        "body": "台灣供應鏈聚焦3.2T技術，聯發科與上詮切入台積電CPO生態系。眾達-KY透過併購強化機構件，定調量產時程，顯示產品朝向高頻寬與高度整合發展。",
+        "headline": "矽光子邁向3.2T與CPO量產時程明確化",
+        "body": "聯發科引領供應鏈邁向3.2T規格，眾達-KY定調CPO量產時程至2028年。主動元件聚焦InP雷射擴產，以應對AI光模組需求，矽光子技術成為次世代產品核心。",
         "icon": "layers"
       },
       {
         "id": "manufacturing",
         "label": "製造面",
-        "headline": "InP雷射擴產與CPO檢測設備激增",
-        "body": "因應光模組缺貨，聯亞與英特磊加速InP雷射布局。惠特CPO設備打入多家客戶，預期營收翻倍，反映製造端正由傳統封裝轉向高階CPO自動化檢測。",
+        "headline": "CPO檢測設備與關鍵材料產能加速擴張",
+        "body": "惠特CPO設備成功打入多家客戶，預期營收翻倍。聯亞與英特磊針對InP雷射進行擴產，眾達透過併購強化機構件布局，顯示製造端正為CPO大規模量產預作準備。",
         "icon": "factory"
       },
       {
         "id": "supply_chain",
         "label": "供應鏈",
-        "headline": "矽光子國家隊成軍強化垂直整合",
-        "body": "矽光子國家隊成軍，上詮、波若威與穩懋加速認證。台廠透過跨領域協作，從磊晶、被動元件到模組封裝，建構完整CPO體系，應對全球AI晶片自主化趨勢。",
+        "headline": "矽光子國家隊成軍強化台廠生態系地位",
+        "body": "矽光子國家隊聚焦上詮、波若威與穩懋認證進度。上詮成功打入台積電CPO生態系，台廠供應鏈透過跨領域協作與技術認證，鞏固在全球AI晶片與光通訊市場的戰略地位。",
         "icon": "globe"
       }
     ],
