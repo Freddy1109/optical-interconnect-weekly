@@ -1,17 +1,17 @@
 {
   "ok": true,
-  "updated_at": "2027-01-02 11:40:04",
-  "last_trigger": "12:00",
-  "last_slot": "12:00",
-  "fetched_raw_count": 181,
-  "new_added_count": 4,
-  "total_count": 435,
-  "today_count": 2,
+  "updated_at": "2027-01-02 18:46:54",
+  "last_trigger": "18:00",
+  "last_slot": "18:00",
+  "fetched_raw_count": 141,
+  "new_added_count": 6,
+  "total_count": 439,
+  "today_count": 5,
   "category_counts": {
     "end_customer": 47,
     "active": 78,
-    "passive": 86,
-    "module": 167,
+    "passive": 89,
+    "module": 168,
     "testing": 38,
     "market": 19
   },
@@ -357,6 +357,31 @@
   ],
   "items": [
     {
+      "id": "opt_06a50a7b270f",
+      "title": "1.6T光模块成本上升，下一代产品或涨价",
+      "bullet": "1.6T光模組生產成本攀升，供應鏈面臨新一輪漲價壓力",
+      "snippet": "1.6T光模块成本上升，下一代产品或涨价 ThePaper.cn",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5SNzl5MW1pQ1Q0NkgtLWp3WlBEQUNlWFlCN2VPQmpSSUs0bk5kT2FDNkw5dGliRzc1NDJRbF9VMUNEcDdlU21XMGJwTllwdUQ2RWdMUXV5b3ZzY3VlSzQtVg?oc=5",
+      "source": "ThePaper.cn",
+      "lang": "zh-CN",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2027-01-02 12:47:54",
+      "published_date": "2027-01-02",
+      "collected_at": "2027-01-02 18:46:09",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "1.6T"
+      ],
+      "metrics": [],
+      "relevance": 3,
+      "brief": "📌 內容重點：本篇為外電實訊，報導指出隨著1.6T光模組進入量產階段，受限於高階雷射源與封裝良率挑戰，整體製造成本顯著上升。市場預期供應商將針對下一代產品啟動漲價機制，以轉嫁研發與材料成本壓力，反映出高傳輸速率規格在量產初期的供應鏈緊繃狀態。\n\n🔍 產業鏈影響：1.6T規格的成本上漲將直接壓縮下游雲端服務供應商（CSP）的資本支出預算，並迫使台系光模組代工廠在議價能力上進行調整，同時加速矽光子技術在降低封裝成本上的導入進程。\n\n⭐ 閱讀建議：【值得看】建議點入了解具體成本結構分析與供應商漲價策略，對於評估光模組廠毛利率變動具有實質參考價值。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
       "id": "opt_679f2e404416",
       "title": "2027機器人＋邊緣AI產業深度研究：台股下一波成長商機與投資布局",
       "bullet": "2027機器人與Physical AI產業趨勢：台股供應鏈布局關鍵解析",
@@ -421,6 +446,64 @@
       ],
       "relevance": 3,
       "brief": "📌 內容重點：本則為外電實訊，康寧（Corning）執行長宣布將大幅擴張位於美國Harrodsburg的生產設施，目標將產能提升至現有的三倍，並同步增加50%的勞動力。此舉主要為因應市場對光纖與相關光學元件的強勁需求，顯示康寧對未來光通訊基礎設施成長的樂觀預期。\n\n🔍 產業鏈影響：康寧作為全球光纖龍頭，其產能擴張將緩解AI資料中心光互連所需的基礎光纖供應壓力，對下游光模組與CPO供應鏈的材料成本與交期穩定性具有正面連動效應。\n\n⭐ 閱讀建議：【值得看】建議關注此擴產計畫對光纖供應鏈的價格與供需影響，若您關注光通訊上游材料端的成本結構，此為重要產業指標。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_486f4cc4c4ee",
+      "title": "討論牆 | TrendForce：光通訊零組件緊缺 1.6T 光模組成本飆升 新規格醞釀調價",
+      "bullet": "TrendForce：光通訊零組件供應吃緊，1.6T模組醞釀調價",
+      "snippet": "討論牆 | TrendForce：光通訊零組件緊缺 1.6T 光模組成本飆升 新規格醞釀調價 LINE TODAY",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5JLWQzV3lxdmJFNzZUcmVNTmoxWW5MUnhoX2ZPSWRhb19XUkFmZW5SYzFOV0o3VEZTNXdLcjJ2WnJMTkpMWUttSnhIQ2hnMnpGdTlydEUyLTFlS21TaXhLaUZrMWY?oc=5",
+      "source": "LINE TODAY",
+      "lang": "zh-TW",
+      "category": "module",
+      "category_name": "光引擎與光模組",
+      "published_at": "2027-01-02 03:07:08",
+      "published_date": "2027-01-02",
+      "collected_at": "2027-01-02 18:46:10",
+      "entities": [
+        "TrendForce 集邦"
+      ],
+      "tickers": [
+        "Research"
+      ],
+      "tech_tags": [
+        "1.6T"
+      ],
+      "metrics": [],
+      "relevance": 9,
+      "brief": "📌 內容重點：本篇為產業研究機構TrendForce觀點，分析指出AI資料中心對高頻寬需求激增，導致關鍵光通訊零組件出現結構性短缺。1.6T光模組因技術門檻高且材料成本居高不下，供應鏈已開始醞釀調價，以反映市場供需失衡與高昂的研發投入成本。\n\n🔍 產業鏈影響：此趨勢顯示光通訊上游InP雷射與FAU封裝產能將持續吃緊，有利於具備垂直整合能力或掌握關鍵零組件產能的台系供應鏈廠商，並可能加速CPO技術在未來兩年內的滲透率提升。\n\n⭐ 閱讀建議：【必看】作為權威機構的產業分析，內容涵蓋供需結構與價格趨勢，是掌握光通訊市場節奏的關鍵指標，建議深入研讀其對各環節的影響評估。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_e53c5f0652be",
+      "title": "GLW Stock Gains As Corning Tops Q3 Earnings Estimates — Company Targets $40B Annualized Sales Run Rate By 2030",
+      "bullet": "康寧Q3財報優於預期，目標2030年營收達400億美元",
+      "snippet": "GLW Stock Gains As Corning Tops Q3 Earnings Estimates — Company Targets $40B Annualized Sales Run Rate By 2030 Stocktwits",
+      "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPNmQ5NGhxY1NFX2JRRG1ETkt0eHpiSVVmd1otNUI5NkVnbVhQZW00bExVSDBxVEZoTkVWOWU4U0tFSUllNjh5WUdQc2xMcjZWYWNjYmRrTUpiS2FvVVhHS0lnY2pqMl9SSFYyZkEybUx2N20zMjN4VDlET09KenJTWkJJUWdHUjN4aURNSU53THJ0a3l3WVhkYkxEaU1YM3J2dENxNFd4d1hISW9YQXpEUk12cTY4OGd1LUhpM2lBc3N2OFczMlJwQUxHNlJPQkNOWWdrcVRxSVRBUEtPZmZoWEdzNDVzTlVDOXM5dmtXZmVjTDJMbW92ZHMwZlJPRnJSbHc?oc=5",
+      "source": "Stocktwits",
+      "lang": "en-US",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2027-01-02 01:46:38",
+      "published_date": "2027-01-02",
+      "collected_at": "2027-01-02 18:46:09",
+      "entities": [
+        "Corning 康寧"
+      ],
+      "tickers": [
+        "GLW (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [
+        "$40B"
+      ],
+      "relevance": 3,
+      "brief": "📌 內容重點：本篇為美股財報法說評論，康寧（Corning）公布Q3財報表現優於市場預期，並釋出長期成長展望，目標在2030年達成400億美元的年化營收規模。公司強調光纖基礎設施與AI資料中心連接需求的強勁成長，為其核心業務提供長期支撐。\n\n🔍 產業鏈影響：康寧作為全球光纖與光學材料龍頭，其營收展望直接反映全球資料中心基礎建設的擴張速度，對光通訊上游材料供應鏈具有指標性意義，特別是針對長距離傳輸與光纖連接器的需求預測。\n\n⭐ 閱讀建議：【參考】主要針對康寧整體營運展望，若關注光纖材料與基礎建設趨勢可點入，但對光模組與矽光子技術細節的著墨較少。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -626,6 +709,33 @@
       "brief_version": 2
     },
     {
+      "id": "opt_4f8194a28339",
+      "title": "Coherent Corp. (COHR) Stock Price and Data",
+      "bullet": "Coherent股價與市場數據動態追蹤",
+      "snippet": "Coherent Corp. (COHR) Stock Price and Data Business Insider",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE93Q05OajN0Ui1ZYS1INnVQcW9xUU52d2F5Q1ZyZmRjQVp2blZKS2NRWU00QW5vZkswNTNudy10QUFvZDJxT2lUdzhtTzRVeW93SjJLOFpmZG5vM3ZOSjR1SE5KTzRVZ0p4?oc=5",
+      "source": "Business Insider",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2027-01-01 09:14:46",
+      "published_date": "2027-01-01",
+      "collected_at": "2027-01-02 18:46:09",
+      "entities": [
+        "Coherent"
+      ],
+      "tickers": [
+        "COHR (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3,
+      "brief": "📌 內容重點：本篇為美股估值評論與股價數據彙整，提供Coherent（COHR）的即時股價表現與市場交易數據。內容主要聚焦於財務指標與市場情緒，並未針對其在光通訊或矽光子領域的具體技術進展或訂單狀況提供深入分析。\n\n🔍 產業鏈影響：Coherent作為光通訊主動元件與雷射技術的關鍵供應商，其股價波動反映市場對AI硬體供應鏈的信心，但此類資訊對產業技術趨勢的判斷參考價值有限。\n\n⭐ 閱讀建議：【略過】此類資訊多為公開市場數據彙整，缺乏產業深度觀點或技術細節，對於尋求產業洞察的專業讀者而言價值較低。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
       "id": "opt_86639ea07688",
       "title": "Is Corning (GLW) Undervalued As AI Data Center Deals Lift Its Growth Story?",
       "bullet": "康寧受惠AI資料中心光纖需求，市場評估其成長潛力",
@@ -648,6 +758,33 @@
       "metrics": [],
       "relevance": 3,
       "brief": "📌 內容重點：本文探討康寧（Corning）在AI資料中心擴建潮下的估值與成長前景，分析其光纖與連接解決方案如何受惠於雲端巨頭的基礎設施升級，屬美股估值評論類新聞。\n\n🔍 產業鏈影響：康寧作為光纖基礎設施龍頭，其產能擴張直接影響全球資料中心光互連的佈建速度，對上游光模組與下游系統整合商的供應鏈穩定性至關重要。\n\n⭐ 閱讀建議：參考。內容多為市場分析師對股價與基本面的觀點，若對康寧的財務模型與長期AI佈局感興趣可點閱，否則資訊較為常見。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_b4250513986c",
+      "title": "Why Owens Corning (OC) Dipped More Than Broader Market Today",
+      "bullet": "歐文斯科寧股價波動分析與市場表現解讀",
+      "snippet": "Why Owens Corning (OC) Dipped More Than Broader Market Today Yahoo Finance",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQX25OWXY1cW5IQV9OdjJLb2Z5YnBtWnlnV2pJNzJmMGk2Q0FhX2hUbnROS1hYMjJSbUwxYkp0NDltejg0OFlaaWtnWm1SeG1NQVFhOTUtVXZvY3NxWXY5Ym44aW5ueG1fR0FlNnN3ZVRLM2EyNzZnY3VfSEdvUGlIUFBLc211SU5qdWdpOU5Ob0twQ3hieThV?oc=5",
+      "source": "Yahoo Finance",
+      "lang": "en-US",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2027-01-01 06:00:05",
+      "published_date": "2027-01-01",
+      "collected_at": "2027-01-02 18:46:09",
+      "entities": [
+        "Corning 康寧"
+      ],
+      "tickers": [
+        "GLW (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3,
+      "brief": "📌 內容重點：本篇為美股市場評論，探討歐文斯科寧（Owens Corning）股價表現弱於大盤的原因。需注意該公司主要業務為建築材料與複合材料，與光通訊產業的康寧（Corning）為不同企業，市場常因名稱相似而產生誤解。\n\n🔍 產業鏈影響：該公司業務與光通訊供應鏈無直接關聯，其股價波動對光通訊產業鏈的連動影響極小，不建議將其作為光通訊產業的觀察指標。\n\n⭐ 閱讀建議：【略過】此新聞與光通訊產業無關，且易造成企業名稱混淆，建議直接略過以節省閱讀時間。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -1238,35 +1375,6 @@
       "brief_version": 2
     },
     {
-      "id": "opt_72284997dce1",
-      "title": "TrendForce：光通訊零組件緊缺 1.6T光模組成本飆升 新規格醞釀調價",
-      "bullet": "1.6T光模組零組件缺貨，成本飆升醞釀新一波漲價潮",
-      "snippet": "TrendForce：光通訊零組件緊缺 1.6T光模組成本飆升 新規格醞釀調價 UDN",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5mMHhON2k3VkJwOGhtM3o2RzZ3dHVjNTg1MEd2VDVyZDlab1J3blJTN0N5ZnBDQ0FLcHgtT01YYTVYNXNIXzh1dE1Pd3hyLVg3ZFJSLWp30gFWQVVfeXFMTmYweE43aTdWQnA4aG0zejZHNnd0dWM1ODUwR3ZUNXJkOVpvUnduUlM3Q3lmcENDQUtweC1PTVhhNVg1c0hfOHV0TU93eHItWDdkUlItanc?oc=5",
-      "source": "UDN",
-      "lang": "zh-TW",
-      "category": "module",
-      "category_name": "光引擎與光模組",
-      "published_at": "2026-12-31 15:43:30",
-      "published_date": "2026-12-31",
-      "collected_at": "2026-12-31 19:29:57",
-      "entities": [
-        "TrendForce 集邦"
-      ],
-      "tickers": [
-        "Research"
-      ],
-      "tech_tags": [
-        "1.6T"
-      ],
-      "metrics": [],
-      "relevance": 9,
-      "brief": "📌 內容重點：TrendForce指出，隨著AI算力需求激增，1.6T光模組關鍵零組件出現緊缺，導致生產成本顯著攀升。供應鏈正醞釀針對新規格產品進行調價，以反映上游原物料與封裝製程的成本壓力。\n\n🔍 產業鏈影響：零組件缺貨將導致光模組交期延長，可能影響資料中心部署進度，同時有利於具備議價能力與垂直整合能力的光模組廠提升毛利率。\n\n⭐ 閱讀建議：必看。此訊息直接點出1.6T世代的供應鏈瓶頸，對於評估光模組廠未來毛利率走勢與市場供需平衡至關重要。",
-      "ai_polished": true,
-      "brief_ai": true,
-      "brief_version": 2
-    },
-    {
       "id": "opt_dade1de19ac9",
       "title": "研調：零組件緊缺/1.6T光模組成本增 新規格醞釀調價 - 頭條新聞 - 新聞",
       "bullet": "研調：零組件緊缺推升1.6T光模組成本，醞釀漲價",
@@ -1397,6 +1505,33 @@
       ],
       "relevance": 6,
       "brief": "📌 內容重點：受中國光通訊模組報價喊漲消息激勵，台股相關概念股波若威、東典股價大漲。此為市場動態報導，反映市場對漲價題材的敏感度與資金追捧效應。\n\n🔍 產業鏈影響：漲價題材直接提升台系光通訊零組件廠的市場預期，特別是具備FAU與光纖元件技術的廠商，將直接受惠於報價調升帶來的獲利改善空間。\n\n⭐ 閱讀建議：參考。此類新聞多為市場情緒反應，建議關注漲價是否能落實於實際財報營收，而非僅是短期股價波動。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_9f6688dd173e",
+      "title": "Coherent Corp. (COHR) stock price, news, quote and history",
+      "bullet": "Coherent股價歷史與市場行情追蹤",
+      "snippet": "Coherent Corp. (COHR) stock price, news, quote and history Yahoo Finance UK",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBBelBPREdaa0xGMl9oa3JQRWc1N3M2YjJuMlRLTXU5bjZ3akZQRzh6dXpJc3laS21ySzBZODAxOVlGc1RybEwtSFJ5QWZHUVZkOWc?oc=5",
+      "source": "Yahoo Finance UK",
+      "lang": "en-US",
+      "category": "active",
+      "category_name": "主動元件",
+      "published_at": "2026-12-31 13:15:27",
+      "published_date": "2026-12-31",
+      "collected_at": "2027-01-02 18:46:09",
+      "entities": [
+        "Coherent"
+      ],
+      "tickers": [
+        "COHR (US)"
+      ],
+      "tech_tags": [],
+      "metrics": [],
+      "relevance": 3,
+      "brief": "📌 內容重點：本篇為美股市場行情追蹤，提供Coherent（COHR）的股價歷史數據與即時報價。內容主要針對投資人提供交易參考，缺乏關於公司在光模組、矽光子或AI資料中心佈局的實質業務進展說明。\n\n🔍 產業鏈影響：Coherent在光通訊領域的技術佈局（如InP雷射、光引擎）對產業影響深遠，但此類純股價追蹤報導無法提供技術競爭格局或供應鏈變動的實質資訊。\n\n⭐ 閱讀建議：【略過】僅為股價與歷史數據彙整，對於分析產業趨勢或技術競爭格局無實質幫助，建議略過。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -1853,33 +1988,6 @@
       "metrics": [],
       "relevance": 3,
       "brief": "📌 內容重點：本篇為美股市場動態，報導Lumentum在面臨Marvell收購要約前，於第三季獲得11家避險基金增持股份。此舉顯示機構投資人對於Lumentum在光通訊領域的技術價值與併購溢價空間抱持高度信心。\n\n🔍 產業鏈影響：此併購案若成局，將大幅重塑矽光子與光收發模組市場的競爭格局，特別是Marvell在資料中心互連技術的整合能力將進一步強化。\n\n⭐ 閱讀建議：【參考】此文側重於資本市場籌碼分析，對於技術面或產業供應鏈細節著墨較少，適合關注併購進展與股權結構的投資人閱讀。",
-      "ai_polished": true,
-      "brief_ai": true,
-      "brief_version": 2
-    },
-    {
-      "id": "opt_be83e440f0fd",
-      "title": "Coherent Corp. (COHR) stock price, news, quote and history",
-      "bullet": "Coherent (COHR) 股價行情與歷史數據，追蹤全球光通訊材料與模組龍頭動態",
-      "snippet": "Coherent Corp. (COHR) stock price, news, quote and history Yahoo Finance Australia",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5RdEl0N0JQVkpCUWkyc1lHYzNJbW44eFduTDR0ZXZVT3FhT2ZGSl9YcW1UdDFhSlBraDloQU4xeVhYQWs0QXFZaTdRRWF0THdROGc?oc=5",
-      "source": "Yahoo Finance Australia",
-      "lang": "en-US",
-      "category": "active",
-      "category_name": "主動元件",
-      "published_at": "2026-12-31 02:05:45",
-      "published_date": "2026-12-31",
-      "collected_at": "2027-01-02 04:58:57",
-      "entities": [
-        "Coherent"
-      ],
-      "tickers": [
-        "COHR (US)"
-      ],
-      "tech_tags": [],
-      "metrics": [],
-      "relevance": 3,
-      "brief": "📌 內容重點：此為 Yahoo Finance 針對 Coherent (COHR) 提供的個股資訊頁面，包含股價走勢圖、歷史交易紀錄及相關新聞彙整。Coherent 作為全球最大的光通訊元件與材料供應商之一，其產品涵蓋從碳化矽 (SiC) 到 800G 光模組的完整鏈條。本頁面屬財經數據資訊，主要呈現市場對該公司財務表現的即時評價，並無特定技術規格的揭露。\n🔍 產業鏈影響：Coherent 的營運狀況直接影響全球 AI 資料中心光互連的供應穩定性。身為 800G 模組的主要供應商，其與 NVIDIA 等 AI 巨頭的合作關係緊密。觀察其股價與財報數據，有助於分析師研判 1.6T 模組的導入進度以及 CPO 技術在商業化進程中的資本支出分配。\n⭐ 閱讀建議：【略過】此連結僅為標準的財經行情頁面，若非為了確認特定交易日的股價波動或尋找過往新聞存檔，點入後無法獲得額外的產業技術洞察或供應鏈細節。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -4074,6 +4182,31 @@
       ],
       "relevance": 3,
       "brief": "📌 內容重點：台股進入反彈關鍵期，內資資金開始表態，老AI供應鏈、網通與工業電腦族群轉強。市場關注元月行情，雖然外資參與度不高，但融資籌碼穩定，有利於跌深反彈行情延續。\n\n🔍 產業鏈影響：網通族群作為AI資料中心基礎建設的一環，在資金輪動下表現強勢，顯示市場對於高速傳輸與網路設備升級的需求仍具信心。\n\n⭐ 閱讀建議：【參考】此為盤勢分析，重點在於資金流向與族群輪動，對於光通訊產業的實質基本面影響分析較少，可作為短線操作參考。",
+      "ai_polished": true,
+      "brief_ai": true,
+      "brief_version": 2
+    },
+    {
+      "id": "opt_246d7388c917",
+      "title": "Commercial gear powers 77.6 Tb/s hollow-core fiber trial",
+      "bullet": "商用設備成功驅動77.6 Tb/s空芯光纖傳輸測試",
+      "snippet": "Commercial gear powers 77.6 Tb/s hollow-core fiber trial Interesting Engineering",
+      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOanFfRS1jUHhGak40WGsxR2FDR3h3OUJaRENLWkJZOGJRbG1heDcxdHhTSjVYaUYyM2ZHQk5KMllHb215ampLOFBpR19VRDk3YURfN3FaWHJwNlI3UGo5bUc0YXVzMTZqNU5pNG9pcUFHSVB1WFEyOEpIUlhxZVI0dlNzUDBvd3c?oc=5",
+      "source": "Interesting Engineering",
+      "lang": "en-US",
+      "category": "passive",
+      "category_name": "被動元件",
+      "published_at": "2026-12-29 17:18:00",
+      "published_date": "2026-12-29",
+      "collected_at": "2027-01-02 18:46:09",
+      "entities": [],
+      "tickers": [],
+      "tech_tags": [
+        "空芯光纖/OCS"
+      ],
+      "metrics": [],
+      "relevance": 3,
+      "brief": "📌 內容重點：本篇為技術專文，報導空芯光纖（Hollow-core fiber）技術在商用設備支援下，成功達成77.6 Tb/s的高速傳輸測試。此技術透過降低光在光纖中的傳輸延遲與非線性效應，為下一代超高速資料中心互連提供潛在解決方案。\n\n🔍 產業鏈影響：空芯光纖技術若能進入商用化，將對現有光纖供應鏈與光模組設計產生顛覆性影響，特別是在降低延遲與提升傳輸效率方面，值得持續關注其對傳統單模光纖市場的替代效應。\n\n⭐ 閱讀建議：【值得看】技術前瞻性高，對於關注未來光傳輸架構演進與新型光纖技術的讀者，此文提供了具體的測試數據與技術突破點，極具參考價值。",
       "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
@@ -8121,33 +8254,6 @@
       "relevance": 3,
       "ai_polished": true,
       "brief": "📌 內容重點：神準科技宣布跨足 AI 伺服器電源與地端 AI 平台，訂單能見度已延伸至 2027 年底。公司策略重點在於將 AI 運算從雲端延伸至地端，並同步布局 100G 至 800G 交換器產品，以滿足企業在地端部署 AI 應用的網路傳輸需求。\n\n🔍 產業鏈影響：神準在地端 AI 網路設備的布局，將帶動對中低階至中高階光模組的需求，與雲端資料中心的大型光模組需求形成互補，擴大光通訊元件的應用場景。\n\n⭐ 閱讀建議：值得看。此報導揭示了 AI 應用從雲端擴散至地端的趨勢，對於評估中小型網路設備廠在 AI 時代的轉型策略與光通訊需求增量具有參考價值。",
-      "brief_ai": true,
-      "brief_version": 2
-    },
-    {
-      "id": "opt_4f8194a28339",
-      "title": "Coherent Corp. (COHR) Stock Price and Data",
-      "bullet": "Coherent股價與數據分析，關注光通訊龍頭動態",
-      "snippet": "Coherent Corp. (COHR) Stock Price and Data Business Insider",
-      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE93Q05OajN0Ui1ZYS1INnVQcW9xUU52d2F5Q1ZyZmRjQVp2blZKS2NRWU00QW5vZkswNTNudy10QUFvZDJxT2lUdzhtTzRVeW93SjJLOFpmZG5vM3ZOSjR1SE5KTzRVZ0p4?oc=5",
-      "source": "Business Insider",
-      "lang": "en-US",
-      "category": "active",
-      "category_name": "主動元件",
-      "published_at": "2026-12-25 06:14:48",
-      "published_date": "2026-12-25",
-      "collected_at": "2026-12-28 11:54:10",
-      "entities": [
-        "Coherent"
-      ],
-      "tickers": [
-        "COHR (US)"
-      ],
-      "tech_tags": [],
-      "metrics": [],
-      "relevance": 3,
-      "brief": "📌 內容重點：提供Coherent Corp.的股價與相關財務數據。作為光通訊與雷射技術龍頭，Coherent的動態直接反映全球光通訊市場的景氣循環與技術發展方向。\n\n🔍 產業鏈影響：Coherent在光收發器與矽光子技術的佈局，對全球光通訊供應鏈具有指標意義，其財務表現與訂單狀況是觀察產業景氣的風向球。\n\n⭐ 閱讀建議：【略過】僅為股價與數據頁面，缺乏深度產業分析，建議直接參考其財報或法說會內容以獲取實質資訊。",
-      "ai_polished": true,
       "brief_ai": true,
       "brief_version": 2
     },

@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updated_at": "2027-01-02 11:41:08",
+  "updated_at": "2027-01-02 18:47:20",
   "schedule_note": "每日 08:00 固定更新前一日新聞摘要・每週一 08:00 自動彙整上週重點",
   "latest_daily_digest_date": "2027-01-01",
   "daily_digests": [
@@ -12569,10 +12569,10 @@
     "end_date": "2027-01-03",
     "status": "in_progress",
     "used_fallback_window": false,
-    "generated_at": "2027-01-02 11:41:08",
+    "generated_at": "2027-01-02 18:47:20",
     "highlight_count": 10,
     "max_highlights": 10,
-    "total_news_count": 222,
+    "total_news_count": 226,
     "sections": [
       {
         "id": "end_customer",
@@ -13460,7 +13460,7 @@
         "name": "主動元件",
         "subtitle": "高功率光源與VCSEL",
         "icon": "chip",
-        "total_count": 32,
+        "total_count": 33,
         "highlights": [
           {
             "id": "opt_ba3efc09aa01",
@@ -14091,7 +14091,7 @@
         "name": "被動元件",
         "subtitle": "FAU 與高精度光學件",
         "icon": "fiber",
-        "total_count": 45,
+        "total_count": 47,
         "highlights": [
           {
             "id": "opt_5a7e7f2fab98",
@@ -14725,7 +14725,7 @@
         "name": "光引擎與光模組",
         "subtitle": "3.2T / 6.4T 進展",
         "icon": "module",
-        "total_count": 97,
+        "total_count": 98,
         "highlights": [
           {
             "id": "opt_18d706412457",
@@ -15311,18 +15311,18 @@
             "brief_version": 2
           },
           {
-            "id": "opt_72284997dce1",
-            "title": "TrendForce：光通訊零組件緊缺 1.6T光模組成本飆升 新規格醞釀調價",
-            "bullet": "1.6T光模組零組件缺貨，成本飆升醞釀新一波漲價潮",
-            "snippet": "TrendForce：光通訊零組件緊缺 1.6T光模組成本飆升 新規格醞釀調價 UDN",
-            "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5mMHhON2k3VkJwOGhtM3o2RzZ3dHVjNTg1MEd2VDVyZDlab1J3blJTN0N5ZnBDQ0FLcHgtT01YYTVYNXNIXzh1dE1Pd3hyLVg3ZFJSLWp30gFWQVVfeXFMTmYweE43aTdWQnA4aG0zejZHNnd0dWM1ODUwR3ZUNXJkOVpvUnduUlM3Q3lmcENDQUtweC1PTVhhNVg1c0hfOHV0TU93eHItWDdkUlItanc?oc=5",
-            "source": "UDN",
+            "id": "opt_486f4cc4c4ee",
+            "title": "討論牆 | TrendForce：光通訊零組件緊缺 1.6T 光模組成本飆升 新規格醞釀調價",
+            "bullet": "TrendForce：光通訊零組件供應吃緊，1.6T模組醞釀調價",
+            "snippet": "討論牆 | TrendForce：光通訊零組件緊缺 1.6T 光模組成本飆升 新規格醞釀調價 LINE TODAY",
+            "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5JLWQzV3lxdmJFNzZUcmVNTmoxWW5MUnhoX2ZPSWRhb19XUkFmZW5SYzFOV0o3VEZTNXdLcjJ2WnJMTkpMWUttSnhIQ2hnMnpGdTlydEUyLTFlS21TaXhLaUZrMWY?oc=5",
+            "source": "LINE TODAY",
             "lang": "zh-TW",
             "category": "module",
             "category_name": "光引擎與光模組",
-            "published_at": "2026-12-31 15:43:30",
-            "published_date": "2026-12-31",
-            "collected_at": "2026-12-31 19:29:57",
+            "published_at": "2027-01-02 03:07:08",
+            "published_date": "2027-01-02",
+            "collected_at": "2027-01-02 18:46:10",
             "entities": [
               "TrendForce 集邦"
             ],
@@ -15334,7 +15334,7 @@
             ],
             "metrics": [],
             "relevance": 9,
-            "brief": "📌 內容重點：TrendForce指出，隨著AI算力需求激增，1.6T光模組關鍵零組件出現緊缺，導致生產成本顯著攀升。供應鏈正醞釀針對新規格產品進行調價，以反映上游原物料與封裝製程的成本壓力。\n\n🔍 產業鏈影響：零組件缺貨將導致光模組交期延長，可能影響資料中心部署進度，同時有利於具備議價能力與垂直整合能力的光模組廠提升毛利率。\n\n⭐ 閱讀建議：必看。此訊息直接點出1.6T世代的供應鏈瓶頸，對於評估光模組廠未來毛利率走勢與市場供需平衡至關重要。",
+            "brief": "📌 內容重點：本篇為產業研究機構TrendForce觀點，分析指出AI資料中心對高頻寬需求激增，導致關鍵光通訊零組件出現結構性短缺。1.6T光模組因技術門檻高且材料成本居高不下，供應鏈已開始醞釀調價，以反映市場供需失衡與高昂的研發投入成本。\n\n🔍 產業鏈影響：此趨勢顯示光通訊上游InP雷射與FAU封裝產能將持續吃緊，有利於具備垂直整合能力或掌握關鍵零組件產能的台系供應鏈廠商，並可能加速CPO技術在未來兩年內的滲透率提升。\n\n⭐ 閱讀建議：【必看】作為權威機構的產業分析，內容涵蓋供需結構與價格趨勢，是掌握光通訊市場節奏的關鍵指標，建議深入研讀其對各環節的影響評估。",
             "ai_polished": true,
             "brief_ai": true,
             "brief_version": 2
@@ -16118,29 +16118,29 @@
       {
         "id": "demand",
         "label": "需求面",
-        "headline": "AI自主研發與機器人應用驅動長線需求",
-        "body": "OpenAI推動AI自主研發晶片，帶動ASIC與矽光子需求。儘管美股震盪與地緣政治變數仍存，但AI光模組缺貨潮及Physical AI趨勢，持續支撐光通訊產業成長動能。",
+        "headline": "AI自主晶片與機器人應用驅動長期需求",
+        "body": "OpenAI推動AI晶片自主化，帶動ASIC與矽光子需求。儘管地緣政治與晶片法案增添變數，但Physical AI趨勢明確，支撐光通訊在高效能運算環境的剛性成長。",
         "icon": "trend"
       },
       {
         "id": "product",
         "label": "產品面",
-        "headline": "矽光子邁向3.2T與CPO量產時程明確化",
-        "body": "聯發科引領供應鏈邁向3.2T規格，眾達-KY定調CPO量產時程至2028年。主動元件聚焦InP雷射擴產，以應對AI光模組需求，矽光子技術成為次世代產品核心。",
+        "headline": "矽光子邁向3.2T與CPO技術整合轉型",
+        "body": "產業聚焦3.2T高頻寬，聯發科與供應鏈各司其職。眾達-KY定調CPO量產時程並併購品固強化機構件，顯示產品開發已從單一模組轉向高度整合的封裝光學架構。",
         "icon": "layers"
       },
       {
         "id": "manufacturing",
         "label": "製造面",
-        "headline": "CPO檢測設備與關鍵材料產能加速擴張",
-        "body": "惠特CPO設備成功打入多家客戶，預期營收翻倍。聯亞與英特磊針對InP雷射進行擴產，眾達透過併購強化機構件布局，顯示製造端正為CPO大規模量產預作準備。",
+        "headline": "關鍵雷射產能擴張與檢測設備需求倍增",
+        "body": "因應AI光模組缺貨，聯亞與英特磊擴張InP雷射產能。惠特CPO檢測設備打入逾10家客戶，預估營收翻倍，反映製造端正加速轉向精密矽光子檢測與自動化生產。",
         "icon": "factory"
       },
       {
         "id": "supply_chain",
         "label": "供應鏈",
-        "headline": "矽光子國家隊成軍強化台廠生態系地位",
-        "body": "矽光子國家隊聚焦上詮、波若威與穩懋認證進度。上詮成功打入台積電CPO生態系，台廠供應鏈透過跨領域協作與技術認證，鞏固在全球AI晶片與光通訊市場的戰略地位。",
+        "headline": "國家隊成軍強化台廠CPO生態系地位",
+        "body": "矽光子國家隊成軍，上詮、波若威等廠進入台積電CPO生態系。供應鏈透過認證進度與策略結盟，確保在2027年地緣政治波動下，維持全球AI供應鏈的核心競爭力。",
         "icon": "globe"
       }
     ],
